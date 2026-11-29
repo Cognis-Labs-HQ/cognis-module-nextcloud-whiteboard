@@ -1,6 +1,6 @@
 # Technische Referenz
 
-Öffentliche Schnittstellen, Konfiguration und Lebenszyklus von Whiteboard.
+Whiteboard speichert autorisierte Boards und Szenenschnappschüsse in Cognis und überträgt Live-Änderungen über den eingerichteten Nextcloud-Whiteboard-Socket.IO-Server. Integrationen nutzen öffentliche Zeichenflächenverträge statt eigene Routen oder Sitzungen zu rekonstruieren.
 
 ## Schnittstellen
 
@@ -25,9 +25,26 @@ Alle Routen beginnen mit `/api/v1/modules/nextcloud-whiteboard`:
 
 Grenzvalidierung begrenzt Anfragen, normalisiert Kennungen und autorisiert vor der Geschäftslogik. Fehlende Abhängigkeiten liefern „Service unavailable“; Betriebsfehler werden mit sicheren strukturierten Metadaten protokolliert.
 
-## Konfiguration
+### Syntax installierter Befehle
 
-Das Modulmanifest deklariert Einstellungen und Abhängigkeiten. Konfigurieren Sie nur das zuständige Modul oder seinen deklarierten Authentifizierungsadapter über die Administration. Aktivierte und deaktivierte Einstiegspunkte folgen dem Manifest.
+```text
+cognisctl modules:nextcloud-whiteboard:ping
+cognisctl modules:nextcloud-whiteboard:whiteboards
+```
+
+### Serverseitige Zeichenflächenverträge
+
+Vertrauenswürdige Serveraufrufer lösen diese Fähigkeiten über ctx auf; Metadaten oder URLs erteilen keinen Nutzerzugriff:
+
+- `whiteboard:enableTest()` liefert `{ok, code, message, data?}` nach Prüfung gespeicherter Einstellungen und HTTP-Erreichbarkeit. Es ersetzt nicht den Websocket-Vorabtest einer Sitzung.
+- `whiteboard:getEmbedUrl(whiteboardId, options?)` liefert eine lokale Canvas-URL, bei leerer ID null.
+- `whiteboard:fetchBoardData(whiteboardId)` liefert Metadaten einschließlich kanonischer `createdByAccountId` und `resourceReference`, bei Abwesenheit null.
+- `whiteboard:spawnWhiteboardWindow({createdBy, title?, participants?, resourceType?, resourceId?, disposable?})` erstellt/ermittelt einen Canvas und liefert `whiteboardId`, `launchUrl`, Zugriff und Fensteroptionen. Es öffnet selbst kein Browserfenster.
+- `whiteboard:membership.add/remove({whiteboardId, actorAccountId, userAccountId})` ändert einzelne Teilnehmer eines gespeicherten Boards. Der Akteur muss Besitzer sein; temporäre Mitgliedschaft und Besitzerentfernung werden abgelehnt.
+- `whiteboard:sourceBinding.bind/release({whiteboardId, actorAccountId, sourceType, sourceId})` erlaubt verifizierten Besitzern oder Administratoren das genaue Beanspruchen/Freigeben einer Integrationsbindung.
+- `whiteboard:deleteCanvas({whiteboardId, actorAccountId})` erlaubt Besitzer, Administrator oder einzigen Teilnehmer und bereinigt gemeinsame Ressourcen vor dem Löschen der Datensätze.
+
+## Konfiguration
 
 ### Konfiguration und Validierung
 
@@ -79,14 +96,6 @@ Der Client verbindet sich mit begrenzter Verzögerung erneut, pausiert Echtzeita
 
 Der Browseranbieter veröffentlicht `whiteboard:uiGateway` ausschließlich über `mountProvider(ctx)`. Seine Abläufe `nextcloud-whiteboard:requestCanvasPage`, `openCanvas`, `createCanvas` und `createDisposableCanvas` laufen durch den bereichsgebundenen UI-Kontext. Deaktivieren bricht laufende Erstellung ab und weist alte Gateway-Referenzen zurück; erneutes Aktivieren bindet den zwischengespeicherten Anbieter neu ein. Das eingebettete Canvas-Markup liegt unter `ui/templates/`; seine Größe wird mit Chromium/CDP ohne Playwright geprüft.
 
-### Mitwirkendenstruktur und Zuständigkeit des Hosts
-
-Neue Module beginnen mit [cognis-module-template](https://github.com/Cognis-Labs-HQ/cognis-module-template); dieses Repository folgt der in `AGENTS.md` festgehaltenen Vorlagenrevision. `bootstrap.js` orchestriert den Lebenszyklus, `api/index.js` verdrahtet ctx-Abhängigkeiten, `api/routes/<domain>/index.js` enthält HTTP-Handler und `api/reuse/` wiederverwendbaren Servercode. Browserfunktionen liegen unter `ui/`, Styles unter `ui/styles/`, wiederverwendbare Vorlagen unter `ui/templates/` und lokalisierte Dokumentation unter `docs/TECHNICAL.<locale>.md`. Historische Veröffentlichungen liegen in `docs/changelog/` und werden nicht gehasht. Nicht unterstützte optionale Bereiche entfallen.
-
-Öffentliche ctx-Fähigkeiten und deklarierte Abläufe nutzen; niemals Cognis-Interna oder benachbarte Module importieren. Dashboard-Anbieter für Fähigkeiten und Navigation exportieren `mountProvider(scopedUiCtx)` und geben Aufräumfunktionen für eigene Ressourcen zurück. Importe registrieren kein Modulverhalten. Der Host entfernt Fähigkeiten, Ablauf-Hooks, Listener und Anbieterzustand beim Deaktivieren und bindet zwischengespeicherte Anbieter beim erneuten Aktivieren neu ein. Einstellungen, Administration und Anmeldefußzeilen folgen ihren jeweiligen dokumentierten Host-Verträgen. Diese Verträge mit eigenständigen Testdoubles prüfen, die ausführbare Strukturprüfung ausführen, Hashes nach der letzten Paketänderung erneuern und vor der Veröffentlichung Lint, Tests und Manifestprüfung ausführen.
-
-Das Marketplace-Banner kombiniert Cognis mit der Anbieteridentität in einem mittigen, gegen Beschneiden geschützten Layout; das vorhandene Anbieter-Icon bleibt erhalten.
-
 ### Zeichenflächen-Verwaltung und Quellzuordnung
 
 Administration → Whiteboards zeigt alle Zeichenflächen mit Eigentümer, Quellzuordnung, aktiven Benutzern und Aktualisierungszeit. Die Filter Alle Zeichenflächen, Aktive Zeichenflächen und Problematische Zeichenflächen begrenzen die Ansicht. Administratives Löschen benötigt eine Bestätigung und widerruft Freigaben, bevor gespeicherte Inhalte, Präsenz, Teilnehmerzugriffe und Benutzerkopien gelöscht werden. Zugriffstokens werden nicht angezeigt. `whiteboard:sourceBinding` bietet `bind` und `release` mit `{whiteboardId, actorAccountId, sourceType, sourceId}`. Nur der Eigentümer darf die Zuordnung ändern. Eine bedingte Aktualisierung weist andere Quellen mit `source_conflict` zurück; dieselbe Quelle kann erneut zuordnen. Die Freigabe betrifft nur die passende Quelle, auch bei der Bereinigung historischer Mehrfachreferenzen. Die Operationen verwenden registrierte Speicher-Flows. Integrationen liefern eigene Quellenkennungen, ohne interne Speicherung oder Darstellung zu lesen.
@@ -111,11 +120,7 @@ Die Zeichenflächen-Implementierung liegt in `api/canvas/` und `ui/canvas/` mit 
 
 ### Seitenanleitungen
 
-Anbietertests prüfen den öffentlichen Vertrag, alle vier Übersetzungen, Verfügbarkeitsregeln, Fehlerbereinigung und die Ablehnung nicht unterstützter Host-Versionen.
-
 Die Erklärung zum Löschen einer Zeichenfläche hebt die angezeigte Löschen-Schaltfläche hervor. Der erste nutzbare Treffer wird im Tutorial-Abschnitt gewählt; ohne passenden Treffer wird der Schritt übersprungen.
-
-Der gemeinsame Host stellt schwebende Aktionen über seine Warteschlange bereit. Erstbesuche bieten Weiter/Fertig ohne Abbrechen oder Überspringen; Wiederholungen bieten Überspringen vor dem letzten sichtbaren Schritt. Neustart erscheint nach dem ersten sichtbaren Schritt. Abschlüsse bleiben nach Inhaltsänderungen gültig. Ausdrückliche highlightNext-Angaben aktivieren nur die Atemanimation für Erklärungen; reduzierte Bewegung deaktiviert sie. Jeder Schritt hebt ein anderes reales Bedienelement in UI-Reihenfolge hervor. Anleitungen bleiben an die aktuelle Ansicht gebunden, behandeln leere und optionale Zustände und räumen bei Navigation oder Besitzerentfernung auf.
 
 Wählen Sie auf der Whiteboard-Startseite Neue Zeichenfläche oder eine gespeicherte Fläche. Diese bewusste Aktion startet den Zeichenzweig, der auf den Abschluss des Ladevorgangs wartet. Erst danach erscheinen Erklärungen zu Zeichenwerkzeugen, Fläche und Verlauf sowie Speichern und Teilen. Weiter ohne geöffnete Fläche überspringt den Zweig; eine bereits offene Fläche beginnt direkt bei den Werkzeugen. Ausgeblendete Flächen oder fehlgeschlagene Ladevorgänge gelten nicht als bereit.
 
@@ -137,6 +142,4 @@ Verwenden Sie ausschließlich die im Manifest deklarierten öffentlichen `ctx`-C
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### Namensprüfung
-
-`npm test` prüft Bindungsnamen mit dem lokalen Syntaxbaumdetektor einschließlich Bootstrap, Skripten, Tests und Testdaten. Syntaxfehler lassen die Prüfung fehlschlagen. Die Regressionstestfälle decken Deklarationen, Parameter, private Mitglieder, TypeScript-Typzusicherungen und zulässige reine Typnamen ab. Die gemeinsamen Regeln beschreibt der [Namensstandard des Hosts](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md#bindungsnamen). Übliche Begriffe wie `args`, `db` und LDAP-`dn` sind als eigenständige Namen zulässig. Zusammengesetzte Bezeichner einschließlich übernommener Typen und Methoden schreiben Wörter aus, etwa `DatabaseExecutor`, `createDatabaseExecutor` und `baseDistinguishedName`; eigene APIs verwenden denselben kanonischen Namen in Deklarationen, Exporten und Aufrufern. Reine Umbenennungsaliase für Exporte lassen die Prüfung fehlschlagen. Maßeinheiten (`ms`, `sec`, `px`, `rad`, `deg`) bleiben in zusammengesetzten Namen wie `INVITE_EXPIRY_MS` und `widthPx` abgekürzt; andere Kurzformen werden weiterhin ausgeschrieben.
+- [Host-Standards für Module und Dokumentation](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md)

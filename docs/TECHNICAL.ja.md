@@ -1,6 +1,6 @@
 # 技術情報
 
-ホワイトボード の公開インターフェース、設定、ライフサイクルを説明します。
+Whiteboardは認可されたボードとシーンのスナップショットをCognisに保存し、設定されたNextcloud WhiteboardのSocket.IOサーバーでリアルタイム更新を送ります。連携側はルートやセッションを組み立てず、公開キャンバス契約を使用します。
 
 ## インターフェース
 
@@ -25,6 +25,25 @@ Nextcloud Whiteboard モジュールは、独立した Nextcloud Whiteboard Sock
 
 境界検証はリクエストサイズを制限し、識別子を正規化してからビジネスロジックの前に認可します。依存関係が利用不能なら service unavailable を返し、運用障害は安全な構造化メタデータで記録します。
 
+### インストール済みコマンドの構文
+
+```text
+cognisctl modules:nextcloud-whiteboard:ping
+cognisctl modules:nextcloud-whiteboard:whiteboards
+```
+
+### サーバーのキャンバス契約
+
+信頼されたサーバー連携は次の機能をctxから取得します。メタデータ取得やURL作成だけでは利用者のアクセス権は付与されません。
+
+- `whiteboard:enableTest()` は保存済み設定とHTTP接続を確認して `{ok, code, message, data?}` を返します。キャンバス接続時のWebSocket事前確認を置き換えるものではありません。
+- `whiteboard:getEmbedUrl(whiteboardId, options?)` はローカルのキャンバスURLを返し、空のIDにはnullを返します。
+- `whiteboard:fetchBoardData(whiteboardId)` は正規の `createdByAccountId` と `resourceReference` を含む情報を返し、存在しない場合はnullです。
+- `whiteboard:spawnWhiteboardWindow({createdBy, title?, participants?, resourceType?, resourceId?, disposable?})` はキャンバスを作成・解決し、`whiteboardId`、`launchUrl`、権限、ウィンドウ設定を返します。関数自体はブラウザーのウィンドウを開きません。
+- `whiteboard:membership.add/remove({whiteboardId, actorAccountId, userAccountId})` は保存ボードの参加者を一人ずつ変更します。操作するのは所有者で、一時ボードの参加者変更や所有者の除外は拒否します。
+- `whiteboard:sourceBinding.bind/release({whiteboardId, actorAccountId, sourceType, sourceId})` は検証済み所有者か管理者が正確な連携先への関連付けを取得・解除します。
+- `whiteboard:deleteCanvas({whiteboardId, actorAccountId})` は所有者、管理者、単独の参加者に削除を許可し、共有リソースを整理してから記録を消去します。
+
 ## 設定
 
 対応する設定と依存関係はモジュールのマニフェストで宣言します。Administration では担当モジュールまたは宣言された認証アダプターだけを設定します。有効時と無効時の入口はマニフェストに従います。
@@ -36,10 +55,6 @@ Nextcloud Whiteboard モジュールは、独立した Nextcloud Whiteboard Sock
 preflight エンドポイントはセッション開始前に構成、HTTP 到達性、WebSocket 認可を検査します。enable-test は管理者専用で、必要な依存関係と外部サービスが利用可能かを報告します。
 
 ### 開発者向け構成とホストの責任範囲
-
-新しいモジュールは[cognis-module-template](https://github.com/Cognis-Labs-HQ/cognis-module-template)から作成し、このリポジトリでは`AGENTS.md`に記載されたテンプレート版の指針に従います。`bootstrap.js`はライフサイクルの調整、`api/index.js`はctx依存関係の接続、`api/routes/<domain>/index.js`はHTTP処理、`api/reuse/`は再利用するサーバーコードを担当します。ブラウザー機能は`ui/`、スタイルは`ui/styles/`、再利用するマークアップは`ui/templates/`、翻訳された文書は`docs/TECHNICAL.<locale>.md`に配置します。過去のリリース記録は`docs/changelog/`に置き、パッケージのハッシュ対象から除外します。対応しない任意の領域は作成しません。
-
-公開ctx機能と宣言されたフローを利用し、Cognis内部や他のモジュールをインポートしないでください。ダッシュボードの機能・ナビゲーション提供スクリプトは`mountProvider(scopedUiCtx)`を公開し、所有するリソースの終了処理を返します。インポート時にモジュールの動作を登録してはいけません。ホストは無効化時に機能、フローフック、リスナー、提供状態を解除し、再有効化時にキャッシュ済みスクリプトを再マウントします。設定・管理画面のファクトリーと認証フッターの記述子は、それぞれの公開ホスト契約に従います。独立したテスト用実装で契約を検証し、構成チェックを実行し、最後のパッケージ変更後にハッシュを更新して、公開前にlint、テスト、マニフェスト検証を実行してください。
 
 Marketplace バナーは Cognis とプロバイダーのブランドを中央の切り抜きに強いレイアウトで組み合わせ、既存のプロバイダーアイコンを維持します。
 
@@ -97,11 +112,19 @@ Whiteboards のナビゲーションメニューへのリンクを削除しま�
 
 キャンバス削除の説明では、表示中の削除ボタンを強調します。チュートリアルのセクション内で利用可能な最初の対象を選び、対象がない場合はステップを飛ばします。
 
-ホスト共通の待ち行列でフローティング操作を提供します。初回は次へ・完了のみで中止やスキップはなく、再実行では最後の表示ステップより前にスキップを使えます。最初の表示ステップの後から再開始できます。内容の更新後も完了を維持します。明示的な highlightNext は説明ステップの呼吸するようなアニメーションだけを有効にし、動きを減らす設定では停止します。各段階は表示順に沿って異なる実操作を強調します。ガイドは現在の画面に結び付き、空や省略可能な状態を扱い、移動や所有者解除で後処理を行います。
-
 Whiteboard のホームで新規ボードまたは保存済みボードを選びます。この操作で描画の分岐が始まり、キャンバスの読み込み完了を待ちます。その後に描画ツール、キャンバスと履歴、保存と共有を説明します。開かずに「次へ」を選ぶと分岐を飛ばし、既に開いている場合はツールから始めます。非表示または読み込みに失敗したキャンバスは準備完了としません。
 
 管理画面の設定ガイドはホストのセクションを探索範囲として維持し、サーバー URL、API キー、アップロード上限を含むモジュール自身のフォームを強調します。コンポーザーのレイアウト ID はチュートリアルの対象にしません。
+
+### キャンバスの管理と参照元
+
+管理 → ホワイトボードでは、すべてのキャンバスと所有者、参照元、使用中のユーザー、更新日時を表示します。「すべてのキャンバス」「使用中のキャンバス」「問題のあるキャンバス」のフィルターで絞り込めます。管理者による削除は確認が必要で、共有を取り消してから保存内容、参加状態、参加者のアクセス権、ユーザーのコピーを削除します。アクセストークンは一覧に公開しません。`whiteboard:sourceBinding` は `{whiteboardId, actorAccountId, sourceType, sourceId}` を受け取る `bind` と `release` を提供します。参照元を変更できるのは所有者だけです。条件付き更新により別の参照元は `source_conflict` で拒否し、同じ参照元の再設定は成功します。解除は指定の参照元に一致する場合だけ行い、古い重複参照の整理にも使用します。登録済みの保存処理フローを使用します。連携側は独自の参照元IDを渡し、Whiteboardの内部保存や描画機構を参照しません。
+
+キャンバスの参照元変更と削除は、公開契約 `auth:accountStore` で検証された管理者も実行できます。キャンバスの記録を削除する前に、すべての共有所有者の共有を取り消します。登録済みサーバー操作の名前は、変更されないモジュールプレフィックス以降をcamel caseにします。
+
+### 再利用できるキャンバス参照
+
+`createCanvas` と `createDisposableCanvas` は汎用の `resourceType` と `resourceId` を受け取ります。両方を指定すると保存された参照を解決し、繰り返しや同時のリクエストでも内容やメンバーをリセットせず、同じアクセス可能なキャンバスを返します。データベースで参照キーの一意性を保証します。既存キャンバスの保持モードが異なる場合は競合となり、権限のない呼び出し元は再利用できません。永続キャンバスを参照なしで作成すると、独立した新しいキャンバスを作ります。削除すると参照も消え、後で再作成できます。
 
 ## セキュリティ
 
@@ -125,16 +148,4 @@ Whiteboard のホームで新規ボードまたは保存済みボードを選び
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### キャンバスの管理と参照元
-
-管理 → ホワイトボードでは、すべてのキャンバスと所有者、参照元、使用中のユーザー、更新日時を表示します。「すべてのキャンバス」「使用中のキャンバス」「問題のあるキャンバス」のフィルターで絞り込めます。管理者による削除は確認が必要で、共有を取り消してから保存内容、参加状態、参加者のアクセス権、ユーザーのコピーを削除します。アクセストークンは一覧に公開しません。`whiteboard:sourceBinding` は `{whiteboardId, actorAccountId, sourceType, sourceId}` を受け取る `bind` と `release` を提供します。参照元を変更できるのは所有者だけです。条件付き更新により別の参照元は `source_conflict` で拒否し、同じ参照元の再設定は成功します。解除は指定の参照元に一致する場合だけ行い、古い重複参照の整理にも使用します。登録済みの保存処理フローを使用します。連携側は独自の参照元IDを渡し、Whiteboardの内部保存や描画機構を参照しません。
-
-キャンバスの参照元変更と削除は、公開契約 `auth:accountStore` で検証された管理者も実行できます。キャンバスの記録を削除する前に、すべての共有所有者の共有を取り消します。登録済みサーバー操作の名前は、変更されないモジュールプレフィックス以降をcamel caseにします。
-
-### 再利用できるキャンバス参照
-
-`createCanvas` と `createDisposableCanvas` は汎用の `resourceType` と `resourceId` を受け取ります。両方を指定すると保存された参照を解決し、繰り返しや同時のリクエストでも内容やメンバーをリセットせず、同じアクセス可能なキャンバスを返します。データベースで参照キーの一意性を保証します。既存キャンバスの保持モードが異なる場合は競合となり、権限のない呼び出し元は再利用できません。永続キャンバスを参照なしで作成すると、独立した新しいキャンバスを作ります。削除すると参照も消え、後で再作成できます。
-
-### 名前の検証
-
-`npm test` はローカルの構文木検出器で、bootstrap、スクリプト、テスト、フィクスチャを含むバインディング名を検証します。構文解析エラーがある場合、検証は失敗します。回帰検証用フィクスチャは、宣言、引数、プライベートメンバー、TypeScript の型アサーション、有効な型専用名を検証します。共通方針は[ホストの命名標準](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.ja.md#バインディング名)を参照してください。 `args`、`db`、LDAP の `dn` などの一般用語は独立した名前に使用できます。上流の型やメソッドを含む複合名では `DatabaseExecutor`、`createDatabaseExecutor`、`baseDistinguishedName` などと省略語を展開し、所有する API の宣言、エクスポート、呼び出し元は同じ正規名に統一します。名前を変えるだけのエクスポート別名は検証に失敗します。 測定単位（`ms`、`sec`、`px`、`rad`、`deg`）は `INVITE_EXPIRY_MS` や `widthPx` などの複合名でも短縮形を維持し、他の複合省略語は引き続き展開します。
+- [ホストのモジュール・文書標準](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.ja.md)

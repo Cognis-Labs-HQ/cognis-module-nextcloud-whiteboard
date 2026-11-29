@@ -1,6 +1,6 @@
 # Referensi Teknis
 
-Antarmuka publik, konfigurasi, dan siklus hidup Papan Tulis.
+Whiteboard menyimpan papan berizin dan snapshot adegan di Cognis serta mengirim pembaruan langsung melalui server Socket.IO Nextcloud Whiteboard terkonfigurasi. Integrasi memakai kontrak kanvas publik, bukan membentuk ulang rute atau sesinya.
 
 ## Antarmuka
 
@@ -25,9 +25,26 @@ Semua route berakar di `/api/v1/modules/nextcloud-whiteboard`:
 
 Validasi batas membatasi ukuran permintaan, menormalisasi pengenal, dan mengotorisasi sebelum logika bisnis. Dependensi yang tidak tersedia menghasilkan status layanan tidak tersedia; kegagalan operasional dicatat dengan metadata terstruktur yang aman.
 
-## Konfigurasi
+### Sintaks perintah terpasang
 
-Manifes modul mendeklarasikan pengaturan dan dependensi yang didukung. Konfigurasikan hanya modul pemilik atau adapter autentikasi yang dideklarasikan melalui Administration; titik masuk aktif dan nonaktif mengikuti manifes.
+```text
+cognisctl modules:nextcloud-whiteboard:ping
+cognisctl modules:nextcloud-whiteboard:whiteboards
+```
+
+### Kontrak kanvas server
+
+Pemanggil server tepercaya memperoleh kemampuan berikut melalui ctx; metadata atau URL tidak memberi pengguna izin akses:
+
+- `whiteboard:enableTest()` menghasilkan `{ok, code, message, data?}` setelah memeriksa konfigurasi tersimpan dan koneksi HTTP. Ini tidak menggantikan pemeriksaan awal websocket sesi kanvas.
+- `whiteboard:getEmbedUrl(whiteboardId, options?)` mengembalikan URL kanvas lokal, atau null untuk ID kosong.
+- `whiteboard:fetchBoardData(whiteboardId)` mengembalikan metadata termasuk `createdByAccountId` kanonis dan `resourceReference`, atau null bila tidak ada.
+- `whiteboard:spawnWhiteboardWindow({createdBy, title?, participants?, resourceType?, resourceId?, disposable?})` membuat/menemukan kanvas dan mengembalikan `whiteboardId`, `launchUrl`, akses, serta opsi jendela. Fungsi ini tidak membuka jendela peramban sendiri.
+- `whiteboard:membership.add/remove({whiteboardId, actorAccountId, userAccountId})` mengubah satu peserta papan tersimpan. Aktor harus pemilik; keanggotaan sementara dan penghapusan pemilik ditolak.
+- `whiteboard:sourceBinding.bind/release({whiteboardId, actorAccountId, sourceType, sourceId})` mengizinkan pemilik terverifikasi atau administrator mengklaim/melepas ikatan integrasi yang persis.
+- `whiteboard:deleteCanvas({whiteboardId, actorAccountId})` mengizinkan pemilik, administrator, atau peserta tunggal dan membersihkan sumber daya bersama sebelum menghapus catatan.
+
+## Konfigurasi
 
 ### Konfigurasi dan validasi
 
@@ -101,15 +118,15 @@ Implementasi kanvas berada di `api/canvas/` dan `ui/canvas/` dengan nama singkat
 
 [Tutorial Terpandu](TECHNICAL.id.md)
 
-Pengujian penyedia memeriksa kontrak publik, keempat terjemahan, aturan ketersediaan, pembersihan saat gagal, dan penolakan versi host yang tidak didukung.
-
 Penjelasan penghapusan kanvas menyoroti kontrol Hapus yang ditampilkan. Target pertama yang dapat digunakan dipilih dalam bagian tutorial; langkah dilewati jika tidak ada kontrol yang cocok.
-
-Host bersama menyediakan aksi mengambang melalui antreannya. Kunjungan awal menawarkan Berikutnya/Selesai tanpa Batal atau Lewati; pemutaran ulang menawarkan Lewati sebelum tahap terlihat terakhir. Mulai Ulang Tutorial muncul setelah tahap terlihat pertama. Penyelesaian tetap berlaku setelah pembaruan konten. Flag highlightNext hanya mengaktifkan animasi berdenyut untuk penjelasan; pengurangan gerakan menonaktifkannya. Setiap tahap menyorot kontrol nyata berbeda sesuai urutan UI. Panduan tetap terikat ke tampilan aktif, menangani keadaan kosong dan opsional, serta membersihkan sumber daya saat navigasi atau pelepasan pemilik.
 
 Di beranda Whiteboard, pilih Papan Baru atau papan tersimpan. Tindakan ini memulai cabang menggambar yang menunggu pemuatan kanvas selesai. Baru setelah itu penjelasan alat gambar, kanvas/riwayat, serta simpan/bagikan muncul. Berikutnya tanpa membuka papan melewati cabang tersebut; kanvas yang sudah terbuka langsung dimulai dari alat. Kanvas tersembunyi atau gagal dimuat tidak dianggap siap.
 
 Panduan konfigurasi administrasi tetap memakai bagian host sebagai batas penemuan dan menyorot formulir milik modul yang berisi URL server, kunci API, dan batas unggahan. ID tata letak composer tidak menjadi target tutorial.
+
+### Referensi kanvas yang dapat digunakan kembali
+
+`createCanvas` dan `createDisposableCanvas` menerima `resourceType` dan `resourceId` generik. Keduanya menyelesaikan satu referensi kanvas tersimpan; permintaan berulang dan bersamaan mengembalikan kanvas berizin yang sama tanpa mereset isi atau keanggotaan. Basis data memastikan kunci referensi unik. Kanvas yang sudah ada dengan mode persistensi berbeda menimbulkan konflik, dan pemanggil tanpa izin tidak dapat menggunakannya kembali. Membuat kanvas persisten tanpa referensi menghasilkan kanvas baru yang terpisah. Penghapusan kanvas menghapus referensinya sehingga kanvas dapat dibuat lagi.
 
 ## Keamanan
 
@@ -127,10 +144,4 @@ Gunakan hanya capability dan flow `ctx` publik yang dinyatakan dalam manifes. Ja
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### Referensi kanvas yang dapat digunakan kembali
-
-`createCanvas` dan `createDisposableCanvas` menerima `resourceType` dan `resourceId` generik. Keduanya menyelesaikan satu referensi kanvas tersimpan; permintaan berulang dan bersamaan mengembalikan kanvas berizin yang sama tanpa mereset isi atau keanggotaan. Basis data memastikan kunci referensi unik. Kanvas yang sudah ada dengan mode persistensi berbeda menimbulkan konflik, dan pemanggil tanpa izin tidak dapat menggunakannya kembali. Membuat kanvas persisten tanpa referensi menghasilkan kanvas baru yang terpisah. Penghapusan kanvas menghapus referensinya sehingga kanvas dapat dibuat lagi.
-
-### Validasi nama
-
-`npm test` memeriksa nama binding dengan detektor pohon sintaks lokal, termasuk bootstrap, skrip, pengujian, dan fixture. Kesalahan penguraian menggagalkan validasi. Fixture regresi mencakup deklarasi, parameter, anggota privat, penegasan tipe TypeScript, dan nama khusus tipe yang sah. Lihat [standar penamaan host](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.id.md#nama-binding) untuk kebijakan bersama. Istilah lazim seperti `args`, `db`, dan LDAP `dn` diperbolehkan sebagai nama mandiri. Nama gabungan, termasuk tipe dan metode upstream, memakai kata lengkap seperti `DatabaseExecutor`, `createDatabaseExecutor`, dan `baseDistinguishedName`; API milik komponen memakai satu nama kanonis pada deklarasi, ekspor, dan pemanggil. Alias ekspor yang hanya mengganti nama menggagalkan validasi. Token satuan ukuran (`ms`, `sec`, `px`, `rad`, `deg`) tetap disingkat dalam nama gabungan seperti `INVITE_EXPIRY_MS` dan `widthPx`; singkatan gabungan lainnya tetap diperluas.
+- [Standar modul dan dokumentasi host](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.id.md)

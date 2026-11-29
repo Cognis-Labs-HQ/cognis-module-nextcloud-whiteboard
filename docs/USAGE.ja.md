@@ -8,50 +8,24 @@ Cognis で共同編集できる描画キャンバスを作成し、共有でき�
 
 ## 使用例
 
-Whiteboard を開いて New Board または保存済みボードを選びます。接続状態を確認してから、権限に応じて描画または閲覧します。
+**サービスの設定**
 
-**サービスを構成する**
+1. 管理画面でNextcloud Whiteboardの設定を開き、WhiteboardサーバーURLと、それに対応する16文字以上のAPIキーを入力します。
+2. 画像アップロード上限をバイト単位で設定します。既定値は1,048,576バイトで、`0` は画像の貼り付けを無効にします。保存して接続テストを行ってからモジュールを有効にします。Cognisと各ブラウザーがサーバーに接続でき、リバースプロキシがWebSocketアップグレードを通す必要があります。
 
-モジュールを有効化し、**Nextcloud Whiteboard Settings** を開いて次を入力します。
+**作成・編集・共有**
 
-- `https://whiteboard.example.com:3002` などの **Whiteboard Server URL**
-- バイト単位の**画像アップロード上限**（`0` は貼り付け画像のアップロードを無効化）
-- 短時間のセッショントークンを署名する、16 文字以上の共有秘密である **API キー**
+1. `/whiteboards` を開き、新しいボードまたは保存済みボードを選びます。キャンバスの接続が完了してから編集します。
+2. 描画、図形、テキスト、選択の各ツールを使います。元に戻す・やり直すで修正できます。マウスの中央ボタンでドラッグすると自分の表示だけを移動し、共有の描画は変わりません。
+3. 所有者は共有を開き、読み取りまたは書き込み権限を付与します。読み取り専用の受信者は移動と拡大縮小ができますが、編集できません。リンク共有は提供されたリンクを開き、Cognisのアクセス確認を通してください。
+4. 管理者は次のコマンドで準備状態とボード一覧を確認できます。
 
-保存時に値が検証され、必要なブラウザー接続用にサーバー origin が登録されます。`cognisctl modules:nextcloud-whiteboard:ping` で稼働状態を確認し、管理者は `cognisctl modules:nextcloud-whiteboard:whiteboards` でボードを一覧できます。
-
-**ボードを開いて共有する**
-
-ユーザーは `/whiteboards` でボードを作成または選択し、`/whiteboard?id=<board-id>` で編集します。`instantCanvas=1` を追加するとコンパクトな統合キャンバスになります。ツールバーは選択、フリーハンド、図形、矢印、テキスト、消しゴム、元に戻す・やり直す、色、線幅、画像貼り付け、履歴、名前変更、クリアに対応します。
-
-所有者はツールバーからホストの共有ポップアップを開き、読み取りまたは書き込み権限を付与できます。アカウント受信者は直接ボードを開き、リンク受信者はホストの共有 Flow で解決され、付与された Capability だけを受け取ります。
-
-永続キャンバスのメンバーシップは、公開 CTX capability `whiteboard:membership` だけで制御します。`add` と `remove` 関数はキャンバス ID と正規の実行者およびユーザーのアカウント ID を受け取り、キャンバス所有者を認可して、参加者を一人ずつ変更します。
-
-**Capability で統合する**
-
-他コンポーネントのルートをハードコードしたり内部実装をインポートしたりせず、公開 Capability を `ctx` から解決します。
-
-```js
-const getEmbedUrl = ctx.getCapability("whiteboard:getEmbedUrl");
-const fetchBoardData = ctx.getCapability("whiteboard:fetchBoardData");
-const spawnWhiteboardWindow = ctx.getCapability(
-    "whiteboard:spawnWhiteboardWindow",
-);
-
-const url = getEmbedUrl(boardId, { instantCanvas: true });
-const board = await fetchBoardData(boardId);
-// board.createdByAccountId は正規の Cognis アカウント ID です。
-await spawnWhiteboardWindow({
-    title: "Shared canvas",
-    createdBy: ownerHandle,
-    participants: participantHandles,
-});
+```sh
+cognisctl modules:nextcloud-whiteboard:ping
+cognisctl modules:nextcloud-whiteboard:whiteboards
 ```
 
-ボード ID がなければ `getEmbedUrl` は `null` を返します。モジュール API が利用不能な場合や、呼び出し元に対象ボードへのアクセス権がない場合、非同期 Capability は失敗します。
-
-キャンバスの準備完了と書き込み権限は所有者が確認する別々の状態です。読み込み後の接続説明は全閲覧者が利用できます。描画と履歴は書き込みアクセスが必要で、読み取り専用の受信者にはパンとズームを案内します。利用できない編集・共有操作は経路とステップ数から除外します。
+管理画面 → Whiteboardsでは、すべて・有効・問題ありのフィルターと確認付きの削除を利用できます。削除すると保存済み内容と共有が失われます。後で作る代替ボードは空であり、削除した描画を復元するものではありません。
 
 ## 期待される結果
 

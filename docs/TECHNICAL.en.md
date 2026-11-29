@@ -1,6 +1,6 @@
 # Technical Reference
 
-Public interfaces, configuration and lifecycle of Whiteboard.
+Whiteboard stores authorized boards and scene snapshots in Cognis and transports live updates through a configured Nextcloud Whiteboard Socket.IO server. Integrations consume public canvas contracts rather than reconstructing its routes or sessions.
 
 ## Interfaces
 
@@ -37,9 +37,26 @@ Routes are rooted at `/api/v1/modules/nextcloud-whiteboard`:
 
 Boundary validation limits request sizes, normalizes identifiers, and authorizes before business logic. Unavailable dependencies return a service-unavailable response; operational failures are logged with safe structured metadata.
 
-## Configuration
+### Installed command syntax
 
-The module manifest declares its supported settings and dependencies. Configure only the owning module or its declared authentication adapter through Administration; enabled and disabled entrypoints follow the manifest.
+```text
+cognisctl modules:nextcloud-whiteboard:ping
+cognisctl modules:nextcloud-whiteboard:whiteboards
+```
+
+### Server canvas contracts
+
+Trusted server callers resolve the following through ctx; fetching metadata or building a URL does not grant a user access:
+
+- `whiteboard:enableTest()` returns `{ok, code, message, data?}` after checking stored configuration and HTTP liveness. This does not replace websocket preflight for a canvas session.
+- `whiteboard:getEmbedUrl(whiteboardId, options?)` returns a local canvas URL, or null for an empty ID.
+- `whiteboard:fetchBoardData(whiteboardId)` returns metadata, including canonical `createdByAccountId` and `resourceReference`, or null when absent.
+- `whiteboard:spawnWhiteboardWindow({createdBy, title?, participants?, resourceType?, resourceId?, disposable?})` creates/resolves a canvas and returns a launch descriptor with `whiteboardId`, `launchUrl`, access and window options. It does not itself open a browser window.
+- `whiteboard:membership.add/remove({whiteboardId, actorAccountId, userAccountId})` changes one retained-board participant at a time. The actor must own the board; disposable membership and removing its owner are rejected.
+- `whiteboard:sourceBinding.bind/release({whiteboardId, actorAccountId, sourceType, sourceId})` permits the verified owner or administrator to claim/release an exact integration binding.
+- `whiteboard:deleteCanvas({whiteboardId, actorAccountId})` permits the owner, an administrator or the sole participant and performs shared-resource cleanup before deleting records.
+
+## Configuration
 
 ### Configuration and validation
 
@@ -93,15 +110,15 @@ Canvas implementation lives in `api/canvas/` and `ui/canvas/` with short filenam
 
 ### Page Guides
 
-Provider tests check the public contract, all four translations, availability rules, rollback and rejection of unsupported host versions.
-
 The canvas deletion explanation highlights the displayed Delete control. The first usable target is selected inside the tutorial section and the step is skipped when no matching control is available.
-
-The shared host provides queued floating actions. First visits offer Next/Finish without Cancel or Skip; replays offer Skip before the last visible step. Restart Tutorial appears after the first visible step. Completion survives content updates. Explicit highlightNext flags enable only a breathing animation for explanatory steps; reduced motion disables it. Each stage highlights a distinct rendered control in UI order. Guides stay bound to the current view, handle empty and optional states, and release their resources on navigation or owner removal.
 
 On the Whiteboard homepage, choose New Board or a saved board. This deliberate action starts the drawing branch, which waits for the owner to finish loading the canvas. Only then do the drawing tools, canvas/history and save/share explanations appear. Next without opening a board bypasses that branch; an already open canvas starts directly with the tools. Hidden or failed-loading canvases never qualify as ready.
 
 The administration configuration guide keeps the host section as its discovery boundary and highlights the module-rendered form containing the server URL, API key and upload limit. Composer layout identifiers are not tutorial targets.
+
+### Reusable canvas references
+
+`createCanvas` and `createDisposableCanvas` accept a generic `resourceType` and `resourceId`. Supplying both resolves one stored canvas reference; repeated and concurrent requests return the same authorized canvas without resetting its contents or membership. The database enforces uniqueness of the reference key. An existing canvas with a different disposal mode is a conflict, and unauthorized callers cannot reuse it. Omitting the reference when creating a persistent canvas creates a new independent canvas. Deleting a canvas removes its reference, permitting later recreation.
 
 ## Security
 
@@ -125,10 +142,4 @@ Use only the public `ctx` capabilities and flows listed in the manifest. Do not 
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### Reusable canvas references
-
-`createCanvas` and `createDisposableCanvas` accept a generic `resourceType` and `resourceId`. Supplying both resolves one stored canvas reference; repeated and concurrent requests return the same authorized canvas without resetting its contents or membership. The database enforces uniqueness of the reference key. An existing canvas with a different disposal mode is a conflict, and unauthorized callers cannot reuse it. Omitting the reference when creating a persistent canvas creates a new independent canvas. Deleting a canvas removes its reference, permitting later recreation.
-
-### Naming validation
-
-`npm test` checks binding names with the local syntax-tree detector, including bootstrap, scripts, tests and fixtures. Parsing errors fail validation. The detector regression fixtures cover declarations, parameters, private members, TypeScript assertions and legitimate type-only names. See the [host naming standard](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md#binding-names) for the shared policy. Conventional vocabulary such as `args`, `db` and LDAP `dn` is accepted as standalone names. Composite identifiers, including upstream types and methods, use expanded words such as `DatabaseExecutor`, `createDatabaseExecutor` and `baseDistinguishedName`; owned APIs use one canonical name across declarations, exports and callers. Naming-only export aliases fail validation. Measurement-unit tokens (`ms`, `sec`, `px`, `rad`, `deg`) stay abbreviated within composites, such as `INVITE_EXPIRY_MS` and `widthPx`; other composite abbreviations still expand.
+- [Host module and documentation standards](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md)

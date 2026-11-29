@@ -8,50 +8,24 @@ Administrator harus mengatur server Whiteboard dan kunci API. Cognis dan peramba
 
 ## Contoh
 
-Buka Whiteboard lalu pilih New Board atau papan tersimpan. Tunggu status koneksi, kemudian menggambar atau melihat sesuai akses Anda.
-
 **Mengonfigurasi layanan**
 
-Aktifkan modul, buka **Nextcloud Whiteboard Settings**, lalu isi:
+1. Buka pengaturan Nextcloud Whiteboard di Administration. Masukkan URL server Whiteboard dan kunci API server yang sesuai, sedikitnya 16 karakter.
+2. Tetapkan batas unggahan gambar dalam byte. Nilai bawaan 1 048 576 byte; `0` menonaktifkan unggahan gambar tempel. Simpan dan jalankan uji aktivasi sebelum mengaktifkan modul. Cognis dan setiap peramban harus dapat mengakses server; proksi balik harus meneruskan peningkatan websocket.
 
-- **URL Server Whiteboard**, misalnya `https://whiteboard.example.com:3002`;
-- **batas unggah gambar** dalam byte, dengan `0` untuk menonaktifkan unggahan gambar tempel; dan
-- **kunci API**, rahasia bersama minimal 16 karakter untuk menandatangani token sesi berumur pendek.
+**Membuat, menyunting, dan berbagi**
 
-Penyimpanan pengaturan memvalidasi nilai dan mendaftarkan origin server untuk koneksi browser yang diperlukan. Gunakan `cognisctl modules:nextcloud-whiteboard:ping` untuk memeriksa kesiapan dan `cognisctl modules:nextcloud-whiteboard:whiteboards` untuk mencantumkan papan sebagai administrator.
+1. Buka `/whiteboards`, lalu pilih Papan Baru atau papan tersimpan. Tunggu kanvas terhubung sebelum menyunting.
+2. Pilih alat gambar, bentuk, teks, atau seleksi. Gunakan urungkan/ulangi untuk memperbaiki perubahan. Menyeret dengan tombol tengah hanya menggeser tampilan Anda, bukan gambar bersama.
+3. Sebagai pemilik, buka Berbagi dan berikan akses baca atau tulis. Penerima hanya-baca dapat menggeser dan memperbesar tampilan, tetapi tidak menyunting. Buka berbagi tautan melalui tautan yang diberikan agar Cognis memeriksa akses.
+4. Administrator dapat memeriksa kesiapan dan daftar papan:
 
-**Membuka dan membagikan papan**
-
-Pengguna membuka `/whiteboards` untuk membuat atau memilih papan dan `/whiteboard?id=<board-id>` untuk mengerjakannya. Tambahkan `instantCanvas=1` untuk kanvas integrasi ringkas. Bilah alat mendukung pemilihan, gambar bebas, bentuk, panah, teks, penghapus, urungkan/ulangi, warna, lebar goresan, tempel gambar, riwayat, penggantian nama, dan pembersihan.
-
-Pemilik dapat membuka popup berbagi host dari bilah alat dan memberi akses baca atau tulis. Penerima akun membuka papan secara langsung; penerima tautan diselesaikan melalui flow berbagi host dan hanya menerima capability yang diberikan.
-
-Keanggotaan kanvas persisten hanya dikendalikan melalui kapabilitas CTX publik `whiteboard:membership`. Fungsi `add` dan `remove` menerima ID kanvas beserta ID akun pelaku dan pengguna yang kanonis, mengotorisasi pemilik kanvas, lalu mengubah satu peserta setiap kali.
-
-**Mengintegrasikan melalui capability**
-
-Dapatkan capability publik dari `ctx`; jangan mengodekan route komponen lain atau mengimpor internalnya:
-
-```js
-const getEmbedUrl = ctx.getCapability("whiteboard:getEmbedUrl");
-const fetchBoardData = ctx.getCapability("whiteboard:fetchBoardData");
-const spawnWhiteboardWindow = ctx.getCapability(
-    "whiteboard:spawnWhiteboardWindow",
-);
-
-const url = getEmbedUrl(boardId, { instantCanvas: true });
-const board = await fetchBoardData(boardId);
-// board.createdByAccountId adalah ID akun Cognis kanonis.
-await spawnWhiteboardWindow({
-    title: "Shared canvas",
-    createdBy: ownerHandle,
-    participants: participantHandles,
-});
+```sh
+cognisctl modules:nextcloud-whiteboard:ping
+cognisctl modules:nextcloud-whiteboard:whiteboards
 ```
 
-`getEmbedUrl` mengembalikan `null` tanpa ID papan. Capability asinkron menolak saat API modul tidak tersedia atau pemanggil tidak berhak mengakses papan.
-
-Kesiapan kanvas dan izin tulis merupakan status terpisah yang dikonfirmasi pemilik. Setelah pemuatan, penjelasan koneksi tersedia bagi semua penonton. Langkah gambar dan riwayat memerlukan akses tulis; penerima hanya baca mendapat panduan geser/perbesar. Aksi edit dan berbagi yang tidak tersedia dikecualikan dari alur dan jumlah langkah.
+Administration → Whiteboards menyediakan filter Semua, Aktif, dan Bermasalah serta penghapusan dengan konfirmasi. Penghapusan membuang isi tersimpan dan mencabut berbagi; pengganti yang dibuat kemudian adalah papan kosong, bukan pemulihan gambar terhapus.
 
 ## Hasil yang Diharapkan
 

@@ -4,7 +4,10 @@ Erstellen und teilen Sie gemeinsame Zeichenflächen in Cognis.
 
 ## Möglichkeiten
 
-Zeichnen Sie, ergänzen Sie Formen und Text, öffnen Sie gespeicherte Tafeln und arbeiten Sie gemeinsam. Empfänger mit Lesezugriff können die Zeichenfläche ansehen und verschieben.
+- Boards mit Zeichnen, Formen, Text, Auswahl, eingefügten Bildern und Rückgängig/Wiederholen gestalten.
+- Gespeicherte Boards erneut öffnen und Lese- oder Schreibzugriff für Konten oder Linkempfänger teilen.
+- Eine schreibgeschützte Ansicht verschieben und zoomen, ohne die gemeinsame Zeichnung zu ändern.
+- Administratoren können Besitzer, aktive Nutzer und problematische Zeichenflächen prüfen und bei Bedarf das Löschen bestätigen.
 
 ## Vor dem Start
 

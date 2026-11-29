@@ -4,7 +4,10 @@ Create and share collaborative drawing canvases in Cognis.
 
 ## What You Can Do
 
-Draw, add shapes and text, browse saved boards and work with other participants. Read-only recipients can inspect and navigate a canvas.
+- Create boards with drawing, shapes, text, selection, image paste and undo/redo.
+- Reopen saved boards and share read or write access with accounts or link recipients.
+- Pan and zoom a read-only board without changing the shared drawing.
+- Administrators can inspect owners, active users and troubled canvases and confirm deletion when needed.
 
 ## Before You Start
 

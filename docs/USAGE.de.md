@@ -8,50 +8,24 @@ Ein Administrator muss Whiteboard-Server und API-Schlüssel einrichten. Cognis u
 
 ## Beispiele
 
-Öffnen Sie Whiteboard und wählen Sie eine neue oder gespeicherte Tafel. Warten Sie auf den Verbindungsstatus und zeichnen oder lesen Sie entsprechend Ihren Rechten.
-
 **Dienst konfigurieren**
 
-Aktivieren Sie das Modul, öffnen Sie **Nextcloud Whiteboard Settings** und geben Sie Folgendes an:
+1. In der Administration die Nextcloud-Whiteboard-Einstellungen öffnen. Whiteboard-Server-URL und den passenden API-Schlüssel mit mindestens 16 Zeichen eingeben.
+2. Die Bildgrenze in Bytes festlegen. Standard sind 1 048 576 Bytes; `0` deaktiviert eingefügte Bilder. Speichern und den Aktivierungstest vor dem Einschalten ausführen. Cognis und jeder Browser müssen den Server erreichen; ein Reverse-Proxy muss Websocket-Upgrades weitergeben.
 
-- die **Whiteboard-Server-URL**, zum Beispiel `https://whiteboard.example.com:3002`;
-- das **Bild-Upload-Limit** in Bytes, wobei `0` das Hochladen eingefügter Bilder deaktiviert; und
-- den **API-Schlüssel**, ein gemeinsames Geheimnis mit mindestens 16 Zeichen zum Signieren kurzlebiger Sitzungstoken.
+**Erstellen, bearbeiten und teilen**
 
-Beim Speichern werden die Werte validiert und der Server-Ursprung für die erforderlichen Browserverbindungen registriert. Prüfen Sie die Bereitschaft mit `cognisctl modules:nextcloud-whiteboard:ping`; Administratoren können Boards mit `cognisctl modules:nextcloud-whiteboard:whiteboards` auflisten.
+1. `/whiteboards` öffnen und Neues Board oder ein gespeichertes Board wählen. Vor dem Zeichnen auf die Verbindung warten.
+2. Zeichen-, Formen-, Text- oder Auswahlwerkzeuge verwenden. Rückgängig/Wiederholen korrigiert Änderungen. Ziehen mit mittlerer Maustaste verschiebt nur die eigene Ansicht.
+3. Als Besitzer Freigeben öffnen und Lese- oder Schreibzugriff vergeben. Nur lesende Empfänger können verschieben und zoomen, aber nicht bearbeiten. Linkfreigaben über ihren bereitgestellten Link öffnen, damit Cognis den Zugriff prüft.
+4. Als Administrator gespeicherte Boards und Bereitschaft abfragen:
 
-**Board öffnen und freigeben**
-
-Benutzer öffnen `/whiteboards`, um ein Board anzulegen oder auszuwählen, und `/whiteboard?id=<board-id>`, um daran zu arbeiten. `instantCanvas=1` aktiviert die kompakte Integrationsfläche. Die Werkzeugleiste unterstützt Auswahl, Freihandzeichnen, Formen, Pfeile, Text, Radieren, Rückgängig/Wiederholen, Farben, Strichbreiten, eingefügte Bilder, Verlauf, Umbenennen und Leeren.
-
-Eigentümer können über die Werkzeugleiste den Freigabedialog des Hosts öffnen und Lese- oder Schreibzugriff erteilen. Kontoempfänger öffnen das Board direkt; Linkempfänger werden über die Freigabe-Flows des Hosts aufgelöst und erhalten nur die freigegebenen Capabilities.
-
-Die Mitgliedschaft dauerhafter Arbeitsflächen wird ausschließlich über die öffentliche CTX-Capability `whiteboard:membership` gesteuert. Ihre Funktionen `add` und `remove` akzeptieren eine Canvas-ID sowie kanonische Konto-IDs für Akteur und Benutzer, autorisieren den Canvas-Eigentümer und ändern jeweils einen Teilnehmer.
-
-**Über Capabilities integrieren**
-
-Lösen Sie öffentliche Capabilities über `ctx` auf, statt Routen anderer Komponenten fest zu codieren oder deren Interna zu importieren:
-
-```js
-const getEmbedUrl = ctx.getCapability("whiteboard:getEmbedUrl");
-const fetchBoardData = ctx.getCapability("whiteboard:fetchBoardData");
-const spawnWhiteboardWindow = ctx.getCapability(
-    "whiteboard:spawnWhiteboardWindow",
-);
-
-const url = getEmbedUrl(boardId, { instantCanvas: true });
-const board = await fetchBoardData(boardId);
-// board.createdByAccountId ist die kanonische Cognis-Konto-ID.
-await spawnWhiteboardWindow({
-    title: "Shared canvas",
-    createdBy: ownerHandle,
-    participants: participantHandles,
-});
+```sh
+cognisctl modules:nextcloud-whiteboard:ping
+cognisctl modules:nextcloud-whiteboard:whiteboards
 ```
 
-`getEmbedUrl` liefert ohne Board-ID `null`. Die asynchronen Capabilities schlagen fehl, wenn die Modul-API nicht verfügbar ist oder der Aufrufer keinen Zugriff auf das angeforderte Board hat.
-
-Bereitschaft und Schreibberechtigung sind getrennte, vom Besitzer bestätigte Zustände. Nach dem Laden sehen alle Betrachter die Verbindungserklärung. Zeichen- und Verlaufsschritte erfordern Schreibzugriff; schreibgeschützte Empfänger erhalten stattdessen eine Anleitung zum Verschieben und Zoomen. Unverfügbare Bearbeitungs- und Freigabeaktionen entfallen aus Ablauf und Schrittzahl.
+Administration → Whiteboards bietet Alle, Aktive und Problematische sowie bestätigtes Löschen. Löschen entfernt gespeicherte Inhalte und widerruft Freigaben; ein späterer Ersatz ist leer und stellt keine gelöschte Zeichnung wieder her.
 
 ## Erwartete Ergebnisse
 

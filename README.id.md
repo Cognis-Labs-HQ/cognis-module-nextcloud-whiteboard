@@ -4,7 +4,10 @@ Buat dan bagikan kanvas gambar kolaboratif di Cognis.
 
 ## Yang Dapat Anda Lakukan
 
-Menggambar, menambah bentuk dan teks, membuka papan tersimpan, serta bekerja bersama peserta lain. Penerima hanya-baca dapat melihat dan menavigasi kanvas.
+- Buat papan dengan gambar, bentuk, teks, seleksi, tempel gambar, dan urungkan/ulangi.
+- Buka kembali papan tersimpan serta bagikan akses baca atau tulis kepada akun atau penerima tautan.
+- Geser dan perbesar papan hanya-baca tanpa mengubah gambar bersama.
+- Administrator dapat memeriksa pemilik, pengguna aktif, dan kanvas bermasalah serta mengonfirmasi penghapusan bila diperlukan.
 
 ## Sebelum Memulai
 

@@ -30,3 +30,4 @@ Die Syntaxbaumprüfung erfasst JavaScript- und TypeScript-Quelltext, Werkzeuge, 
 - [4b2745a](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4b2745a8cbb3be64b2a0079931350cfbea63dadb)
 - [33e5b34](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/33e5b3468e3ad19a327401320b39864cec12fba1)
 - [14b57cf](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/14b57cf2c76b2ea638368f7a5a5356b3822d5e9c)
+- [b5d12ac](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/b5d12ac9acdcda84e6ecbf39f7dd68cbc811528c)

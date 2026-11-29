@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.16",
+    "version": "2.4.17",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -105,7 +105,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "f3878b942ea4be881d41ee140b8937af9665371f86eab729cd041274642de466"
+            "sha256": "0f2264862ddaa7d29dc36e8ce1be2c3b546f2b171e54c5b5ec39b8cd4c83dfcf"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -385,7 +385,7 @@
         },
         {
             "path": "api/tests/module-structure.test.js",
-            "sha256": "45cd21b2b31873c1831e52e3a1cfe97c5e52318bd99cb18ded73d21c9c74c83b"
+            "sha256": "41296f85eb85d87e338955bd7ba22b0117a09f6f6b0681266a8e4de67849b8e2"
         },
         {
             "path": "api/tests/origin-registration.test.js",
@@ -477,11 +477,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "755bf640c641439a41c8ecf5070bdec8e6dede156ca7c2b61dc6205653c1f86e"
+            "sha256": "5934725260d4b89fbc4a5051ce6af52c305062202f9eb5fdc1a915455372ee83"
         },
         {
             "path": "package.json",
-            "sha256": "a33ecd255097b844343eef65b065ce444b1821b7194b0e36d8cf970d02513a5b"
+            "sha256": "a12131ad86debdff680e87d4d6b84330955673bab231c4dfea07c46e6d885730"
         },
         {
             "path": "routes.json",
@@ -613,7 +613,7 @@
         },
         {
             "path": "tooling/scripts/lint-readable.mjs",
-            "sha256": "fff2e006b2709345baafe18b4147c00541cd3f83d78ff113bb82032f2abcb45f"
+            "sha256": "80f7244d65958e44a5690ac68dff61c884326132d8fd8ec8abae2c4e31f11af0"
         },
         {
             "path": "ui/administration/canvases.js",
@@ -729,19 +729,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "d546736e801a52447643e2c9bc8b86e0caa07f216c75729f6d86c3dfc7f9e951"
+            "sha256": "2101e3f48cf275b1766fcadb5de0f513ee17cb91a31598fbbf46fefb9e852c58"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "d66754f87ff1d9e4f8d66eaaedcae907cad22fbe9219a008d4d74290a5552553"
+            "sha256": "c7b168bd0423de0e21b11aeec566dceff135e3c6f43b271a9a0004fd9183b3e3"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "577c7c8bf7e7a06b1a637c2e91cc2023430daf3615ee63bb905aa8a9b481393c"
+            "sha256": "406274ba24a129647839563c5eb03d9d5fe9b1bb24444e424ae5d867bf431c21"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "339d407a81bd4a900acc5b6f02603ebfbb60d6d38d027ee3c801f44c7ca61c90"
+            "sha256": "56e686ccac452a7d9858651c978c5a907c56e34d428591a80613cf2cc23c45ad"
         },
         {
             "path": "ui/navbar.js",

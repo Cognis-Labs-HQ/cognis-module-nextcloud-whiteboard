@@ -35,3 +35,4 @@ Syntax-tree naming validation scans JavaScript and TypeScript source, tooling, t
 - [33e5b34](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/33e5b3468e3ad19a327401320b39864cec12fba1)
 - [14b57cf](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/14b57cf2c76b2ea638368f7a5a5356b3822d5e9c)
 - [b5d12ac](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/b5d12ac9acdcda84e6ecbf39f7dd68cbc811528c)
+- [aeb4b77](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/aeb4b776af9c7e7e41d70da86e4f0d6354a1b366)

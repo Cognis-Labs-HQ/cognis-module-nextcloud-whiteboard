@@ -1,0 +1,36 @@
+# Penggunaan
+
+Buat dan bagikan kanvas gambar kolaboratif di Cognis.
+
+## Prasyarat
+
+Administrator harus mengatur server Whiteboard dan kunci API. Cognis dan peramban harus dapat menjangkaunya. Penyuntingan memerlukan akses tulis ke papan yang dipilih.
+
+## Contoh
+
+**Mengonfigurasi layanan**
+
+1. Buka pengaturan Nextcloud Whiteboard di Administration. Masukkan URL server Whiteboard dan kunci API server yang sesuai, sedikitnya 16 karakter.
+2. Tetapkan batas unggahan gambar dalam byte. Nilai bawaan 1 048 576 byte; `0` menonaktifkan unggahan gambar tempel. Simpan dan jalankan uji aktivasi sebelum mengaktifkan modul. Cognis dan setiap peramban harus dapat mengakses server; proksi balik harus meneruskan peningkatan websocket.
+
+**Membuat, menyunting, dan berbagi**
+
+1. Buka `/whiteboards`, lalu pilih Papan Baru atau papan tersimpan. Tunggu kanvas terhubung sebelum menyunting.
+2. Pilih alat gambar, bentuk, teks, atau seleksi. Gunakan urungkan/ulangi untuk memperbaiki perubahan. Menyeret dengan tombol tengah hanya menggeser tampilan Anda, bukan gambar bersama.
+3. Sebagai pemilik, buka Berbagi dan berikan akses baca atau tulis. Penerima hanya-baca dapat menggeser dan memperbesar tampilan, tetapi tidak menyunting. Buka berbagi tautan melalui tautan yang diberikan agar Cognis memeriksa akses.
+4. Administrator dapat memeriksa kesiapan dan daftar papan:
+
+```sh
+cognisctl modules:nextcloud-whiteboard:ping
+cognisctl modules:nextcloud-whiteboard:whiteboards
+```
+
+Administration → Whiteboards menyediakan filter Semua, Aktif, dan Bermasalah serta penghapusan dengan konfirmasi. Penghapusan membuang isi tersimpan dan mencabut berbagi; pengganti yang dibuat kemudian adalah papan kosong, bukan pemulihan gambar terhapus.
+
+## Hasil yang Diharapkan
+
+Peserta berizin melihat papan bersama. Perubahan gambar tersinkronisasi; menggeser hanya memindahkan tampilan Anda. Menyimpan kanvas sementara membuat salinan yang dipertahankan.
+
+## Pemecahan Masalah
+
+Periksa jangkauan server, dukungan proksi websocket, dan kunci saat persiapan gagal. Akses hanya-baca menyembunyikan tindakan sunting; minta akses tulis kepada pemilik.

@@ -128,6 +128,8 @@ Die Konfigurationsanleitung verwendet den Host-Abschnitt weiterhin als Suchberei
 
 ## Sicherheit
 
+Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Whiteboards beziehen ihre für das Ziel autorisierte Sitzung vor der Verbindungsprüfung. Das Echtzeit-Token erlaubt Schreibzugriffe nur mit der ermittelten Schreibberechtigung.
+
 Eigentümer und gespeicherte Zugriffe bestimmen Lesen, Bearbeiten und Teilen. Der externe Serverschlüssel bleibt serverseitig; der Browser erhält kurzlebige Tafelsitzungsdaten. Websocket-Ursprünge und Proxy-Upgrades müssen zum Dienst passen. Clientdiagnosen verwenden ui:log mit sicheren Fehlernamen; Fehlermeldungen bleiben lokalisiert.
 
 ### Sicherheit und Betriebsbedingungen

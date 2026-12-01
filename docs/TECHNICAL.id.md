@@ -130,6 +130,8 @@ Panduan konfigurasi administrasi tetap memakai bagian host sebagai batas penemua
 
 ## Keamanan
 
+Rute sumber daya memperoleh klaim tamu terverifikasi melalui `share:getGuestClaims`, lalu memeriksa izin untuk target dan tindakan yang diminta. Rute akun dan administrasi memerlukan sesi akun. Host harus menyediakan kontrak penerimaan tamu Share. Papan tulis bersama memperoleh sesi yang disahkan untuk target sebelum memeriksa koneksi. Kredensial waktu nyata mengizinkan penulisan hanya jika izin yang diperoleh memperbolehkannya.
+
 Pemilik papan dan entri akses tersimpan mengatur baca, sunting, serta berbagi. Kunci server eksternal tetap di server; peramban menerima kredensial sesi papan berumur pendek. Asal websocket dan upgrade proksi harus sesuai layanan. Diagnostik klien memakai ui:log dengan nama galat aman, sedangkan umpan balik tetap terlokalisasi.
 
 ### Keamanan dan batasan operasional

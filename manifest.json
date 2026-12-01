@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.17",
+    "version": "2.4.18",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -99,7 +99,8 @@
         "ui:resourceLoader",
         "ui:scopedActions",
         "share:deleteResourceShares",
-        "auth:accountStore"
+        "auth:accountStore",
+        "share:getGuestClaims"
     ],
     "license": "AGPL-3.0-or-later",
     "files": [
@@ -241,11 +242,11 @@
         },
         {
             "path": "api/index.js",
-            "sha256": "8af87c7e3dc14b36ec9214ef2c2112764bc49b60bc5d8335aab9e42cf2c72418"
+            "sha256": "f338e431a99efc165775ed8b371a738ddcb2a2b6e1fd4ba6a9a8232a94abff44"
         },
         {
             "path": "api/reuse/access.js",
-            "sha256": "19be3f827264017552d23d59e62e1700dd5495b3aacb38fc189796d62dd2117e"
+            "sha256": "f1274a87cf70a78ef52389e8f5a6bdc4d4f98fd2803a7cb23e79317af98107aa"
         },
         {
             "path": "api/reuse/account-handle.js",
@@ -305,7 +306,7 @@
         },
         {
             "path": "api/routes/boards/index.js",
-            "sha256": "6cac4e49dccd9cdf15001a1e59b579d151431361ed2f16e85090c49a08ced2b0"
+            "sha256": "7c8d1ed9c93611322f6645a7cd5fafa0e612b0f5a2ff9e884de2174d1aa9ca84"
         },
         {
             "path": "api/routes/config/index.js",
@@ -313,7 +314,7 @@
         },
         {
             "path": "api/routes/image/index.js",
-            "sha256": "a22daa2884897c2184bc1b431806bc74d72cf2c2d659cbc3984ad932d241890e"
+            "sha256": "677f78687694d7ca8a382d2e6d24915786622cd6d3bfc5f5a978a9ea59a403a0"
         },
         {
             "path": "api/sharing/hooks.js",
@@ -372,8 +373,8 @@
             "sha256": "f235da6994f8b9ee0e384582acff27b32c419c9ab0cb769ef99384ec0f5651a9"
         },
         {
-            "path": "api/tests/logging-boundary.test.js",
-            "sha256": "4932d2e7198cff80da061f3bbe79511f7839cce31277101256bd0712028962ae"
+            "path": "api/tests/guest-admission.test.js",
+            "sha256": "73a7bb0b54b017c8f4ac09b3b3b79d96c2fbd5bae0fade42a8e58eed71e96eb0"
         },
         {
             "path": "api/tests/manifest-targets.test.js",
@@ -445,19 +446,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "c20729762b9dc7578b3aff7145337b5a09224ab73f4a7751f2d21a60c48dedb5"
+            "sha256": "1bf687a0ba7b6c8f0ee83047904f7b4b874fc0f315c2d054a28dea774761d15a"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "66a67d2bcb0c602f09c8b6044dd5d97d6ee90027901657ab273d084946419b8d"
+            "sha256": "282ffeab1ce787a4a5012909b2b6edbd751eb636e02ea56fe85cfc530ae7bc47"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "6643dab1d048cabc8f48509b2adcd21c44c39957cac4595fd8754f63fb34c581"
+            "sha256": "500cb0540557516c29b420b004a63b8d0e98f5f37d5b4471b4fab380fc0340ab"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "6c709a2be2c5330ef02ce84735cffb1a86bbb360a7798b26a7aaa667b7e19643"
+            "sha256": "4bc3b5c3d82e707f2892d1764be767d94d719fd75e15622b5f548c025753fc7c"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -477,11 +478,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "5934725260d4b89fbc4a5051ce6af52c305062202f9eb5fdc1a915455372ee83"
+            "sha256": "f5ecc6f9109378ed1a7e11cc5bf1e30d38745462ad4add2c880dcc9bcd70a0f8"
         },
         {
             "path": "package.json",
-            "sha256": "a12131ad86debdff680e87d4d6b84330955673bab231c4dfea07c46e6d885730"
+            "sha256": "65e45b1801b5b05b9a204aa8dbabbb4faa1eb1f14fede057e1235a0cac388aee"
         },
         {
             "path": "routes.json",
@@ -524,20 +525,12 @@
             "sha256": "6c7bc3db562011501842b94dad497df8a3d31490192fbc38e1a74d8e600a9099"
         },
         {
-            "path": "tests/ambiguous-names.test.js",
-            "sha256": "56327d73a6c156af7ee9ec4502604845c28d802650bc72178093b87d0385c1c4"
-        },
-        {
             "path": "tests/bootstrap-capabilities.test.js",
             "sha256": "8640ee9f7a1cd15c68f2713df408e2f0063bed480d16241e7da2967026d56dc3"
         },
         {
             "path": "tests/documentation-convention.test.js",
             "sha256": "ba840ac4122b8567b3f648ce2aafbac847fc48720dd008b95d5f43665a9fb950"
-        },
-        {
-            "path": "tests/fixtures/naming-cases.json",
-            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
         },
         {
             "path": "tests/language-keys.test.js",
@@ -616,6 +609,18 @@
             "sha256": "80f7244d65958e44a5690ac68dff61c884326132d8fd8ec8abae2c4e31f11af0"
         },
         {
+            "path": "tooling/tests/ambiguous-names.check.js",
+            "sha256": "90a9fb3da826889e7579c4293eb59f8a7454c95241348cdd71d9946d1cda63a5"
+        },
+        {
+            "path": "tooling/tests/fixtures/naming-cases.json",
+            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
+        },
+        {
+            "path": "tooling/tests/logging-boundary.check.js",
+            "sha256": "1e60ecad9baa2b3976c922a1e3e2005bfa7ad3d062f81cd8da50e8673e8bc051"
+        },
+        {
             "path": "ui/administration/canvases.js",
             "sha256": "cd0576395e92bdda576dbb76dfbf218a8fc85f87206f365f1d3d9a4b9dbdcf7a"
         },
@@ -633,7 +638,7 @@
         },
         {
             "path": "ui/app/index.js",
-            "sha256": "e2cb03d3bf5288a16a6b9a6ea6d7981c21131606308c434729b1e2dd80f14564"
+            "sha256": "c496e8de2b975afd327d345b167dc8b2912b0e0e414c53e254c8e43c9cdb8a88"
         },
         {
             "path": "ui/app/overlay.js",
@@ -641,7 +646,7 @@
         },
         {
             "path": "ui/app/preflight.js",
-            "sha256": "6ad4e0acd19b4ac7ec94e28c3daa2ae3734b0f61aa1eab6b0104ae0ba0df920e"
+            "sha256": "df788cf8c1cb3865ce8f50f11068a49884e424e5d5143ab723e47c0bdbc92630"
         },
         {
             "path": "ui/app/presence.js",
@@ -946,6 +951,10 @@
         {
             "path": "ui/tests/scene-updates.test.js",
             "sha256": "6d5e7c6c607b387a975428c165e11a926eb33e475c7d027a67d0a8274c992153"
+        },
+        {
+            "path": "ui/tests/shared-open-board.test.js",
+            "sha256": "01a758dd7d2aeddc1448788b84da9529247c265c37d1f772e63e576436605492"
         },
         {
             "path": "ui/tests/status.test.js",

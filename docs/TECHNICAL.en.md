@@ -122,6 +122,8 @@ The administration configuration guide keeps the host section as its discovery b
 
 ## Security
 
+Resource routes obtain verified guest claims through `share:getGuestClaims`, then check permissions for the exact target and requested action. Account and management routes require an account session. The host must provide the Share guest-admission contract. Shared Whiteboards obtain a target-authorized session before probing the connection. The realtime credential allows writes only when the resolved permission grants them.
+
 Board owners and stored access entries govern reading, editing and sharing. The external server key stays server-side; the browser receives a short-lived board session credential. Websocket origins and proxy upgrades must match the configured service. Client diagnostics use ui:log with safe error names, while failure feedback remains localized.
 
 ### Authorization and sharing

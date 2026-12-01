@@ -6,6 +6,11 @@
 
 Die automatische Prüfung markiert neue Fehlerprotokolle mit fest codiertem Freitext. Verwenden Sie stabile Ereigniskennungen und strukturierte Metadaten für die Diagnose.
 
+## Diagnoseprüfung aktualisieren
+
+Die Prüfung löst Protokollmeldungen und Aliasse in ihrem jeweiligen Gültigkeitsbereich auf. Fehlen Git oder die Historie des Arbeitsverzeichnisses, meldet CI den übersprungenen Vergleich und setzt den Build fort.
+
 ## Commits
 
 - [81c3688](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/81c3688efa5a4bb786e2be62feddbb94118db7e6)
+- [2eb94e8](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/2eb94e856ea4949c2d5fb7cd21172d1f1077c51f)

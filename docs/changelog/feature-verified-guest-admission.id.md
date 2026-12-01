@@ -13,3 +13,4 @@ Token sesi Whiteboard kini menegakkan izin tulis yang telah ditentukan pada serv
 ## Komit
 
 - [7d08f5e](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/7d08f5e91549c0922580d30255902ecf3cc1e0ba)
+- [e48ff88](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/e48ff88c853e1d1f163842002fa29bb0c018ff0a)

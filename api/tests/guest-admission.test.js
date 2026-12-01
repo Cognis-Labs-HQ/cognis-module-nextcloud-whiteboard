@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
 import {
-    createMemoryDb,
+    createMemoryDatabase,
     createRouterCapture,
     createJsonResponse,
     registerApiRoutes,
@@ -13,7 +13,7 @@ import { NextcloudWhiteboardStore } from "../store.js";
 const base = "/api/v1/modules/nextcloud-whiteboard";
 
 async function fixture() {
-    const database = createMemoryDb();
+    const database = createMemoryDatabase();
     const store = new NextcloudWhiteboardStore({
         db: database,
         profileIdentity: testProfileIdentity,
@@ -211,9 +211,9 @@ test("unrelated resources and revoked grants remain inaccessible", async () => {
 
 test("ordinary and share-prefixed accounts remain accounts; pending sessions stay denied", async () => {
     const { request } = await fixture();
-    for (const sub of ["ordinary-account", "share:ordinary-account"]) {
+    for (const subject of ["ordinary-account", "share:ordinary-account"]) {
         const session = {
-            sub,
+            sub: subject,
             purpose: "session",
             role: "user",
             setupPending: false,

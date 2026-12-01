@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
 import { withFlowRuntime } from "./reuse/flow-runtime.js";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -40,12 +41,12 @@ function createRuntime({ conflictingCapabilityId } = {}) {
         registerCapabilityProvider: registerUi,
         registerNavbarPlugin: registerUi,
         registerSpaRoute: registerUi,
-        registerStaticDir: registerUi,
+        registerStaticDirectory: registerUi,
     };
     return { ctx, events, publicCapabilities };
 }
 
-test("bootstrap verifies Jitsi contracts before exposing the UI", () => {
+test("bootstrap publishes canvas contracts before exposing the UI", () => {
     const runtime = createRuntime();
 
     bootstrapModule(withFlowRuntime(runtime.ctx));
@@ -74,4 +75,21 @@ test("bootstrap withholds UI when a server capability conflicts", () => {
         /module_capability_conflict/,
     );
     assert.equal(runtime.events.includes("ui"), false);
+});
+
+test("every locale documents the server capabilities registered by bootstrap", () => {
+    const runtime = createRuntime();
+    bootstrapModule(withFlowRuntime(runtime.ctx));
+    for (const language of ["en", "de", "id", "ja"]) {
+        const technical = readFileSync(
+            new URL(`../docs/TECHNICAL.${language}.md`, import.meta.url),
+            "utf8",
+        );
+        for (const capabilityId of runtime.publicCapabilities.keys()) {
+            assert.ok(
+                technical.includes(capabilityId),
+                `Missing ${language} public contract: ${capabilityId}`,
+            );
+        }
+    }
 });

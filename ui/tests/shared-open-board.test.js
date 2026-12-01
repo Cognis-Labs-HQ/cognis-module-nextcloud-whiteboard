@@ -94,6 +94,10 @@ const hostModules = {
 };
 globalThis[Symbol.for("cognis.uiCtx")] = {
     capabilities: {
+        bind(name) {
+            assert.equal(name, "ui:log");
+            return () => {};
+        },
         get(name) {
             if (name === "ui:reuse")
                 return {

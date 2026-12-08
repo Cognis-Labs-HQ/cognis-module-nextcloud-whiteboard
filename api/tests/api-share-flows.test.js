@@ -10,9 +10,55 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { WHITEBOARD_LIVENESS_TIMEOUT_MS } from "../configuration/index.js";
 import { NextcloudWhiteboardStore } from "../store.js";
+import { registerWhiteboardShareFlowHooks } from "../sharing/hooks.js";
 
 import { issueAccessToken, requireTestAuth } from "../../tests/reuse/auth.js";
 import { testProfileIdentity } from "../../tests/reuse/profile-identity.js";
+
+test("the whiteboard share status closes when only guests remain on the canvas", async () => {
+    let resolveStatus;
+    const store = new NextcloudWhiteboardStore({
+        db: createMemoryDatabase(),
+        profileIdentity: testProfileIdentity,
+    });
+    await store.ensureSchema();
+    const board = await store.createWhiteboard({
+        title: "Planning",
+        createdBy: "owner",
+        participants: [],
+    });
+    registerWhiteboardShareFlowHooks({
+        ctx: {
+            flow: {
+                exists: (id) => id === "share:guestSessionStatus",
+                extend(id, stage, _options, handler) {
+                    assert.equal(id, "share:guestSessionStatus");
+                    assert.equal(stage, "resolve");
+                    resolveStatus = handler;
+                },
+            },
+        },
+        store,
+    });
+    const status = (resourceType = "whiteboard") =>
+        resolveStatus({ input: { resourceType, resourceId: board.id } });
+    const presence = (username, options) =>
+        store.upsertPresence({
+            whiteboardId: board.id,
+            username,
+            sessionId: username,
+            ...options,
+        });
+    assert.deepEqual(await status(), { closed: false });
+    await presence("owner", { active: true });
+    await presence("guest:visitor", { active: true, guest: true });
+    assert.deepEqual(await status(), { closed: false });
+    await presence("owner", { active: false, sessionOpen: true });
+    assert.deepEqual(await status(), { closed: false });
+    await presence("owner", { active: false, sessionOpen: false });
+    assert.deepEqual(await status(), { closed: true });
+    assert.equal(await status("calendar"), null);
+});
 
 test("nextcloud whiteboard registers share hooks on its scoped ctx flow", () => {
     const database = createMemoryDatabase();

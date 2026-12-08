@@ -666,6 +666,7 @@ export class NextcloudWhiteboardStore {
         displayName,
         guest,
         active = true,
+        sessionOpen = false,
         pointer = null,
         selection = null,
     }) {
@@ -687,7 +688,7 @@ export class NextcloudWhiteboardStore {
                 session_id: String(sessionId ?? ""),
                 display_name: String(displayName || username || "Guest"),
                 guest: guest ? 1 : 0,
-                active: active ? 1 : 0,
+                active: active ? 1 : sessionOpen ? 2 : 0,
                 pointer_x: hasPointer ? String(pointerX) : null,
                 pointer_y: hasPointer ? String(pointerY) : null,
                 pointer_style: hasPointer
@@ -721,6 +722,7 @@ export class NextcloudWhiteboardStore {
             displayName: String(row.display_name || row.username),
             guest: Number(row.guest ?? 0) === 1,
             active: Number(row.active ?? 0) === 1,
+            idleSession: Number(row.active ?? 0) === 2,
             pointer:
                 Number.isFinite(Number(row.pointer_x)) &&
                 Number.isFinite(Number(row.pointer_y)) &&

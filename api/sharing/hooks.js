@@ -2,6 +2,7 @@ import {
     getFirstMatchingStageResult,
     getFirstStageResult,
 } from "../reuse/flow-helpers.js";
+import { isGuestPresence, isOpenPresence } from "../reuse/presence.js";
 
 export function registerWhiteboardShareFlowHooks({
     ctx,
@@ -13,6 +14,30 @@ export function registerWhiteboardShareFlowHooks({
     whiteboardUiAsset,
     installedFlowIds = new Set(),
 }) {
+    if (
+        ctx.flow?.exists?.("share:guestSessionStatus") &&
+        !installedFlowIds.has("share:guestSessionStatus")
+    ) {
+        ctx.flow.extend(
+            "share:guestSessionStatus",
+            "resolve",
+            { id: "nextcloud-whiteboard:resolve-shared-session-status" },
+            async ({ input }) => {
+                if (input?.resourceType !== "whiteboard") return null;
+                await store.ensureSchema();
+                const board = await store.getWhiteboardById(input.resourceId);
+                if (!board) return { closed: true };
+                const rows = await store.listPresence(board.id);
+                const now = Date.now();
+                const current = rows.filter((row) => isOpenPresence(row, now));
+                return {
+                    closed:
+                        current.length > 0 && current.every(isGuestPresence),
+                };
+            },
+        );
+        installedFlowIds.add("share:guestSessionStatus");
+    }
     if (
         ctx.flow?.exists?.("mint-share-token") &&
         !installedFlowIds.has("mint-share-token")
@@ -179,6 +204,7 @@ export function registerWhiteboardShareFlowHooks({
                     return null;
                 return {
                     mountScriptUrl: whiteboardUiAsset("app/index.js"),
+                    liveSession: true,
                     stringsBaseUrl: [
                         "/static/modules/nextcloud-whiteboard/languages",
                     ],

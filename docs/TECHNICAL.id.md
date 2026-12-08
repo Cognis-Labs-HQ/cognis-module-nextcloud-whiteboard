@@ -128,6 +128,10 @@ Panduan konfigurasi administrasi tetap memakai bagian host sebagai batas penemua
 
 `createCanvas` dan `createDisposableCanvas` menerima `resourceType` dan `resourceId` generik. Keduanya menyelesaikan satu referensi kanvas tersimpan; permintaan berulang dan bersamaan mengembalikan kanvas berizin yang sama tanpa mereset isi atau keanggotaan. Basis data memastikan kunci referensi unik. Kanvas yang sudah ada dengan mode persistensi berbeda menimbulkan konflik, dan pemanggil tanpa izin tidak dapat menggunakannya kembali. Membuat kanvas persisten tanpa referensi menghasilkan kanvas baru yang terpisah. Penghapusan kanvas menghapus referensinya sehingga kanvas dapat dibuat lagi.
 
+### Sesi Langsung untuk Tamu
+
+Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hanya tamu yang tersisa. Cognis Share menampilkan pilihan masuk atau mendaftar.
+
 ## Keamanan
 
 Rute sumber daya memperoleh klaim tamu terverifikasi melalui `share:getGuestClaims`, lalu memeriksa izin untuk target dan tindakan yang diminta. Rute akun dan administrasi memerlukan sesi akun. Host harus menyediakan kontrak penerimaan tamu Share. Papan tulis bersama memperoleh sesi yang disahkan untuk target sebelum memeriksa koneksi. Kredensial waktu nyata mengizinkan penulisan hanya jika izin yang diperoleh memperbolehkannya.

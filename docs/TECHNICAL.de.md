@@ -126,6 +126,10 @@ Wählen Sie auf der Whiteboard-Startseite Neue Zeichenfläche oder eine gespeich
 
 Die Konfigurationsanleitung verwendet den Host-Abschnitt weiterhin als Suchbereich und hebt das vom Modul dargestellte Formular mit Server-URL, API-Schlüssel und Uploadlimit hervor. Layoutkennungen des Composers sind keine Tutorialziele.
 
+### Live-Sitzungen für Gäste
+
+Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegebenen Sitzung, wenn nur noch Gäste anwesend sind. Cognis Share zeigt die Anmelde- und Registrierungsoptionen an.
+
 ## Sicherheit
 
 Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Whiteboards beziehen ihre für das Ziel autorisierte Sitzung vor der Verbindungsprüfung. Das Echtzeit-Token erlaubt Schreibzugriffe nur mit der ermittelten Schreibberechtigung.

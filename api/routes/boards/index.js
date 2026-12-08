@@ -11,8 +11,7 @@ import {
     resolveRequesterUsername,
 } from "../../reuse/access.js";
 import { WHITEBOARD_LIVENESS_TIMEOUT_MS } from "../../configuration/index.js";
-
-const PRESENCE_ACTIVE_WINDOW_MS = 15_000;
+import { isCurrentPresence, isGuestPresence } from "../../reuse/presence.js";
 
 export function registerBoardRoutes(
     router,
@@ -287,18 +286,13 @@ export function registerBoardRoutes(
             const rows = await store.listPresence(whiteboard.id);
             const profileCache = new Map();
             const presence = [];
-            const activeCutoff = Date.now() - PRESENCE_ACTIVE_WINDOW_MS;
+            const now = Date.now();
             for (const entry of rows) {
-                const lastSeenAt = Date.parse(entry.lastSeenAt || 0);
-                if (
-                    !entry.active ||
-                    !Number.isFinite(lastSeenAt) ||
-                    lastSeenAt < activeCutoff
-                )
-                    continue;
+                if (!isCurrentPresence(entry, now)) continue;
+                const guest = isGuestPresence(entry);
                 let handle = "";
                 let avatarKey = null;
-                if (!entry.guest && !entry.username.startsWith("guest:")) {
+                if (!guest) {
                     handle = entry.username;
                     if (!profileCache.has(handle)) {
                         profileCache.set(
@@ -317,7 +311,7 @@ export function registerBoardRoutes(
                     displayName: entry.displayName,
                     handle,
                     avatarKey,
-                    guest: entry.guest || entry.username.startsWith("guest:"),
+                    guest,
                     active: entry.active,
                     pointer: entry.pointer,
                     selection: entry.selection,
@@ -363,6 +357,7 @@ export function registerBoardRoutes(
                     displayName: access.displayName || access.username,
                     guest: access.username.startsWith("guest:"),
                     active: body.active !== false,
+                    sessionOpen: body.sessionOpen === true,
                     pointer: body.pointer,
                     selection: body.selection,
                 });

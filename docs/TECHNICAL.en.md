@@ -120,6 +120,10 @@ The administration configuration guide keeps the host section as its discovery b
 
 `createCanvas` and `createDisposableCanvas` accept a generic `resourceType` and `resourceId`. Supplying both resolves one stored canvas reference; repeated and concurrent requests return the same authorized canvas without resetting its contents or membership. The database enforces uniqueness of the reference key. An existing canvas with a different disposal mode is a conflict, and unauthorized callers cannot reuse it. Omitting the reference when creating a persistent canvas creates a new independent canvas. Deleting a canvas removes its reference, permitting later recreation.
 
+### Live Guest Sessions
+
+The provider checks current presence for shared sessions and reports closure when only guests remain. Cognis Share owns the sign-in and registration prompt.
+
 ## Security
 
 Resource routes obtain verified guest claims through `share:getGuestClaims`, then check permissions for the exact target and requested action. Account and management routes require an account session. The host must provide the Share guest-admission contract. Shared Whiteboards obtain a target-authorized session before probing the connection. The realtime credential allows writes only when the resolved permission grants them.

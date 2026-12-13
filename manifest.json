@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.18",
+    "version": "2.4.20",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -285,6 +285,10 @@
             "sha256": "cf4090be5f1fc00086dff26962eb9acb21c7c489e3d3bc7e80cee17f3457a367"
         },
         {
+            "path": "api/reuse/presence.js",
+            "sha256": "29fe00df0ecd4daad031e1e03dd4645d528b393dc5fbc96ac05378634f17408a"
+        },
+        {
             "path": "api/reuse/providers.js",
             "sha256": "f014e1e53baf84607688db468feeb92667109fab3d05549f801a573e96ed886f"
         },
@@ -306,7 +310,7 @@
         },
         {
             "path": "api/routes/boards/index.js",
-            "sha256": "7c8d1ed9c93611322f6645a7cd5fafa0e612b0f5a2ff9e884de2174d1aa9ca84"
+            "sha256": "3cda094672477d28652a5c78dbfcca94d1fdccd1bf56f3f70f0361f0234017f9"
         },
         {
             "path": "api/routes/config/index.js",
@@ -318,11 +322,11 @@
         },
         {
             "path": "api/sharing/hooks.js",
-            "sha256": "0a3096119975b2e5cb6876d063c87673966907ec4e8b829b54e85be232072a85"
+            "sha256": "a79febccd3a10249790a964c460d3974a3dcdb8954f94198f7f18bf49cbfaf5a"
         },
         {
             "path": "api/store.js",
-            "sha256": "c14dcc6b7e6f0330b3cc5ecfbced9db1924c0614a5dd23456af3e74be299a371"
+            "sha256": "0dd188dfc24fd163df5376a59914969db7f6175b03a9f368b9792e3f25d5480e"
         },
         {
             "path": "api/tests/administration.test.js",
@@ -338,7 +342,7 @@
         },
         {
             "path": "api/tests/api-share-flows.test.js",
-            "sha256": "2cb794a04a86ec2a82e4823f5591d940aab83cd64877ac0665518cd13f07042e"
+            "sha256": "1b7c1ea34298184c227607751f76c07a31f0c9eb0278268184fe75d3f3d8c1ca"
         },
         {
             "path": "api/tests/deletion.test.js",
@@ -446,19 +450,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "1bf687a0ba7b6c8f0ee83047904f7b4b874fc0f315c2d054a28dea774761d15a"
+            "sha256": "919c7f6b0d1b2fda085fd97d4085b67d98622008f6e532ebdc3cc1bf07499997"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "282ffeab1ce787a4a5012909b2b6edbd751eb636e02ea56fe85cfc530ae7bc47"
+            "sha256": "af7f058e2e915c53b082be43fed2cfef60651ee6661c3e7bcbadcd5c132633db"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "500cb0540557516c29b420b004a63b8d0e98f5f37d5b4471b4fab380fc0340ab"
+            "sha256": "adb5332a7e37a5d61d2bed0a899812cdde2894c7da3d323d1812ab5d908f53c7"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "4bc3b5c3d82e707f2892d1764be767d94d719fd75e15622b5f548c025753fc7c"
+            "sha256": "c26ef22f8845426e91d25813661efedb2bb47604763e4d67c10cdf30aa9d447a"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -478,11 +482,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "f5ecc6f9109378ed1a7e11cc5bf1e30d38745462ad4add2c880dcc9bcd70a0f8"
+            "sha256": "ae42058ab015be5afb3896eefa0185b6600e373ecb28f7ba9e8e982d1dd209f3"
         },
         {
             "path": "package.json",
-            "sha256": "65e45b1801b5b05b9a204aa8dbabbb4faa1eb1f14fede057e1235a0cac388aee"
+            "sha256": "2f2eee5eeeab6eb34f88e4b62374e868b87cfb200d5323bc6f4c35d939b363d7"
         },
         {
             "path": "routes.json",
@@ -638,7 +642,7 @@
         },
         {
             "path": "ui/app/index.js",
-            "sha256": "c496e8de2b975afd327d345b167dc8b2912b0e0e414c53e254c8e43c9cdb8a88"
+            "sha256": "3708b3c7638491e886eb0c82b9ab4adfeb717b3a261a1efcab169276b9d10ca4"
         },
         {
             "path": "ui/app/overlay.js",

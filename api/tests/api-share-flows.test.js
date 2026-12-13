@@ -31,9 +31,14 @@ test("the whiteboard share status closes when only guests remain on the canvas",
         ctx: {
             flow: {
                 exists: (id) => id === "share:guestSessionStatus",
-                extend(id, stage, _options, handler) {
+                extend(id, stage, options, handler) {
                     assert.equal(id, "share:guestSessionStatus");
                     assert.equal(stage, "resolve");
+                    assert.equal(
+                        options.id,
+                        "nextcloud-whiteboard:resolveSharedSessionStatus",
+                    );
+                    assert.equal(resolveStatus, undefined);
                     resolveStatus = handler;
                 },
             },

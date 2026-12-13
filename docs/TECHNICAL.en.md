@@ -122,7 +122,7 @@ The administration configuration guide keeps the host section as its discovery b
 
 ### Live Guest Sessions
 
-The provider checks current presence for shared sessions and reports closure when only guests remain. Cognis Share owns the sign-in and registration prompt.
+Whiteboard registers `nextcloud-whiteboard:resolveSharedSessionStatus` on the `resolve` stage of `share:guestSessionStatus`. The provider checks current presence for shared sessions and reports closure when only guests remain. Cognis Share owns the sign-in and registration prompt.
 
 ## Security
 

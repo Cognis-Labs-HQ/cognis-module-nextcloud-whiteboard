@@ -21,7 +21,7 @@ export function registerWhiteboardShareFlowHooks({
         ctx.flow.extend(
             "share:guestSessionStatus",
             "resolve",
-            { id: "nextcloud-whiteboard:resolve-shared-session-status" },
+            { id: "nextcloud-whiteboard:resolveSharedSessionStatus" },
             async ({ input }) => {
                 if (input?.resourceType !== "whiteboard") return null;
                 await store.ensureSchema();

@@ -128,7 +128,7 @@ Whiteboard のホームで新規ボードまたは保存済みボードを選び
 
 ### ゲストのライブセッション
 
-モジュールは現在の参加状況を確認し、ゲストだけが残った場合に共有セッションの終了を報告します。Cognis Share がログインとアカウント作成を案内します。
+Whiteboard は `share:guestSessionStatus` の `resolve` ステージに `nextcloud-whiteboard:resolveSharedSessionStatus` を登録します。 モジュールは現在の参加状況を確認し、ゲストだけが残った場合に共有セッションの終了を報告します。Cognis Share がログインとアカウント作成を案内します。
 
 ## セキュリティ
 

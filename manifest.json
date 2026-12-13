@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.19",
+    "version": "2.4.20",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -322,7 +322,7 @@
         },
         {
             "path": "api/sharing/hooks.js",
-            "sha256": "5904aadcc99e3c69f4fc9980fa328100ebde98b10da5d4ef87a1a45a37d8b87d"
+            "sha256": "a79febccd3a10249790a964c460d3974a3dcdb8954f94198f7f18bf49cbfaf5a"
         },
         {
             "path": "api/store.js",
@@ -342,7 +342,7 @@
         },
         {
             "path": "api/tests/api-share-flows.test.js",
-            "sha256": "7f2f85398fb1b57577b55ef175a600339e63cef42ecb7cd66a2f37dfa020834d"
+            "sha256": "1b7c1ea34298184c227607751f76c07a31f0c9eb0278268184fe75d3f3d8c1ca"
         },
         {
             "path": "api/tests/deletion.test.js",
@@ -450,19 +450,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "eb361a10c8e1824c88a3626d18f2f8d8c3ce38a6330fedf511de7c45d53d3c61"
+            "sha256": "919c7f6b0d1b2fda085fd97d4085b67d98622008f6e532ebdc3cc1bf07499997"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "cc995bbc9ae2cac7f5aed859fd06b76a2286916fb910ca144c2a7d205ffdfbd5"
+            "sha256": "af7f058e2e915c53b082be43fed2cfef60651ee6661c3e7bcbadcd5c132633db"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "1c6b24053b94c1865e3e86f1e1a05b8c2477628ba7ecf34d0f88a1fdabd67eeb"
+            "sha256": "adb5332a7e37a5d61d2bed0a899812cdde2894c7da3d323d1812ab5d908f53c7"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "672cb69076ac3b9056d08abde1761d5f50aaaaa0d656414e71c4204b739876b5"
+            "sha256": "c26ef22f8845426e91d25813661efedb2bb47604763e4d67c10cdf30aa9d447a"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -482,11 +482,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "afd6925d61f7460973f57e3948998d883854abe1c5bfc76a45008a3da183336a"
+            "sha256": "ae42058ab015be5afb3896eefa0185b6600e373ecb28f7ba9e8e982d1dd209f3"
         },
         {
             "path": "package.json",
-            "sha256": "53fc4fb31827a17cac539e201ae8cb9f0c9f169663eb4cb8a6e1af69ace71fa4"
+            "sha256": "2f2eee5eeeab6eb34f88e4b62374e868b87cfb200d5323bc6f4c35d939b363d7"
         },
         {
             "path": "routes.json",

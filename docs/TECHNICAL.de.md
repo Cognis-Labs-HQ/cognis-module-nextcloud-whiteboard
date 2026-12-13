@@ -128,7 +128,7 @@ Die Konfigurationsanleitung verwendet den Host-Abschnitt weiterhin als Suchberei
 
 ### Live-Sitzungen für Gäste
 
-Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegebenen Sitzung, wenn nur noch Gäste anwesend sind. Cognis Share zeigt die Anmelde- und Registrierungsoptionen an.
+Whiteboard registriert `nextcloud-whiteboard:resolveSharedSessionStatus` in der Phase `resolve` von `share:guestSessionStatus`. Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegebenen Sitzung, wenn nur noch Gäste anwesend sind. Cognis Share zeigt die Anmelde- und Registrierungsoptionen an.
 
 ## Sicherheit
 

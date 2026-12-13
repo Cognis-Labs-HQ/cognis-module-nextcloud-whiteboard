@@ -130,7 +130,7 @@ Panduan konfigurasi administrasi tetap memakai bagian host sebagai batas penemua
 
 ### Sesi Langsung untuk Tamu
 
-Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hanya tamu yang tersisa. Cognis Share menampilkan pilihan masuk atau mendaftar.
+Whiteboard mendaftarkan `nextcloud-whiteboard:resolveSharedSessionStatus` pada tahap `resolve` dari `share:guestSessionStatus`. Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hanya tamu yang tersisa. Cognis Share menampilkan pilihan masuk atau mendaftar.
 
 ## Keamanan
 

@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.20",
+    "version": "2.4.21",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -466,27 +466,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "991e309c6b9aeb2428486e0e70c5a56081252022f25e40ebe74d174a90da8be9"
+            "sha256": "0b587710845affd1398ebf711cd7c868afa9ac7cac06b40cb698f68f0bce9f4d"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "9c634febddf9843c4dc5260e37289037d8b0110b06ea80a3bee938fc69db9fe7"
+            "sha256": "c100a187268e0ee2f4d08c3e9356459acbf2ca1a7f7f3a0be8b36c7874a1f1e7"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "0e4ea16af5f7974ca72149a50c18ddec2e24fb4f312e0ac65393d8c111fc1c0d"
+            "sha256": "a06ee4854a2efbfc3480e532c6529bb91cbbf8ceeb651abe4839a42a41727135"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "b25c0604aaf414ce221a9e1534847ccdb1a1642ce7ff276b9e32691830f95060"
+            "sha256": "437b9eeb427918cea3098b8d89859672cb73155ef7c00ef6d8edbdaee14af71e"
         },
         {
             "path": "package-lock.json",
-            "sha256": "ae42058ab015be5afb3896eefa0185b6600e373ecb28f7ba9e8e982d1dd209f3"
+            "sha256": "dadc447945d1cddacec99893cd33a324a97b00efadc6c5c1e5a3b6bd387fc2ae"
         },
         {
             "path": "package.json",
-            "sha256": "2f2eee5eeeab6eb34f88e4b62374e868b87cfb200d5323bc6f4c35d939b363d7"
+            "sha256": "8eb23e76ee47de8e9ae4eebe86f62c5d115cd3df68b4c4eed64b0dbb2477d341"
         },
         {
             "path": "routes.json",
@@ -646,7 +646,7 @@
         },
         {
             "path": "ui/app/overlay.js",
-            "sha256": "44a4e515cef7569ea0516978d5334627301855a819005f094defd263a525c92e"
+            "sha256": "e6b387f53a9df6c361dda016580514fdbeab12aea1769cf52a6e52eda0878a0c"
         },
         {
             "path": "ui/app/preflight.js",
@@ -738,19 +738,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "2101e3f48cf275b1766fcadb5de0f513ee17cb91a31598fbbf46fefb9e852c58"
+            "sha256": "81e089feaebeb12b3ced84c4b92d4332e7159f4d8321c77dffb57dc9ed185b6a"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "c7b168bd0423de0e21b11aeec566dceff135e3c6f43b271a9a0004fd9183b3e3"
+            "sha256": "d17c7e97bcacce3cdfec6deacb3f4c92d8e6f6d18a90dea0f9dcc24ddc40e47c"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "406274ba24a129647839563c5eb03d9d5fe9b1bb24444e424ae5d867bf431c21"
+            "sha256": "033068c0b8364636019224a533699ddfb91f2d6bea678885e9379b3030e566be"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "56e686ccac452a7d9858651c978c5a907c56e34d428591a80613cf2cc23c45ad"
+            "sha256": "311e012bf66b62a527000fe270793ca151ed33e80ad068e9d61e776bfe8ac45b"
         },
         {
             "path": "ui/navbar.js",
@@ -890,7 +890,7 @@
         },
         {
             "path": "ui/styles/whiteboards.css",
-            "sha256": "048918e7b54a51e45678a26671cd4df4424788b2802d87f7f9e554153761797e"
+            "sha256": "638e50cbd9803c44deebf031eebede4031e44d466eedc322e9137022f6d950dc"
         },
         {
             "path": "ui/templates/administration.js",
@@ -898,7 +898,7 @@
         },
         {
             "path": "ui/templates/canvas.js",
-            "sha256": "b43f3288516b40647d97f69577847fa1408872077e08721d80a2f712598ee449"
+            "sha256": "bbe4d4ce8020fa374fe5f63731c8ab5fc70ae42909fa3d80e5a5969f12eace54"
         },
         {
             "path": "ui/tests/admin-canvases.test.js",
@@ -930,7 +930,7 @@
         },
         {
             "path": "ui/tests/overlay.test.js",
-            "sha256": "45d41a821caf89e9361e2815a76fe8e41dce482551e754736ea2c7ef933c5652"
+            "sha256": "712379fd72dfb81b7736c3b46629262a4ed788e8177a6e68f3a019637766ebe8"
         },
         {
             "path": "ui/tests/page-tutorials.test.js",

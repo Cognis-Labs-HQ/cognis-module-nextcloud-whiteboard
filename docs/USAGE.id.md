@@ -15,7 +15,7 @@ Administrator harus mengatur server Whiteboard dan kunci API. Cognis dan peramba
 
 **Membuat, menyunting, dan berbagi**
 
-1. Buka `/whiteboards`, lalu pilih Papan Baru atau papan tersimpan. Tunggu kanvas terhubung sebelum menyunting.
+1. Buka `/whiteboards`, lalu pilih Papan Baru atau papan tersimpan. Tunggu kanvas terhubung sebelum menyunting. Jika ada beberapa papan tersimpan, ketik sebagian judul untuk menyaring daftar. Kosongkan kolom untuk melihat semua papan lagi.
 2. Pilih alat gambar, bentuk, teks, atau seleksi. Gunakan urungkan/ulangi untuk memperbaiki perubahan. Menyeret dengan tombol tengah hanya menggeser tampilan Anda, bukan gambar bersama.
 3. Sebagai pemilik, buka Berbagi dan berikan akses baca atau tulis. Penerima hanya-baca dapat menggeser dan memperbesar tampilan, tetapi tidak menyunting. Buka berbagi tautan melalui tautan yang diberikan agar Cognis memeriksa akses.
 4. Administrator dapat memeriksa kesiapan dan daftar papan:

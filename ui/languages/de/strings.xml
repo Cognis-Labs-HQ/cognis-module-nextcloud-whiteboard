@@ -2,6 +2,8 @@
 <resources>
     <string name="module.nextcloud.whiteboard.page.title">Nextcloud-Whiteboards</string>
     <string name="module.nextcloud.whiteboard.page.subtitle">Gemeinsam auf geteilten Zeichenflächen arbeiten</string>
+    <string name="module.nextcloud.whiteboard.filter.title">Boards nach Titel filtern</string>
+    <string name="module.nextcloud.whiteboard.filter.empty">Keine Treffer. Versuchen Sie einen anderen Titel oder leeren Sie das Suchfeld.</string>
     <string name="module.nextcloud.whiteboard.empty">Es sind noch keine Whiteboards verfügbar.</string>
     <string name="module.nextcloud.whiteboard.title">Whiteboard-Titel</string>
     <string name="module.nextcloud.whiteboard.participants">Teilnehmer-Kennungen</string>
@@ -141,7 +143,7 @@
     <string name="module.nextcloud.whiteboard.admin.canvases.issue.duplicatepath">Doppelter Zeichenflächenpfad</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.title">Whiteboard-Anleitung</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">Eine Zeichenfläche erstellen oder öffnen</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Klicken Sie auf Neue Zeichenfläche, um leer zu beginnen, oder wählen Sie unten eine gespeicherte Fläche. Die Zeichenanleitung beginnt nach dem Laden der Fläche.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Wählen Sie „Neues Whiteboard“ oder öffnen Sie ein gespeichertes Board. Bei mehreren Boards können Sie einen Teil des Titels eingeben. Die Anleitung geht weiter, sobald die Zeichenfläche geladen ist.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">Zeichenwerkzeuge</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Wählen Sie den Stift zum Freihandzeichnen, Formen oder Pfeile für Diagramme oder Text für Beschriftungen. Mit Auswahl verschieben Sie vorhandene Objekte und ändern ihre Größe.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">Zeichenfläche und Verlauf</string>

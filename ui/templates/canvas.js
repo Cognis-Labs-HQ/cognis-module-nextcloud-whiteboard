@@ -27,12 +27,6 @@ export function renderCanvasElement({
     const overlayMessage = hasActiveBoard
         ? translate("module.nextcloud.whiteboard.connecting.ellipsis")
         : translate("module.nextcloud.whiteboard.canvas.placeholder");
-    const boardList = boards
-        .map(
-            (board) =>
-                `<button type="button" class="whiteboard-overlay-board" data-board-id="${escapeHtml(board.id)}"><span class="whiteboard-overlay-board-title">${escapeHtml(board.title)}</span><span class="whiteboard-overlay-board-updated">${escapeHtml(formatDateTime(board.updatedAt, ""))}</span></button>`,
-        )
-        .join("");
     const toolButton = (tool, labelKey, icon) =>
         `<button type="button" data-tool="${tool}" class="whiteboard-tool${tool === "select" ? " active" : ""}" title="${escapeHtml(translate(labelKey))}" aria-label="${escapeHtml(translate(labelKey))}">${icon}</button>`;
 
@@ -76,9 +70,31 @@ export function renderCanvasElement({
         <div id="whiteboard-canvas-overlay" class="whiteboard-canvas-overlay" ${overlayHidden ? "hidden" : ""} aria-live="polite">
           <div class="whiteboard-start-panel">
             <p class="whiteboard-overlay-message">${escapeHtml(overlayMessage)}</p>
-            ${hasActiveBoard ? "" : `<div class="whiteboard-start-actions">${integrationCanvasMode || embedded ? "" : `<button type="button" id="whiteboard-start-new">${escapeHtml(translate("module.nextcloud.whiteboard.new.board"))}</button>`}</div><div class="whiteboard-overlay-board-list" data-count="${boards.length}">${boardList || `<p>${escapeHtml(translate("module.nextcloud.whiteboard.empty"))}</p>`}</div>`}
+            ${hasActiveBoard ? "" : renderBoardPicker(boards, translate, !integrationCanvasMode && !embedded)}
           </div>
         </div>
       </div>
     </div>`;
+}
+
+function renderBoardPicker(boards, translate, standalone) {
+    const filterLabel =
+        standalone && boards.length > 1
+            ? escapeHtml(translate("module.nextcloud.whiteboard.filter.title"))
+            : "";
+    const boardList = boards
+        .map(
+            (board) =>
+                `<button type="button" class="whiteboard-overlay-board" data-board-id="${escapeHtml(board.id)}"><span class="whiteboard-overlay-board-title">${escapeHtml(board.title)}</span><span class="whiteboard-overlay-board-updated">${escapeHtml(formatDateTime(board.updatedAt, ""))}</span></button>`,
+        )
+        .join("");
+    return `
+        <div class="whiteboard-start-actions">
+          ${standalone ? `<button type="button" id="whiteboard-start-new">${escapeHtml(translate("module.nextcloud.whiteboard.new.board"))}</button>` : ""}
+          ${filterLabel ? `<input id="whiteboard-filter" type="search" autocomplete="off" aria-label="${filterLabel}" placeholder="${filterLabel}" />` : ""}
+        </div>
+        <div class="whiteboard-overlay-board-list" data-count="${boards.length}">
+          ${boardList || `<p>${escapeHtml(translate("module.nextcloud.whiteboard.empty"))}</p>`}
+          ${filterLabel ? `<p id="whiteboard-no-matches" hidden>${escapeHtml(translate("module.nextcloud.whiteboard.filter.empty"))}</p>` : ""}
+        </div>`;
 }

@@ -2,6 +2,8 @@
 <resources>
     <string name="module.nextcloud.whiteboard.page.title">Papan tulis Nextcloud</string>
     <string name="module.nextcloud.whiteboard.page.subtitle">Berkolaborasi di atas kanvas gambar bersama</string>
+    <string name="module.nextcloud.whiteboard.filter.title">Filter papan menurut judul</string>
+    <string name="module.nextcloud.whiteboard.filter.empty">Tidak ada papan yang cocok. Coba judul lain atau kosongkan filter.</string>
     <string name="module.nextcloud.whiteboard.empty">Belum ada papan tulis yang tersedia.</string>
     <string name="module.nextcloud.whiteboard.title">Judul papan tulis</string>
     <string name="module.nextcloud.whiteboard.participants">Nama peserta</string>
@@ -141,7 +143,7 @@
     <string name="module.nextcloud.whiteboard.admin.canvases.issue.duplicatepath">Jalur kanvas duplikat</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.title">Panduan Papan Tulis</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">Buat Atau Buka Kanvas</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Klik Papan Baru untuk memulai kanvas kosong, atau pilih papan tersimpan di bawah untuk melanjutkan pekerjaan. Panduan menggambar dimulai setelah kanvas selesai dimuat.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Pilih Papan tulis baru atau buka papan tersimpan. Jika ada beberapa papan, ketik sebagian judul untuk menyaring daftar. Panduan berlanjut setelah kanvas dimuat.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">Alat Menggambar</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Pilih Pena untuk menggambar bebas, bentuk atau panah untuk diagram, atau Teks untuk label. Pilih memungkinkan Anda memindahkan dan mengubah ukuran objek yang ada.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">Kanvas dan Riwayat</string>

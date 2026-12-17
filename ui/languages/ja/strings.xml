@@ -2,6 +2,8 @@
 <resources>
     <string name="module.nextcloud.whiteboard.page.title">Nextcloud ホワイトボード</string>
     <string name="module.nextcloud.whiteboard.page.subtitle">共有の描画キャンバスでコラボレーション</string>
+    <string name="module.nextcloud.whiteboard.filter.title">タイトルで絞り込む</string>
+    <string name="module.nextcloud.whiteboard.filter.empty">該当するボードがありません。別のタイトルを試すか、入力を消してください。</string>
     <string name="module.nextcloud.whiteboard.empty">利用できるホワイトボードはまだありません。</string>
     <string name="module.nextcloud.whiteboard.title">ホワイトボードのタイトル</string>
     <string name="module.nextcloud.whiteboard.participants">参加者ハンドル</string>
@@ -141,7 +143,7 @@
     <string name="module.nextcloud.whiteboard.admin.canvases.issue.duplicatepath">キャンバスのパスが重複しています</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.title">ホワイトボードの使い方</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">キャンバスを作成・開く</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">「新規ボード」で空のキャンバスを作るか、下の保存済みボードを選んで作業を続けます。キャンバスの読み込み後に描画ガイドが始まります。</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">「新しいホワイトボード」を選ぶか、保存済みのボードを開きます。複数ある場合はタイトルの一部で絞り込めます。キャンバスが読み込まれるとガイドが続きます。</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">描画の道具</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">ペンで自由に描き、図形や矢印で図を作り、テキストでラベルを付けます。選択ツールで既存のオブジェクトを移動・拡大縮小できます。</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">キャンバスと履歴</string>

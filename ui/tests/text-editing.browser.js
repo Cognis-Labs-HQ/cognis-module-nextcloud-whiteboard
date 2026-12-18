@@ -105,6 +105,21 @@ async function exerciseEditor(page) {
     };
     const height = () =>
         page.evaluate(() => document.querySelector("textarea").offsetHeight);
+    await page.evaluate(() => {
+        document.querySelector('[data-text-toggle="italic"]').click();
+        document.querySelector("textarea").focus();
+    });
+    await press("Escape");
+    assert.deepEqual(
+        await page.evaluate(() => [
+            window.view.canUndo(),
+            window.view.getElements().length,
+            document.querySelector(".whiteboard-text-menu") === null,
+        ]),
+        [false, 0, true],
+    );
+    await page.evaluate(() => window.view.setTool("text"));
+    await click(1);
     await page.command("Input.insertText", { text: "First" });
     const single = await height();
     assert.ok(single > 0);
@@ -119,15 +134,22 @@ async function exerciseEditor(page) {
     assert.deepEqual(
         await page.evaluate(() => {
             const editor = document.querySelector("textarea");
-            editor.blur();
+            document.querySelector('[data-text-toggle="bold"]').click();
+            const size = document.querySelector("[data-text-size]");
+            size.value = "36";
+            size.dispatchEvent(new Event("change"));
             editor.focus();
             return [
                 window.commits.length,
                 window.view.getElements().length,
+                window.view.canUndo(),
+                editor.style.fontWeight,
+                editor.style.fontSize,
+                editor.offsetHeight,
                 editor.value,
             ];
         }),
-        [0, 0, "First\n\nLast"],
+        [0, 0, false, "700", "36px", 108, "First\n\nLast"],
     );
     await press("Enter", 2);
     assert.deepEqual(
@@ -138,14 +160,17 @@ async function exerciseEditor(page) {
                 element.text,
                 element.height,
                 element.autoSize,
+                element.fontWeight,
+                element.fontSize,
             ];
         }),
-        [1, "First\n\nLast", single * 3, true],
+        [1, "First\n\nLast", 108, true, "700", 36],
     );
+    const savedLineHeight = 36;
     await click(2);
-    assert.equal(await height(), single * 3);
+    assert.equal(await height(), savedLineHeight * 3);
     await page.command("Input.insertText", { text: "Draft" });
-    assert.equal(await height(), single);
+    assert.equal(await height(), savedLineHeight);
     await press("Escape");
     assert.deepEqual(
         await page.evaluate(() => {
@@ -161,9 +186,9 @@ async function exerciseEditor(page) {
     await click(2);
     await page.command("Input.insertText", { text: "Changed" });
     await press("Enter");
-    assert.equal(await height(), single * 2);
+    assert.equal(await height(), savedLineHeight * 2);
     await press("Backspace");
-    assert.equal(await height(), single);
+    assert.equal(await height(), savedLineHeight);
     await press("Enter", 2);
     assert.deepEqual(
         await page.evaluate(() => {
@@ -201,6 +226,6 @@ async function exerciseEditor(page) {
             window.view.destroy();
             return [saved.fontSize, saved.height, saved.width, saved.text];
         }),
-        [42, 84, 360, "One\nTwo"],
+        [42, 84, 280, "One\nTwo"],
     );
 }

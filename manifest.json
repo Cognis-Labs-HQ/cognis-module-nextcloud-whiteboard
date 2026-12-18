@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.24",
+    "version": "2.4.25",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -482,11 +482,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "0aa13ce4d3a20256f679c7815a57eb608d8c98ca80c06031195823dc292cc3f1"
+            "sha256": "9f1bcb4219af0b9012a4dd599059318026043bd81cd3acc437e40c65a620ce38"
         },
         {
             "path": "package.json",
-            "sha256": "4da31151432ef2545a42853676c69c29191e970daeb3b377cc0650ebd1919a22"
+            "sha256": "957c94625838c5057ff9341e682772169adbc8fa410bb9fa3b46d825a377a754"
         },
         {
             "path": "routes.json",
@@ -730,7 +730,7 @@
         },
         {
             "path": "ui/canvas/text.js",
-            "sha256": "08d9ccdd5d35f5ddc9f8270db093a55ea09b5d6f14b71d5ea62b339c8d2b9508"
+            "sha256": "471ebcb8ca58b39408c6a05dcb65cdfc7c9667fd62760d8d96798eabb4019898"
         },
         {
             "path": "ui/index.html",
@@ -970,7 +970,7 @@
         },
         {
             "path": "ui/tests/text-editing.browser.js",
-            "sha256": "7c0a957d7caefb2cb508d7ac0c13a8365d53836a3373ab3f23d2e3c5e1cd8f60"
+            "sha256": "c0e23b409514da0c154d6a1a89b7a9cb2037d5308482d6fca86ef5e25decadd3"
         },
         {
             "path": "ui/tests/text-rendering.test.js",

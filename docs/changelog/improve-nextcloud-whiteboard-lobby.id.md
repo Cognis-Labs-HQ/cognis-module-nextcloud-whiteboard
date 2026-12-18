@@ -12,7 +12,7 @@ Pemilik dapat mengeklik dua kali judul papan, mengubah namanya, lalu menekan Ent
 
 ## Sunting teks multibaris
 
-Di kotak teks, tekan Enter untuk baris baru dan Ctrl+Enter untuk menyimpan. Ukuran kotak teks mengikuti jumlah baris. Klik di luar kotak tetap membiarkan draf terbuka. Tekan Escape untuk membuang draf. Perubahan ukuran huruf langsung menyesuaikan tampilan draf. Ctrl+Enter menyimpan teks dengan ukuran yang dipilih.
+Di kotak teks, tekan Enter untuk baris baru dan Ctrl+Enter untuk menyimpan. Ukuran kotak teks mengikuti jumlah baris. Klik di luar kotak tetap membiarkan draf terbuka. Tekan Escape untuk membuang draf. Perubahan ukuran huruf langsung menyesuaikan tampilan draf. Ctrl+Enter menyimpan teks dengan ukuran yang dipilih. Anda dapat memformat kotak teks baru sebelum menyimpannya.
 
 ## Tampilkan panduan sesuai izin
 

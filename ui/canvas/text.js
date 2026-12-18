@@ -27,7 +27,17 @@ export function createWhiteboardTextTools({
     let fontCatalogPromise = null;
     let activeEditor = null;
 
+    function formattingTarget() {
+        return activeEditor?.draft?.() ?? getTextElement();
+    }
+
     function updateTextStyle(elementId, patch) {
+        const draft = activeEditor?.draft?.();
+        if (draft?.id === elementId) {
+            activeEditor.syncStyle({ ...draft, ...patch });
+            syncTextFormatMenu();
+            return;
+        }
         commitElements(
             getElements().map((item) => {
                 if (item.id !== elementId) return item;
@@ -76,7 +86,7 @@ export function createWhiteboardTextTools({
     }
 
     function syncTextFormatMenu() {
-        const element = getTextElement();
+        const element = formattingTarget();
         if (!element) {
             getTextFormatMenu()?.remove();
             setTextFormatMenu(null);
@@ -98,7 +108,11 @@ export function createWhiteboardTextTools({
         <select data-text-font aria-label="Font family"></select>
       `;
             parent.appendChild(textFormatMenu);
-            bindTextMenuEvents(textFormatMenu, updateTextStyle, getTextElement);
+            bindTextMenuEvents(
+                textFormatMenu,
+                updateTextStyle,
+                formattingTarget,
+            );
             setTextFormatMenu(textFormatMenu);
         }
         positionTextOverlay(textFormatMenu, element, -48);
@@ -212,10 +226,15 @@ export function createWhiteboardTextTools({
             activeEditor = null;
         }
 
-        activeEditor = { syncStyle, dispose };
+        activeEditor = {
+            syncStyle,
+            dispose,
+            draft: create ? () => element : null,
+        };
         applyFont();
         fitEditorToText();
         editorResizeObserver.observe(editor);
+        if (create) syncTextFormatMenu();
         editor.focus();
         editor.select();
         editor.addEventListener("input", fitEditorToText);

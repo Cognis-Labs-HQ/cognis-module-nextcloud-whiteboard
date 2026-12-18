@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.25",
+    "version": "2.4.26",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -466,27 +466,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "286c9b5ccdc755d4431afa1e8fa2252b93e4e8a65fe34cc34c67aeabc2c4116f"
+            "sha256": "980b3820846efbbd0f80e0ee07631b26c8f8ca859b11aba300bae556feb767d9"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "f927a756dd995660e1d8dda7909ffc413ee9d0a4ee1c8c9f95b74c08465d08a6"
+            "sha256": "813764e7a9975a12ccc54e3d4ee8d1087bf87c4bcb4eb284a69cc84a85297ff9"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "38823099867b87832140eb83e2878d36da5f55e6352d60ea33e2e1c8114f9a3c"
+            "sha256": "f44e745a3d982dabba48041031b5acbd0f8e8abe34d173241f7659971baf4483"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "0a6cb7aad489c00d2d36d9f17fbf5e59da4fdbf7e96d41063e4044f08718a605"
+            "sha256": "396e397ace9c4f9eb75b1ddef5fdc3f741bdc7c38a2697aaa695f485f5fae632"
         },
         {
             "path": "package-lock.json",
-            "sha256": "9f1bcb4219af0b9012a4dd599059318026043bd81cd3acc437e40c65a620ce38"
+            "sha256": "26f10083f36108dc9416c0458d9141a8b1beba1ae389ebfd6b1ffb143e0d9019"
         },
         {
             "path": "package.json",
-            "sha256": "957c94625838c5057ff9341e682772169adbc8fa410bb9fa3b46d825a377a754"
+            "sha256": "c17af902a5a088df92c400fc2222311277e00e8f9e85af3bc131331b9cf75a96"
         },
         {
             "path": "routes.json",
@@ -590,7 +590,7 @@
         },
         {
             "path": "tests/ui-registration.test.js",
-            "sha256": "78eb63e2c60d1d52c9247a5c65930e40bfc797569905845ba791086663d8b67e"
+            "sha256": "70d97277b436c2532bc61fdeca554c34bb7f149ef0dacb81c6e38b2c83397f3b"
         },
         {
             "path": "tooling/reuse/ambiguous-name-words.json",
@@ -694,7 +694,7 @@
         },
         {
             "path": "ui/canvas/elements.js",
-            "sha256": "61990940a41c88cac625ab1f0547e51ff400e7e2f1d73c699344d628b2f95188"
+            "sha256": "7f0653affc4e3e178e3d5cb4adbf87205f81f4f6c5bf709d9849fd5689902c11"
         },
         {
             "path": "ui/canvas/events.js",
@@ -702,7 +702,7 @@
         },
         {
             "path": "ui/canvas/index.js",
-            "sha256": "a9d8df52314d8a4cc7a3e9934f3780a8a07b5f9d50da3a5243cb90b66f315f13"
+            "sha256": "ac2acf51fa7be86a6487554f95ecba7f953aee695153fb9eeee7d17c742e050b"
         },
         {
             "path": "ui/canvas/render.js",
@@ -730,7 +730,7 @@
         },
         {
             "path": "ui/canvas/text.js",
-            "sha256": "471ebcb8ca58b39408c6a05dcb65cdfc7c9667fd62760d8d96798eabb4019898"
+            "sha256": "21631d25c193ea84ef68aef013a627f00d2f3fdef950add4dd13fb81010f04bd"
         },
         {
             "path": "ui/index.html",
@@ -890,7 +890,7 @@
         },
         {
             "path": "ui/styles/whiteboards.css",
-            "sha256": "5a1767da7ddead49e4a5844494925464dc5e1a7ada63ff6a506684de71722a06"
+            "sha256": "a7a30635746e6f69c090d061e7da31ac558f54061166183fe5b188ae7ce9a7e4"
         },
         {
             "path": "ui/templates/administration.js",
@@ -970,11 +970,11 @@
         },
         {
             "path": "ui/tests/text-editing.browser.js",
-            "sha256": "c0e23b409514da0c154d6a1a89b7a9cb2037d5308482d6fca86ef5e25decadd3"
+            "sha256": "dcdc62d8a606dfcaf3205e9c88f3bb02f4c2d790afa913d8a1b700b620abc3db"
         },
         {
             "path": "ui/tests/text-rendering.test.js",
-            "sha256": "ae9663c1f6331a84ea93dcad1cb9e8524b12c2af1a3e7082962d0b93fe044020"
+            "sha256": "414f673fd59654b212bee6b89ac0852d322ce862cc03d765ceb2718fe3220489"
         },
         {
             "path": "ui/tests/ui-gateway.test.js",

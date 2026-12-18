@@ -12,7 +12,7 @@ Als Besitzer können Sie den Titel mit einem Doppelklick bearbeiten und mit der 
 
 ## Mehrzeiligen Text bearbeiten
 
-Im Textfeld fügt die Eingabetaste eine neue Zeile ein. Strg+Eingabe speichert den Text. Das Textfeld wächst und schrumpft mit der Zeilenzahl. Ein Klick außerhalb lässt den Entwurf offen. Mit Esc verwerfen Sie ihn. Eine Änderung der Schriftgröße passt den Entwurf sofort an. Beim Speichern mit Strg+Eingabe bleibt die gewählte Größe erhalten. Auch neue Textfelder lassen sich vor dem Speichern formatieren.
+Im Textfeld fügt die Eingabetaste eine neue Zeile ein. Strg+Eingabe speichert den Text. Das Textfeld wächst und schrumpft mit der Zeilenzahl. Ein Klick außerhalb lässt den Entwurf offen. Mit Esc verwerfen Sie ihn. Eine Änderung der Schriftgröße passt den Entwurf sofort an. Beim Speichern mit Strg+Eingabe bleibt die gewählte Größe erhalten. Auch neue Textfelder lassen sich vor dem Speichern formatieren. Ziehen Sie an einer Ecke, um den Text proportional zu skalieren. Die gegenüberliegende Ecke bleibt fest und der Text bleibt lesbar.
 
 ## Passende Anleitung für das Whiteboard
 

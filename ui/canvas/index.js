@@ -134,13 +134,15 @@ export function createWhiteboardCanvas(
 
     function findAnchorAt(element, horizontalCoordinate, verticalCoordinate) {
         if (!element) return -1;
-        return getElementAnchorPoints(element).findIndex(
+        const distances = getElementAnchorPoints(element).map(
             ([anchorX, anchorY]) =>
                 Math.hypot(
                     anchorX - horizontalCoordinate,
                     anchorY - verticalCoordinate,
-                ) <= 10,
+                ),
         );
+        const nearest = Math.min(...distances);
+        return nearest <= 10 ? distances.indexOf(nearest) : -1;
     }
 
     function selectedElement() {
@@ -335,10 +337,9 @@ export function createWhiteboardCanvas(
         return selected?.type === "text" ? selected : null;
     }
 
-    function positionTextOverlay(overlay, element, yOffset = 0) {
+    function positionTextOverlay(overlay, element) {
         overlay.style.left = `${element.x - viewportOffsetX}px`;
-        overlay.style.top = `${element.y - viewportOffsetY + yOffset}px`;
-        overlay.style.width = `${Math.max(180, element.width ?? 180)}px`;
+        overlay.style.top = `${element.y - viewportOffsetY}px`;
     }
 
     const textTools = createWhiteboardTextTools({
@@ -627,14 +628,22 @@ export function createWhiteboardCanvas(
                     const nextBottom = topAnchors.has(activeAnchorIndex)
                         ? bottom
                         : bottom + deltaY;
-                    return scaleElementToBounds(element, {
-                        x: Math.min(nextX, nextRight),
-                        y: Math.min(nextY, nextBottom),
-                        width: Math.max(1, Math.abs(nextRight - nextX)),
-                        height: Math.max(1, Math.abs(nextBottom - nextY)),
-                        flipX: nextRight < nextX,
-                        flipY: nextBottom < nextY,
-                    });
+                    return scaleElementToBounds(
+                        element,
+                        {
+                            x: Math.min(nextX, nextRight),
+                            y: Math.min(nextY, nextBottom),
+                            width: Math.max(1, Math.abs(nextRight - nextX)),
+                            height: Math.max(1, Math.abs(nextBottom - nextY)),
+                            flipX: nextRight < nextX,
+                            flipY: nextBottom < nextY,
+                        },
+                        {
+                            original: originalElement,
+                            anchorIndex: activeAnchorIndex,
+                            context,
+                        },
+                    );
                 });
                 scheduleRender();
                 textTools.syncTextFormatMenu();
@@ -830,13 +839,7 @@ export function createWhiteboardCanvas(
                 patch.fontFamily =
                     textFontFamily = `${toFontFamilyValue(fontFamily)}, Arial, sans-serif`;
             if (selectedElement()?.type === "text") {
-                commitElements(
-                    elements.map((element) =>
-                        element.id === selectedElementId
-                            ? bumpElementVersion(element, patch)
-                            : element,
-                    ),
-                );
+                textTools.updateTextStyle(selectedElementId, patch);
                 notifySelection();
             }
         },

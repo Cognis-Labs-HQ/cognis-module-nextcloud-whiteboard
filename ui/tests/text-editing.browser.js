@@ -223,9 +223,132 @@ async function exerciseEditor(page) {
     assert.deepEqual(
         await page.evaluate(() => {
             const [saved] = window.view.getElements();
-            window.view.destroy();
             return [saved.fontSize, saved.height, saved.width, saved.text];
         }),
         [42, 84, 280, "One\nTwo"],
     );
+    await checkCornerResize(page, point);
+    await page.evaluate(() => {
+        const [element] = window.view.getElements();
+        window.view.applyElements(
+            [{ ...element, text: "Hi", fontSize: 8, width: 12, height: 8 }],
+            { replace: true },
+        );
+    });
+    const menuBottom = await page.evaluate(
+        () =>
+            document
+                .querySelector(".whiteboard-text-menu")
+                .getBoundingClientRect().bottom,
+    );
+    assert.ok(menuBottom <= point.y - 10);
+    await checkSmallHandle(page, point);
+    const styled = await page.evaluate(() => {
+        const [before] = window.view.getElements();
+        window.view.setTextStyle({ fontSize: 48 });
+        const [after] = window.view.getElements();
+        window.view.destroy();
+        return [
+            after.version - before.version,
+            after.fontSize,
+            after.height,
+            after.width >= before.width * 2,
+        ];
+    });
+    assert.deepEqual(styled, [1, 48, 48, true]);
+}
+
+async function checkSmallHandle(page, point) {
+    for (const [type, offset] of [
+        ["mousePressed", 1],
+        ["mouseMoved", 3],
+        ["mouseReleased", 3],
+    ]) {
+        await page.command("Input.dispatchMouseEvent", {
+            type,
+            button: "left",
+            buttons: type === "mouseReleased" ? 0 : 1,
+            x: point.x + 12 * offset,
+            y: point.y + 8 * offset,
+            clickCount: 1,
+        });
+    }
+    const resized = await page.evaluate(() => window.view.getElements()[0]);
+    assert.equal(resized.fontSize, 24);
+    assert.equal(resized.height, 24);
+}
+
+async function checkCornerResize(page, point) {
+    const selected = () => page.evaluate(() => window.view.getElements()[0]);
+    const original = await selected();
+    const drag = (type, horizontal, vertical) =>
+        page.command("Input.dispatchMouseEvent", {
+            type,
+            button: "left",
+            buttons: type === "mouseReleased" ? 0 : 1,
+            x: point.x + horizontal,
+            y: point.y + vertical,
+            clickCount: 1,
+        });
+    await drag("mousePressed", 0, original.height);
+    await drag("mouseMoved", original.width + 16, -12);
+    const crossed = await selected();
+    assert.equal(crossed.fontSize, 8);
+    assert.ok(!crossed.flipX && !crossed.flipY);
+    assert.equal(crossed.x + crossed.width, original.x + original.width);
+    assert.equal(crossed.y, original.y);
+    await drag("mouseMoved", original.width / 2, original.height / 2);
+    const half = await selected();
+    assert.equal(half.fontSize, 21);
+    assert.equal(half.height, 42);
+    assert.equal(half.width, 140);
+    await drag("mouseMoved", original.width - 10, original.height);
+    const narrow = await selected();
+    assert.ok(!narrow.flipX && !narrow.flipY);
+    assert.ok(
+        await page.evaluate(async () => {
+            const { renderElement } = await import("/canvas/elements.js");
+            const [item] = window.view.getElements();
+            const canvas = document.createElement("canvas");
+            canvas.width = 600;
+            canvas.height = 200;
+            const context = canvas.getContext("2d");
+            renderElement(context, {
+                ...item,
+                text: "Hello there!\nHow are you doing?",
+                fontStyle: "italic",
+                textDecoration: "underline",
+                x: 40,
+                y: 40,
+                strokeColor: "#000",
+            });
+            const pixels = context.getImageData(
+                0,
+                0,
+                canvas.width,
+                canvas.height,
+            ).data;
+            let painted = false;
+            for (let index = 3; index < pixels.length; index += 4) {
+                if (!pixels[index]) continue;
+                painted = true;
+                const pixelX = Math.floor(index / 4) % canvas.width;
+                const pixelY = Math.floor(index / 4 / canvas.width);
+                if (
+                    pixelX < 40 ||
+                    pixelX >= 40 + item.width ||
+                    pixelY < 40 ||
+                    pixelY >= 40 + item.height
+                )
+                    return false;
+            }
+            return painted;
+        }),
+    );
+    await drag("mouseMoved", 0, original.height);
+    await drag("mouseReleased", 0, original.height);
+    const restored = await selected();
+    for (const key of ["fontSize", "width", "height", "x", "y"]) {
+        assert.equal(restored[key], original[key]);
+    }
 }

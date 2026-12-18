@@ -3,7 +3,7 @@ import {
     parseSavedFont,
     toFontFamilyValue,
 } from "../reuse/font-resources.js";
-import { bumpElementVersion, getTextBoxDimensions } from "./elements.js";
+import { bumpElementVersion, measureTextBox } from "./elements.js";
 
 export function getCurrentAppFont() {
     const value = getComputedStyle(document.documentElement)
@@ -41,17 +41,19 @@ export function createWhiteboardTextTools({
         commitElements(
             getElements().map((item) => {
                 if (item.id !== elementId) return item;
-                const nextItem = {
-                    ...item,
-                    ...patch,
-                    version: (item.version || 1) + 1,
-                };
-                if (patch.fontSize !== undefined) {
-                    const scale =
-                        patch.fontSize / Math.max(1, item.fontSize ?? 28);
-                    nextItem.width = Math.max(1, (item.width ?? 1) * scale);
-                    nextItem.height = Math.max(1, (item.height ?? 1) * scale);
-                }
+                const nextItem = bumpElementVersion(item, patch);
+                const dimensions = measureTextBox(
+                    canvasElement.getContext("2d"),
+                    nextItem,
+                );
+                const scale =
+                    (nextItem.fontSize ?? 28) /
+                    Math.max(1, item.fontSize ?? 28);
+                nextItem.width =
+                    item.autoSize === false
+                        ? Math.max(dimensions.width, item.width * scale)
+                        : dimensions.width;
+                nextItem.height = dimensions.height;
                 return nextItem;
             }),
         );
@@ -115,7 +117,7 @@ export function createWhiteboardTextTools({
             );
             setTextFormatMenu(textFormatMenu);
         }
-        positionTextOverlay(textFormatMenu, element, -48);
+        positionTextOverlay(textFormatMenu, element);
         const sizeInput = textFormatMenu.querySelector("[data-text-size]");
         if (sizeInput) sizeInput.value = String(element.fontSize ?? 28);
         const fontSelect = textFormatMenu.querySelector("[data-text-font]");
@@ -188,14 +190,12 @@ export function createWhiteboardTextTools({
         }
 
         function fitEditorToText() {
-            measurementContext.save();
-            measurementContext.font = `${editor.style.fontStyle} ${editor.style.fontWeight} ${fontSize}px ${editor.style.fontFamily}`;
-            const dimensions = getTextBoxDimensions(
-                editor.value,
+            const dimensions = measureTextBox(measurementContext, {
+                ...element,
+                text: editor.value,
                 fontSize,
-                (line) => measurementContext.measureText(line).width,
-            );
-            measurementContext.restore();
+                fontFamily: editor.style.fontFamily,
+            });
             expectedWidth = automaticallySized
                 ? dimensions.width
                 : Math.max(manualWidth, dimensions.width);
@@ -215,7 +215,11 @@ export function createWhiteboardTextTools({
                 return;
             automaticallySized = false;
             manualWidth = width;
-            fontSize *= height / expectedHeight;
+            const lineCount = editor.value.split("\n").length;
+            fontSize = Math.max(
+                8,
+                Math.min(96, Math.round(height / lineCount)),
+            );
             editor.style.fontSize = `${fontSize}px`;
             fitEditorToText();
         });
@@ -269,6 +273,7 @@ export function createWhiteboardTextTools({
 
     return {
         openTextEditor,
+        updateTextStyle,
         syncTextFormatMenu,
         disposeEditor: () => activeEditor?.dispose(),
     };

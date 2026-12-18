@@ -611,6 +611,7 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--clear {
     justify-content: space-between;
     padding: 0.35rem;
     position: absolute;
+    transform: translateY(calc(-100% - 12px));
     width: max-content;
     z-index: 4;
 }

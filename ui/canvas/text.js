@@ -25,7 +25,7 @@ export function createWhiteboardTextTools({
     previewText,
 }) {
     let fontCatalogPromise = null;
-    let disposeEditor = null;
+    let activeEditor = null;
 
     function updateTextStyle(elementId, patch) {
         commitElements(
@@ -45,6 +45,7 @@ export function createWhiteboardTextTools({
                 return nextItem;
             }),
         );
+        syncTextFormatMenu();
     }
 
     function loadTextMenuFonts(select, selectedFont) {
@@ -81,6 +82,7 @@ export function createWhiteboardTextTools({
             setTextFormatMenu(null);
             return;
         }
+        activeEditor?.syncStyle(element);
         const parent = canvasElement.parentElement;
         if (!parent) return;
         let textFormatMenu = getTextFormatMenu();
@@ -112,19 +114,13 @@ export function createWhiteboardTextTools({
 
     function openTextEditor(element, { create = false } = {}) {
         const parent = canvasElement.parentElement;
-        if (!parent || disposeEditor) return;
+        if (!parent || activeEditor) return;
         const editor = document.createElement("textarea");
         editor.className = "wb-text-editor whiteboard-text-editor";
         editor.wrap = "off";
         editor.value = element.text ?? "";
         editor.setAttribute("aria-describedby", "whiteboard-text-shortcuts");
         positionTextOverlay(editor, element);
-        editor.style.fontSize = `${element.fontSize ?? 28}px`;
-        editor.style.fontFamily = `${element.fontFamily || toFontFamilyValue(currentAppFont())}, Arial, sans-serif`;
-        editor.style.fontWeight = element.fontWeight === "700" ? "700" : "400";
-        editor.style.fontStyle =
-            element.fontStyle === "italic" ? "italic" : "normal";
-        editor.style.textDecoration = element.textDecoration ?? "none";
         parent.appendChild(editor);
         const measurementContext = canvasElement.getContext("2d");
         let fontSize = element.fontSize ?? 28;
@@ -132,6 +128,40 @@ export function createWhiteboardTextTools({
         let manualWidth = element.width ?? 1;
         let expectedWidth;
         let expectedHeight;
+
+        const styleKeys = [
+            "fontSize",
+            "fontFamily",
+            "fontStyle",
+            "fontWeight",
+            "textDecoration",
+        ];
+
+        function syncStyle(current) {
+            if (current.id !== element.id) return;
+            const changed = styleKeys.some(
+                (key) => current[key] !== element[key],
+            );
+            if (current.fontSize !== element.fontSize) {
+                const nextSize = current.fontSize ?? 28;
+                manualWidth *= nextSize / Math.max(1, fontSize);
+                fontSize = nextSize;
+            }
+            element = current;
+            if (!changed) return;
+            applyFont();
+            fitEditorToText();
+        }
+
+        function applyFont() {
+            editor.style.fontSize = `${fontSize}px`;
+            editor.style.fontFamily = `${element.fontFamily || toFontFamilyValue(currentAppFont())}, Arial, sans-serif`;
+            editor.style.fontWeight =
+                element.fontWeight === "700" ? "700" : "400";
+            editor.style.fontStyle =
+                element.fontStyle === "italic" ? "italic" : "normal";
+            editor.style.textDecoration = element.textDecoration ?? "none";
+        }
 
         function currentText() {
             return {
@@ -175,11 +205,15 @@ export function createWhiteboardTextTools({
             editor.style.fontSize = `${fontSize}px`;
             fitEditorToText();
         });
-        disposeEditor = () => {
+
+        function dispose() {
             editorResizeObserver.disconnect();
             editor.parentNode?.removeChild(editor);
-            disposeEditor = null;
-        };
+            activeEditor = null;
+        }
+
+        activeEditor = { syncStyle, dispose };
+        applyFont();
         fitEditorToText();
         editorResizeObserver.observe(editor);
         editor.focus();
@@ -191,7 +225,7 @@ export function createWhiteboardTextTools({
             if (!commit && event.key !== "Escape") return;
             event.preventDefault();
             event.stopPropagation();
-            disposeEditor();
+            dispose();
             previewText(null);
             const save = commit && editor.value.trim().length > 0;
             if (save) {
@@ -217,7 +251,7 @@ export function createWhiteboardTextTools({
     return {
         openTextEditor,
         syncTextFormatMenu,
-        disposeEditor: () => disposeEditor?.(),
+        disposeEditor: () => activeEditor?.dispose(),
     };
 }
 

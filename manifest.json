@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.22",
+    "version": "2.4.23",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -466,27 +466,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "cae04f81492209b185f7685a9994cba0fbc985f3fd293e1711003f9be53349bb"
+            "sha256": "286c9b5ccdc755d4431afa1e8fa2252b93e4e8a65fe34cc34c67aeabc2c4116f"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "ad8d3b84a869993490426935bf4f88a23bf665fb8e577e24d399083de9a33ee7"
+            "sha256": "f927a756dd995660e1d8dda7909ffc413ee9d0a4ee1c8c9f95b74c08465d08a6"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "956fef9c0fb20180758fd757a2f53ea2b6c07bead5fa9cf9cfbbc81003799a02"
+            "sha256": "38823099867b87832140eb83e2878d36da5f55e6352d60ea33e2e1c8114f9a3c"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "2ba3737ec27c4a0f3c17f269417ddbb8ed373c0620b053d2e7b913645ab67f8b"
+            "sha256": "0a6cb7aad489c00d2d36d9f17fbf5e59da4fdbf7e96d41063e4044f08718a605"
         },
         {
             "path": "package-lock.json",
-            "sha256": "71957af00a94778ccc46ac2bb5e2a05e7ed903a51f6b74e0d6c053551c78876b"
+            "sha256": "844ec42a44f7dd04ce2e529863f238107bb05bd22821d134acaf667d950d3f0f"
         },
         {
             "path": "package.json",
-            "sha256": "f138ce2f265998b22a9329b90fda669fc7a99f8c87be02b00d55c8e14f184f01"
+            "sha256": "84bc9199b435d6b9548dff2f256ab0c34a048827d4777bedac08d5607d0a8048"
         },
         {
             "path": "routes.json",
@@ -730,7 +730,7 @@
         },
         {
             "path": "ui/canvas/text.js",
-            "sha256": "5018da13c603ba2f2510b4608d3ffb2303157b5bdb483cc9733c5985182531dc"
+            "sha256": "08d9ccdd5d35f5ddc9f8270db093a55ea09b5d6f14b71d5ea62b339c8d2b9508"
         },
         {
             "path": "ui/index.html",
@@ -966,7 +966,7 @@
         },
         {
             "path": "ui/tests/text-editing.browser.js",
-            "sha256": "00c87228b18d9909c7373c2da2cb813fd6e96656f7d0641d52a6f1d8fcc954dd"
+            "sha256": "b8cb14b30050ffdd2c091410c115e28087bc93881d060cdfd227cc193b2fe797"
         },
         {
             "path": "ui/tests/text-rendering.test.js",

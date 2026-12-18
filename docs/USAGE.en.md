@@ -16,7 +16,7 @@ An administrator must configure the Whiteboard server and its API key. Both Cogn
 **Create, edit and share**
 
 1. Open `/whiteboards` and choose New Board, or select a saved board. Wait until the canvas is connected before editing. With multiple saved boards, type part of a title to filter the list. Clear the field to see all boards again. Owners can rename a board by double-clicking its title and pressing Enter.
-2. Choose drawing, shape, text or selection tools. Use undo/redo to revise a change. Middle-button dragging pans your own view without changing the shared drawing. In a text box, press Enter for a new line and Ctrl+Enter to save. The text box grows and shrinks as you add or remove lines. Clicking away keeps the draft open. Press Escape to discard it.
+2. Choose drawing, shape, text or selection tools. Use undo/redo to revise a change. Middle-button dragging pans your own view without changing the shared drawing. In a text box, press Enter for a new line and Ctrl+Enter to save. The text box grows and shrinks as you add or remove lines. Clicking away keeps the draft open. Press Escape to discard it. Changing the font size while editing resizes the draft immediately. Ctrl+Enter keeps the selected size.
 3. As the owner, open Share and grant read or write access. A read-only recipient can pan and zoom but cannot edit. Open link shares through their provided link so Cognis can check access.
 4. To inspect saved boards and readiness as an administrator:
 

@@ -176,9 +176,37 @@ async function exerciseEditor(page) {
             const [edited] = window.view.getElements();
             window.view.undo();
             const [previous] = window.view.getElements();
-            window.view.destroy();
             return [edited.width, edited.text, previous.text];
         }),
         [240, "Changed", "First\n\nLast"],
+    );
+
+    await click(2);
+    await page.command("Input.insertText", { text: "One\nTwo" });
+    await page.evaluate(() => {
+        const size = document.querySelector("[data-text-size]");
+        size.focus();
+        size.select();
+    });
+    await page.command("Input.insertText", { text: "42" });
+    const preview = await page.evaluate(() => {
+        const editor = document.querySelector("textarea");
+        editor.focus();
+        return [
+            editor.style.fontSize,
+            editor.offsetHeight,
+            editor.value,
+            window.view.getElements()[0].text,
+        ];
+    });
+    assert.deepEqual(preview, ["42px", 84, "One\nTwo", "First\n\nLast"]);
+    await press("Enter", 2);
+    assert.deepEqual(
+        await page.evaluate(() => {
+            const [saved] = window.view.getElements();
+            window.view.destroy();
+            return [saved.fontSize, saved.height, saved.width, saved.text];
+        }),
+        [42, 84, 360, "One\nTwo"],
     );
 }

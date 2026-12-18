@@ -12,7 +12,7 @@ Owners can rename a board by double-clicking its title and pressing Enter.
 
 ## Edit multiline text
 
-In a text box, press Enter for a new line and Ctrl+Enter to save. The text box grows and shrinks as you add or remove lines. Clicking away keeps the draft open. Press Escape to discard it.
+In a text box, press Enter for a new line and Ctrl+Enter to save. The text box grows and shrinks as you add or remove lines. Clicking away keeps the draft open. Press Escape to discard it. Changing the font size while editing resizes the draft immediately. Ctrl+Enter keeps the selected size.
 
 ## Commits
 

@@ -17,3 +17,4 @@
 ## コミット
 
 - [719c27d](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/719c27dbdb2d618e4d7e87b8c11f5818af2ffe76)
+- [48346b6](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/48346b6eabb168d8045e8724e12d9c6064706b45)

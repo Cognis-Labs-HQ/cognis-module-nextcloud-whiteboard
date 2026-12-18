@@ -1,19 +1,27 @@
+import { canvasTutorialPaths } from "./canvas-access.browser.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 
-export async function checkTextEditing(page, styles, renderBoard) {
+export async function checkTextEditing(page, styles, markup) {
     const server = createServer(async (request, response) => {
         const { pathname } = new URL(request.url, "http://fixture");
+        if (pathname === "/whiteboard") {
+            response.setHeader("Content-Type", "text/html");
+            response.end(
+                `<!doctype html><style>main{height:500px}${styles}</style><main></main>`,
+            );
+            return;
+        }
         if (pathname === "/") {
             response.setHeader("Content-Type", "text/html");
             response.end(
-                `<!doctype html><style>body{height:500px}${styles}</style>${renderBoard(true)}`,
+                `<!doctype html><style>body{height:500px}${styles}</style>${markup}`,
             );
             return;
         }
         if (
-            !/^\/(canvas|reuse|tutorials)\/(reuse\/)?[a-z-]+\.js$/.test(
+            !/^\/(app|canvas|reuse|templates|tutorials)\/(reuse\/)?[a-z-]+\.js$/.test(
                 pathname,
             )
         ) {
@@ -29,29 +37,15 @@ export async function checkTextEditing(page, styles, renderBoard) {
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     try {
         await page.goto(`http://127.0.0.1:${server.address().port}/`);
-        const rename = await page.evaluate(async (participantMarkup) => {
-            const { guides } = await import("/tutorials/guides.js");
-            const step = guides[0].definitions[0].steps.find(
-                (step) => step.id === "rename-board",
-            );
-            const offered = (root) =>
-                step.when({
-                    targetAvailable: Boolean(root.querySelector(step.selector)),
-                });
-            const owner = document.querySelector(".whiteboard-canvas-wrap");
-            const loading = offered(document);
-            owner.dataset.canvasReady = "true";
-            const participant = new DOMParser().parseFromString(
-                participantMarkup,
-                "text/html",
-            );
-            participant.querySelector(
-                ".whiteboard-canvas-wrap",
-            ).dataset.canvasReady = "true";
-            return [loading, offered(document), offered(participant)];
-        }, renderBoard(false));
-        assert.deepEqual(rename, [false, true, false]);
         await exerciseEditor(page);
+        await page.goto(`http://127.0.0.1:${server.address().port}/whiteboard`);
+        const editing = ["canvas-ready", "drawing-tools", "canvas-and-history"];
+        assert.deepEqual(await page.evaluate(canvasTutorialPaths), {
+            picker: ["choose-a-board"],
+            created: [...editing, "rename-board"],
+            editor: editing,
+            viewer: ["canvas-ready", "read-only-navigation"],
+        });
     } finally {
         server.close();
     }

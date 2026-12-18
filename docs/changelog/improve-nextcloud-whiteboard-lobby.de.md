@@ -14,6 +14,10 @@ Als Besitzer können Sie den Titel mit einem Doppelklick bearbeiten und mit der 
 
 Im Textfeld fügt die Eingabetaste eine neue Zeile ein. Strg+Eingabe speichert den Text. Das Textfeld wächst und schrumpft mit der Zeilenzahl. Ein Klick außerhalb lässt den Entwurf offen. Mit Esc verwerfen Sie ihn. Eine Änderung der Schriftgröße passt den Entwurf sofort an. Beim Speichern mit Strg+Eingabe bleibt die gewählte Größe erhalten.
 
+## Passende Anleitung für das Whiteboard
+
+Wer ein Whiteboard erstellt oder bearbeiten darf, sieht die Anleitung für Zeichenwerkzeuge und Verlauf. Nur bei reinem Lesezugriff beschränkt sich die Anleitung auf die Navigation.
+
 ## Commits
 
 - [719c27d](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/719c27dbdb2d618e4d7e87b8c11f5818af2ffe76)

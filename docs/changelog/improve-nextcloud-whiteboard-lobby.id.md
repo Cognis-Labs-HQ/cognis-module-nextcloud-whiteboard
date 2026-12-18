@@ -14,6 +14,10 @@ Pemilik dapat mengeklik dua kali judul papan, mengubah namanya, lalu menekan Ent
 
 Di kotak teks, tekan Enter untuk baris baru dan Ctrl+Enter untuk menyimpan. Ukuran kotak teks mengikuti jumlah baris. Klik di luar kotak tetap membiarkan draf terbuka. Tekan Escape untuk membuang draf. Perubahan ukuran huruf langsung menyesuaikan tampilan draf. Ctrl+Enter menyimpan teks dengan ukuran yang dipilih.
 
+## Tampilkan panduan sesuai izin
+
+Pembuat dan penyunting papan melihat panduan alat gambar dan riwayat. Hanya pengguna dengan akses baca saja yang melihat panduan khusus navigasi.
+
 ## Komit
 
 - [719c27d](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/719c27dbdb2d618e4d7e87b8c11f5818af2ffe76)

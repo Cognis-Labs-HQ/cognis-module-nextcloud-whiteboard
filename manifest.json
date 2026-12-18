@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.23",
+    "version": "2.4.24",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -338,7 +338,7 @@
         },
         {
             "path": "api/tests/api-routes.test.js",
-            "sha256": "f52d4ace36d53ec09948d484fc96ec457424e833ca11364bebd35aabb0809a4e"
+            "sha256": "d19e8d99d0884362987b1ed205dc20c8d37b2f76b7def182801ee3681e7342f9"
         },
         {
             "path": "api/tests/api-share-flows.test.js",
@@ -450,19 +450,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "919c7f6b0d1b2fda085fd97d4085b67d98622008f6e532ebdc3cc1bf07499997"
+            "sha256": "fdcc8b5f7d99ebcc40866a3205d0a6c83c913adaf66446457b95e992a28856e2"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "af7f058e2e915c53b082be43fed2cfef60651ee6661c3e7bcbadcd5c132633db"
+            "sha256": "46e3e1ff3fe68c946a9ec3344ba970055ab34a3d518649814318be9d22dfc22d"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "adb5332a7e37a5d61d2bed0a899812cdde2894c7da3d323d1812ab5d908f53c7"
+            "sha256": "4c256e65492622f7f9fd53b206b128738ced0c8747181c6979d30c068fe7d585"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "c26ef22f8845426e91d25813661efedb2bb47604763e4d67c10cdf30aa9d447a"
+            "sha256": "1130b29d6797c95741b09888ecb80ded26b1094c44dca5d013463c395c5233a0"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -482,11 +482,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "844ec42a44f7dd04ce2e529863f238107bb05bd22821d134acaf667d950d3f0f"
+            "sha256": "0aa13ce4d3a20256f679c7815a57eb608d8c98ca80c06031195823dc292cc3f1"
         },
         {
             "path": "package.json",
-            "sha256": "84bc9199b435d6b9548dff2f256ab0c34a048827d4777bedac08d5607d0a8048"
+            "sha256": "4da31151432ef2545a42853676c69c29191e970daeb3b377cc0650ebd1919a22"
         },
         {
             "path": "routes.json",
@@ -642,7 +642,7 @@
         },
         {
             "path": "ui/app/index.js",
-            "sha256": "b712bf56c880ca9bfbddc71b57bad2787aee668e399575e540249ee7989322a9"
+            "sha256": "2ba1144793c50b6cf76b84da7fd64daf36a15d6d13260129492062c6f06a5444"
         },
         {
             "path": "ui/app/overlay.js",
@@ -898,7 +898,7 @@
         },
         {
             "path": "ui/templates/canvas.js",
-            "sha256": "93e405611a95c7c23bd4f2c7c6ae9e8a15f52212d7d35716afbb7901dec5082e"
+            "sha256": "684df82f52667cb2f3d5da67e971323536d0be0060ac19122b30d63f8e60148b"
         },
         {
             "path": "ui/tests/admin-canvases.test.js",
@@ -911,6 +911,10 @@
         {
             "path": "ui/tests/browser-entry-contract.test.js",
             "sha256": "2e0cbd3546c4eb5b4f13efa9af61a9e3c259d9725bad2c49a2c3fc2394e7384c"
+        },
+        {
+            "path": "ui/tests/canvas-access.browser.js",
+            "sha256": "a156a327d4d1e1cc687405819ab4526f7f3b88b523bcecf8a446bfd6fb6d6b72"
         },
         {
             "path": "ui/tests/canvas-recovery.test.js",
@@ -926,7 +930,7 @@
         },
         {
             "path": "ui/tests/embedded-viewport.browser.js",
-            "sha256": "990a6d116b1a86483936b716736f03b77cb1981c17cd39fe5caad56ada530115"
+            "sha256": "705abab2ba51b8e7e687fc0e572907dc45d57a716b1db555ed625ec3d68bf04a"
         },
         {
             "path": "ui/tests/overlay.test.js",
@@ -958,7 +962,7 @@
         },
         {
             "path": "ui/tests/shared-open-board.test.js",
-            "sha256": "01a758dd7d2aeddc1448788b84da9529247c265c37d1f772e63e576436605492"
+            "sha256": "7985c911bd4972be5e5529d2a3cb14cd1cc4e4ce21e9bd0dc8f06dba68dcc313"
         },
         {
             "path": "ui/tests/status.test.js",
@@ -966,7 +970,7 @@
         },
         {
             "path": "ui/tests/text-editing.browser.js",
-            "sha256": "b8cb14b30050ffdd2c091410c115e28087bc93881d060cdfd227cc193b2fe797"
+            "sha256": "7c0a957d7caefb2cb508d7ac0c13a8365d53836a3373ab3f23d2e3c5e1cd8f60"
         },
         {
             "path": "ui/tests/text-rendering.test.js",

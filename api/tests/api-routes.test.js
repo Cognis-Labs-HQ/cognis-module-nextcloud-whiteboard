@@ -225,6 +225,7 @@ test("nextcloud whiteboard session route works without share capabilities", asyn
     assert.equal(body.data.roomId, board.id);
     assert.equal(body.data.serverUrl, "https://whiteboard.example.test");
     assert.equal(body.data.canRename, true);
+    assert.equal(body.data.canWrite, true);
     assert.ok(body.data.token);
 });
 

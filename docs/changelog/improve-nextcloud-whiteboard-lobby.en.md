@@ -14,6 +14,10 @@ Owners can rename a board by double-clicking its title and pressing Enter.
 
 In a text box, press Enter for a new line and Ctrl+Enter to save. The text box grows and shrinks as you add or remove lines. Clicking away keeps the draft open. Press Escape to discard it. Changing the font size while editing resizes the draft immediately. Ctrl+Enter keeps the selected size.
 
+## Show the right canvas tutorial
+
+Creators and editors see drawing and history controls. Only viewers with read-only access see the navigation-only instructions.
+
 ## Commits
 
 - [719c27d](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/719c27dbdb2d618e4d7e87b8c11f5818af2ffe76)

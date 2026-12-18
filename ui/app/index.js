@@ -61,6 +61,7 @@ const SYNC_MESSAGE_SCENE_INITIALIZATION = "SCENE_INIT";
 const SYNC_MESSAGE_SCENE_UPDATE = "SCENE_UPDATE";
 const SYNC_MESSAGE_SCENE_REQUEST = "SCENE_REQUEST";
 const SYNC_MESSAGE_BOARD_RENAMED = "BOARD_RENAMED";
+const CANVAS_ELEMENT_ID = "whiteboard-canvas";
 const DIRECT_WHITEBOARD_PATHS = new Set(["/whiteboard", "/whiteboards"]);
 let i18n = null;
 let composer = null;
@@ -561,7 +562,7 @@ async function openBoard(board) {
     boardController = controller;
     const isCurrent = () =>
         boardController === controller && !controller.signal.aborted;
-    composer.refresh(buildElements());
+    composer.refreshElements([CANVAS_ELEMENT_ID]);
     if (!activeShareContext) {
         const passed = await runPreflightCheck(controller.signal);
         if (!isCurrent() || !passed) return;
@@ -618,7 +619,7 @@ async function openBoard(board) {
     );
     applyBoardTitle(session.title);
     preflightController.setStatus("rendering");
-    composer.refresh(buildElements());
+    composer.refreshElements([CANVAS_ELEMENT_ID]);
     preflightController.setStatus("passed");
     let io;
     try {
@@ -730,7 +731,7 @@ function onCanvasRender() {
 function buildElements() {
     return [
         {
-            id: "whiteboard-canvas",
+            id: CANVAS_ELEMENT_ID,
             label: translateModuleString(
                 "module.nextcloud.whiteboard.canvas.window",
             ),

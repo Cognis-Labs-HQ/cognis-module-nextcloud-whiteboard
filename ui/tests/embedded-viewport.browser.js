@@ -131,12 +131,14 @@ try {
         );
         assert.ok(bounds.canvasHeight > 0);
     }
-    await checkTextEditing(page, styles, (canRename) =>
+    await checkTextEditing(
+        page,
+        styles,
         renderCanvasElement({
             activeBoard: { id: "board", title: "Notes" },
             activeSession: { canWrite: true },
             boards: [],
-            canRenameActiveBoard: () => canRename,
+            canRenameActiveBoard: () => true,
             preflightStatus: "passed",
             syncStatus: "synced",
             translate: (key) => labels.get(key) ?? key,

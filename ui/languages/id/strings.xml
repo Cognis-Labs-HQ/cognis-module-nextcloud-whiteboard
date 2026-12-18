@@ -145,7 +145,10 @@
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">Buat Atau Buka Kanvas</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Pilih Papan tulis baru atau buka papan tersimpan. Jika ada beberapa papan, ketik sebagian judul untuk menyaring daftar. Panduan berlanjut setelah kanvas dimuat.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">Alat Menggambar</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Pilih Pena untuk menggambar bebas, bentuk atau panah untuk diagram, atau Teks untuk label. Pilih memungkinkan Anda memindahkan dan mengubah ukuran objek yang ada.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Pilih Pena untuk menggambar bebas, bentuk atau panah untuk diagram, atau Teks untuk label. Pilih memungkinkan Anda memindahkan dan mengubah ukuran objek yang ada. Di kotak teks, tekan Enter untuk baris baru dan Ctrl+Enter untuk menyimpan.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.title">Ganti Nama Papan</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.body">Klik dua kali judul papan, ketik nama baru, lalu tekan Enter untuk menyimpan. Tekan Escape untuk membatalkan.</string>
+    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter untuk baris baru · Ctrl+Enter untuk menyimpan · Esc untuk membatalkan</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">Kanvas dan Riwayat</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.body">Gambar dan atur objek pada kanvas ini. Gunakan Urungkan dan Ulangi pada bilah alat untuk menelusuri perubahan, serta geser atau perbesar tampilan untuk diagram yang lebih luas.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.saving.and.sharing.title">Menyimpan dan Berbagi</string>

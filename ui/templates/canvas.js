@@ -23,6 +23,7 @@ export function renderCanvasElement({
     const icon = (name) =>
         `<span class="whiteboard-tool-icon whiteboard-tool-icon--${name}" aria-hidden="true"></span>`;
     const hasActiveBoard = Boolean(activeBoard);
+    const canRename = !integrationCanvasMode && canRenameActiveBoard();
     const overlayHidden = hasActiveBoard && preflightStatus === "passed";
     const overlayMessage = hasActiveBoard
         ? translate("module.nextcloud.whiteboard.connecting.ellipsis")
@@ -60,13 +61,14 @@ export function renderCanvasElement({
         <div class="whiteboard-toolbar-group" ${hasActiveBoard ? "" : "hidden"}>
           ${disposable || !showShare ? "" : `<span id="whiteboard-share-slot"></span>`}
         </div>
-        ${integrationCanvasMode ? "" : `<span class="whiteboard-board-identity"><span id="whiteboard-board-title" class="whiteboard-board-title" title="${escapeHtml(canRenameActiveBoard() ? translate("module.nextcloud.whiteboard.rename.hint") : "")}">${escapeHtml(activeSession?.title ?? activeBoard?.title ?? "")}</span>${hasActiveBoard ? `<button type="button" id="whiteboard-clear" class="whiteboard-tool whiteboard-tool--cancel" title="${escapeHtml(translate("module.nextcloud.whiteboard.clear.board"))}" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.clear.board"))}">${icon("clear")}</button>` : ""}</span>`}
+        ${integrationCanvasMode ? "" : `<span class="whiteboard-board-identity"><span id="whiteboard-board-title" class="whiteboard-board-title" data-can-rename="${String(canRename)}" title="${escapeHtml(canRename ? translate("module.nextcloud.whiteboard.rename.hint") : "")}">${escapeHtml(activeSession?.title ?? activeBoard?.title ?? "")}</span>${hasActiveBoard ? `<button type="button" id="whiteboard-clear" class="whiteboard-tool whiteboard-tool--cancel" title="${escapeHtml(translate("module.nextcloud.whiteboard.clear.board"))}" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.clear.board"))}">${icon("clear")}</button>` : ""}</span>`}
         <div id="page-presence-section" class="whiteboard-toolbar-group whiteboard-presence" aria-live="polite"></div>
         </div>
         <span class="whiteboard-save-state"><span id="whiteboard-saved-pill" class="whiteboard-saved-pill"><span>${escapeHtml(translate("module.nextcloud.whiteboard.saved"))}</span></span>${disposable ? `<button type="button" id="whiteboard-save-copy" class="whiteboard-save-copy" data-dirty="${String(!saved)}">${escapeHtml(translate("module.nextcloud.whiteboard.save.canvas"))}</button>` : ""}<span id="whiteboard-sync-status" class="whiteboard-sync-status" data-status="${escapeHtml(syncStatus)}" title="${escapeHtml(syncStatusMessage || translate("module.nextcloud.whiteboard.status.idle"))}"></span></span>
       </div>
       <div class="whiteboard-canvas-stage">
         <canvas id="whiteboard-canvas" tabindex="0" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.canvas.label"))}"></canvas>
+        <span id="whiteboard-text-shortcuts" class="whiteboard-text-shortcuts">${escapeHtml(translate("module.nextcloud.whiteboard.text.shortcuts"))}</span>
         <div id="whiteboard-canvas-overlay" class="whiteboard-canvas-overlay" ${overlayHidden ? "hidden" : ""} aria-live="polite">
           <div class="whiteboard-start-panel">
             <p class="whiteboard-overlay-message">${escapeHtml(overlayMessage)}</p>

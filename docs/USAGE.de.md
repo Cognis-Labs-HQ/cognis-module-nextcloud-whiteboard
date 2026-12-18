@@ -15,8 +15,8 @@ Ein Administrator muss Whiteboard-Server und API-Schlüssel einrichten. Cognis u
 
 **Erstellen, bearbeiten und teilen**
 
-1. `/whiteboards` öffnen und Neues Board oder ein gespeichertes Board wählen. Vor dem Zeichnen auf die Verbindung warten. Bei mehreren gespeicherten Boards können Sie die Liste mit einem Teil des Titels filtern. Leeren Sie das Feld, um wieder alle Boards zu sehen.
-2. Zeichen-, Formen-, Text- oder Auswahlwerkzeuge verwenden. Rückgängig/Wiederholen korrigiert Änderungen. Ziehen mit mittlerer Maustaste verschiebt nur die eigene Ansicht.
+1. `/whiteboards` öffnen und Neues Board oder ein gespeichertes Board wählen. Vor dem Zeichnen auf die Verbindung warten. Bei mehreren gespeicherten Boards können Sie die Liste mit einem Teil des Titels filtern. Leeren Sie das Feld, um wieder alle Boards zu sehen. Als Besitzer können Sie den Titel mit einem Doppelklick bearbeiten und mit der Eingabetaste speichern.
+2. Zeichen-, Formen-, Text- oder Auswahlwerkzeuge verwenden. Rückgängig/Wiederholen korrigiert Änderungen. Ziehen mit mittlerer Maustaste verschiebt nur die eigene Ansicht. Im Textfeld fügt die Eingabetaste eine neue Zeile ein. Strg+Eingabe speichert den Text. Das Textfeld wächst und schrumpft mit der Zeilenzahl. Ein Klick außerhalb lässt den Entwurf offen. Mit Esc verwerfen Sie ihn.
 3. Als Besitzer Freigeben öffnen und Lese- oder Schreibzugriff vergeben. Nur lesende Empfänger können verschieben und zoomen, aber nicht bearbeiten. Linkfreigaben über ihren bereitgestellten Link öffnen, damit Cognis den Zugriff prüft.
 4. Als Administrator gespeicherte Boards und Bereitschaft abfragen:
 

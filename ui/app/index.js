@@ -326,7 +326,7 @@ function connectSocket(io, session, canvas) {
             );
             return;
         }
-        savedElements = elements;
+        if (meta?.transient !== true) savedElements = elements;
         composer?.refreshPresence?.();
         if (meta?.transient !== true) setDisposableSaveDirty(session, true);
         if (canWrite && meta?.transient !== true) persistChanges(elements);
@@ -720,8 +720,8 @@ function onCanvasRender() {
     if (savedElements.length > 0) {
         canvasInstance.applyElements(savedElements);
     }
-    canvasInstance.onChange((elements) => {
-        savedElements = elements;
+    canvasInstance.onChange((elements, meta) => {
+        if (meta?.transient !== true) savedElements = elements;
         composer?.refreshPresence?.();
     });
     bindCanvasToolbar(canvasInstance);

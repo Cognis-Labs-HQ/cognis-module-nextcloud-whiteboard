@@ -120,6 +120,7 @@ export async function openChromium() {
                         }, html);
                     },
                     evaluate,
+                    command,
                 };
             },
             close,

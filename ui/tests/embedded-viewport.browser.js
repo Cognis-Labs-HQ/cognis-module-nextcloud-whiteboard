@@ -2,6 +2,7 @@ import {
     createProviderScope,
     registerScopedUiActions,
 } from "./reuse/provider-scope.js";
+import { checkTextEditing } from "./text-editing.browser.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { openChromium } from "./reuse/chromium.js";
@@ -130,6 +131,17 @@ try {
         );
         assert.ok(bounds.canvasHeight > 0);
     }
+    await checkTextEditing(page, styles, (canRename) =>
+        renderCanvasElement({
+            activeBoard: { id: "board", title: "Notes" },
+            activeSession: { canWrite: true },
+            boards: [],
+            canRenameActiveBoard: () => canRename,
+            preflightStatus: "passed",
+            syncStatus: "synced",
+            translate: (key) => labels.get(key) ?? key,
+        }),
+    );
     console.log(
         "Embedded canvas fits its host after mounting, shrinking and expanding.",
     );

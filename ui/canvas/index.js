@@ -61,6 +61,7 @@ export function createWhiteboardCanvas(
     let pendingRender = false;
     let historySnapshot = null;
     let textFormatMenu = null;
+    let editingTextId = null;
     let panState = null;
     let viewportOffsetX = 0;
     let viewportOffsetY = 0;
@@ -86,6 +87,7 @@ export function createWhiteboardCanvas(
             dragSelectBox,
             dragStartPoint,
             draftElement,
+            editingTextId,
             elements: remoteDraftElements.compose(elements),
             eraserSelectionIds,
             isDrawing,
@@ -351,12 +353,17 @@ export function createWhiteboardCanvas(
         setTextFormatMenu: (nextMenu) => {
             textFormatMenu = nextMenu;
         },
-        updateTransientElement: (elementId, patch) => {
-            elements = elements.map((item) =>
-                item.id === elementId ? bumpElementVersion(item, patch) : item,
-            );
+        previewText: (draft) => {
+            editingTextId = draft?.id ?? null;
             scheduleRender();
-            notifyTransientChange();
+            if (!draft) return notifyTransientChange();
+            changeCallback?.(
+                [
+                    ...elements.filter((item) => item.id !== draft.id),
+                    { ...draft, isTransient: true },
+                ],
+                { transient: true },
+            );
         },
     });
 
@@ -367,6 +374,13 @@ export function createWhiteboardCanvas(
     }
 
     function onPointerDown(event) {
+        if (editingTextId) {
+            event.preventDefault();
+            canvasElement.parentElement
+                .querySelector(".wb-text-editor")
+                ?.focus();
+            return;
+        }
         if (event.button === 1) {
             event.preventDefault();
             const parent = canvasElement.parentElement;
@@ -467,14 +481,14 @@ export function createWhiteboardCanvas(
             const element = {
                 ...buildTextElement(
                     [horizontalCoordinate, verticalCoordinate],
-                    "Text",
+                    "",
                     strokeColor,
                 ),
                 fontSize: textFontSize,
                 fontFamily: textFontFamily,
             };
-            commitCreatedElement(element);
-            textTools.openTextEditor(element);
+            if (!keepToolActive) setActiveTool("select");
+            textTools.openTextEditor(element, { create: true });
             isDrawing = false;
             return;
         }
@@ -702,6 +716,7 @@ export function createWhiteboardCanvas(
     }
 
     function onDoubleClick(event) {
+        if (editingTextId) return;
         const [horizontalCoordinate, verticalCoordinate] =
             getCanvasPoint(event);
         const element = findElementAt(horizontalCoordinate, verticalCoordinate);
@@ -971,9 +986,7 @@ export function createWhiteboardCanvas(
             textFormatMenu?.remove();
             resizeObserver.disconnect();
             unbindCanvasEvents();
-            canvasElement.parentElement
-                ?.querySelector(".wb-text-editor")
-                ?.remove();
+            textTools.disposeEditor();
         },
     };
 }

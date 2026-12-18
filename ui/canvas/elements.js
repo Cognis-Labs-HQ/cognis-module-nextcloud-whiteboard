@@ -298,20 +298,24 @@ function renderText(context, element) {
     const fontWeight = element.fontWeight === "700" ? "700" : "400";
     context.font = `${fontStyle} ${fontWeight} ${fontSize}px ${element.fontFamily ?? "sans-serif"}`;
     context.globalAlpha = (element.opacity ?? 100) / 100;
-    const baselineY = element.y + fontSize;
-    context.fillText(element.text, element.x, baselineY);
-    const metrics = context.measureText(element.text);
     const decoration = String(element.textDecoration ?? "none");
-    if (decoration.includes("underline")) {
-        context.fillRect(element.x, baselineY + 3, metrics.width, 2);
-    }
-    if (decoration.includes("line-through")) {
-        context.fillRect(
-            element.x,
-            element.y + fontSize * 0.55,
-            metrics.width,
-            2,
-        );
+    const underline = decoration.includes("underline");
+    const strike = decoration.includes("line-through");
+    let baselineY = element.y + fontSize;
+    for (const line of element.text.split("\n")) {
+        context.fillText(line, element.x, baselineY);
+        if (underline || strike) {
+            const width = context.measureText(line).width;
+            if (underline) context.fillRect(element.x, baselineY + 3, width, 2);
+            if (strike)
+                context.fillRect(
+                    element.x,
+                    baselineY - fontSize * 0.45,
+                    width,
+                    2,
+                );
+        }
+        baselineY += fontSize;
     }
     context.restore();
 }

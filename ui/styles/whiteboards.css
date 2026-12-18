@@ -559,6 +559,28 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--clear {
     text-decoration: none;
 }
 
+.whiteboard-canvas-wrap .whiteboard-text-shortcuts {
+    display: none;
+    position: absolute;
+    bottom: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--surface, #ffffff);
+    color: var(--text, #111827);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.whiteboard-canvas-wrap
+    .whiteboard-canvas-stage:has(.wb-text-editor)
+    .whiteboard-text-shortcuts {
+    display: block;
+}
+
 .whiteboard-canvas-wrap .whiteboard-text-editor {
     background: var(--surface, #ffffff);
     border: 0;

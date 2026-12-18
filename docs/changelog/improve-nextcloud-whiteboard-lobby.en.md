@@ -6,6 +6,14 @@
 
 With multiple saved boards, type part of a title to filter the list. Clear the field to see all boards again.
 
+## Rename Your Board
+
+Owners can rename a board by double-clicking its title and pressing Enter.
+
+## Edit multiline text
+
+In a text box, press Enter for a new line and Ctrl+Enter to save. The text box grows and shrinks as you add or remove lines. Clicking away keeps the draft open. Press Escape to discard it.
+
 ## Commits
 
 - [719c27d](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/719c27dbdb2d618e4d7e87b8c11f5818af2ffe76)

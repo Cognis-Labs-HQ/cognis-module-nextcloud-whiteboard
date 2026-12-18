@@ -145,7 +145,10 @@
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">キャンバスを作成・開く</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">「新しいホワイトボード」を選ぶか、保存済みのボードを開きます。複数ある場合はタイトルの一部で絞り込めます。キャンバスが読み込まれるとガイドが続きます。</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">描画の道具</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">ペンで自由に描き、図形や矢印で図を作り、テキストでラベルを付けます。選択ツールで既存のオブジェクトを移動・拡大縮小できます。</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">ペンで自由に描き、図形や矢印で図を作り、テキストでラベルを付けます。選択ツールで既存のオブジェクトを移動・拡大縮小できます。テキストボックスでは Enter で改行し、Ctrl+Enter で保存します。</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.title">ボード名の変更</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.body">ボードのタイトルをダブルクリックし、新しい名前を入力して Enter で保存します。Esc で取り消せます。</string>
+    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter で改行・Ctrl+Enter で保存・Esc で取消</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">キャンバスと履歴</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.body">このキャンバスに描画してオブジェクトを配置します。ツールバーの元に戻す・やり直しで変更をたどり、パンやズームで大きな図を見渡せます。</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.saving.and.sharing.title">保存と共有</string>

@@ -145,7 +145,10 @@
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">Eine Zeichenfläche erstellen oder öffnen</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Wählen Sie „Neues Whiteboard“ oder öffnen Sie ein gespeichertes Board. Bei mehreren Boards können Sie einen Teil des Titels eingeben. Die Anleitung geht weiter, sobald die Zeichenfläche geladen ist.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">Zeichenwerkzeuge</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Wählen Sie den Stift zum Freihandzeichnen, Formen oder Pfeile für Diagramme oder Text für Beschriftungen. Mit Auswahl verschieben Sie vorhandene Objekte und ändern ihre Größe.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Wählen Sie den Stift zum Freihandzeichnen, Formen oder Pfeile für Diagramme oder Text für Beschriftungen. Mit Auswahl verschieben Sie vorhandene Objekte und ändern ihre Größe. Im Textfeld fügt die Eingabetaste eine neue Zeile ein. Strg+Eingabe speichert den Text.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.title">Board umbenennen</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.body">Doppelklicken Sie auf den Titel, geben Sie einen neuen Namen ein und speichern Sie mit der Eingabetaste. Mit Esc brechen Sie ab.</string>
+    <string name="module.nextcloud.whiteboard.text.shortcuts">Eingabe für eine neue Zeile · Strg+Eingabe zum Speichern · Esc zum Abbrechen</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">Zeichenfläche und Verlauf</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.body">Zeichnen und ordnen Sie Objekte auf dieser Fläche. Rückgängig und Wiederholen in der Werkzeugleiste durchlaufen Ihre Änderungen. Verschieben und zoomen Sie die Ansicht für größere Diagramme.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.saving.and.sharing.title">Speichern und Teilen</string>

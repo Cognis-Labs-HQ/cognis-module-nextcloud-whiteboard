@@ -77,6 +77,17 @@ export const guides = [
                     },
                     {
                         highlightNext: true,
+                        id: "rename-board",
+                        selector:
+                            '.whiteboard-canvas-wrap[data-canvas-ready="true"] #whiteboard-board-title[data-can-rename="true"]',
+                        when: ({ targetAvailable }) => targetAvailable,
+                        titleKey:
+                            "module.nextcloud.whiteboard.tutorial.more.canvas.rename.title",
+                        bodyKey:
+                            "module.nextcloud.whiteboard.tutorial.more.canvas.rename.body",
+                    },
+                    {
+                        highlightNext: true,
                         id: "saving-and-sharing",
                         selector:
                             '.whiteboard-canvas-wrap[data-canvas-ready="true"] :is(#whiteboard-save-copy, #whiteboard-share-slot button)',

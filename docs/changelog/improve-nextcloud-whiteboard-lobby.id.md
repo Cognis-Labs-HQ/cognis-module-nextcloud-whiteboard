@@ -6,6 +6,14 @@
 
 Jika ada beberapa papan tersimpan, ketik sebagian judul untuk menyaring daftar. Kosongkan kolom untuk melihat semua papan lagi.
 
+## Ganti Nama Papan
+
+Pemilik dapat mengeklik dua kali judul papan, mengubah namanya, lalu menekan Enter.
+
+## Sunting teks multibaris
+
+Di kotak teks, tekan Enter untuk baris baru dan Ctrl+Enter untuk menyimpan. Ukuran kotak teks mengikuti jumlah baris. Klik di luar kotak tetap membiarkan draf terbuka. Tekan Escape untuk membuang draf.
+
 ## Komit
 
 - [719c27d](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/719c27dbdb2d618e4d7e87b8c11f5818af2ffe76)

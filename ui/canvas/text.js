@@ -3,7 +3,7 @@ import {
     parseSavedFont,
     toFontFamilyValue,
 } from "../reuse/font-resources.js";
-import { getTextBoxDimensions } from "./elements.js";
+import { bumpElementVersion, getTextBoxDimensions } from "./elements.js";
 
 export function getCurrentAppFont() {
     const value = getComputedStyle(document.documentElement)
@@ -22,9 +22,10 @@ export function createWhiteboardTextTools({
     positionTextOverlay,
     selectOnlyElement,
     setTextFormatMenu,
-    updateTransientElement,
+    previewText,
 }) {
     let fontCatalogPromise = null;
+    let disposeEditor = null;
 
     function updateTextStyle(elementId, patch) {
         commitElements(
@@ -109,41 +110,15 @@ export function createWhiteboardTextTools({
         syncTextMenuToggleStates(textFormatMenu, element);
     }
 
-    function updateTextElement(element, text, dimensions = {}) {
-        const nextText = text.trim() || "Text";
-        const fontSize = element.fontSize ?? 28;
-        const width =
-            dimensions.width ??
-            Math.max(160, nextText.length * fontSize * 0.62);
-        const height = dimensions.height ?? Math.max(56, fontSize * 1.8);
-        commitElements(
-            getElements().map((item) =>
-                item.id === element.id
-                    ? {
-                          ...item,
-                          text: nextText,
-                          width,
-                          height,
-                          fontSize: dimensions.fontSize ?? item.fontSize,
-                          autoSize: dimensions.autoSize ?? item.autoSize,
-                          version: (item.version || 1) + 1,
-                      }
-                    : item,
-            ),
-        );
-        selectOnlyElement(element.id);
-    }
-
-    function openTextEditor(element) {
+    function openTextEditor(element, { create = false } = {}) {
         const parent = canvasElement.parentElement;
-        if (!parent) return;
-        parent.querySelector(".wb-text-editor")?.remove();
+        if (!parent || disposeEditor) return;
         const editor = document.createElement("textarea");
         editor.className = "wb-text-editor whiteboard-text-editor";
-        editor.value = element.text ?? "Text";
+        editor.wrap = "off";
+        editor.value = element.text ?? "";
+        editor.setAttribute("aria-describedby", "whiteboard-text-shortcuts");
         positionTextOverlay(editor, element);
-        editor.style.width = `${Math.max(1, element.width ?? 180)}px`;
-        editor.style.height = `${Math.max(1, element.height ?? 64)}px`;
         editor.style.fontSize = `${element.fontSize ?? 28}px`;
         editor.style.fontFamily = `${element.fontFamily || toFontFamilyValue(currentAppFont())}, Arial, sans-serif`;
         editor.style.fontWeight = element.fontWeight === "700" ? "700" : "400";
@@ -152,92 +127,98 @@ export function createWhiteboardTextTools({
         editor.style.textDecoration = element.textDecoration ?? "none";
         parent.appendChild(editor);
         const measurementContext = canvasElement.getContext("2d");
+        let fontSize = element.fontSize ?? 28;
         let automaticallySized = element.autoSize !== false;
-        let expectedWidth = editor.offsetWidth;
-        let expectedHeight = editor.offsetHeight;
-        let previousHeight = expectedHeight;
-        let previousFontSize = element.fontSize ?? 28;
+        let manualWidth = element.width ?? 1;
+        let expectedWidth;
+        let expectedHeight;
 
-        function fitEditorToText() {
-            if (!measurementContext) return;
-            measurementContext.font = `${editor.style.fontStyle} ${editor.style.fontWeight} ${editor.style.fontSize} ${editor.style.fontFamily}`;
-            const dimensions = getTextBoxDimensions(
-                editor.value,
-                Number.parseFloat(editor.style.fontSize),
-                (line) => measurementContext.measureText(line).width,
-            );
-            editor.style.width = `${dimensions.width}px`;
-            editor.style.height = `${dimensions.height}px`;
-            expectedWidth = dimensions.width;
-            expectedHeight = dimensions.height;
-            previousHeight = dimensions.height;
-            updateTransientElement?.(element.id, {
+        function currentText() {
+            return {
                 text: editor.value,
-                ...dimensions,
-                autoSize: true,
-            });
+                width: expectedWidth,
+                height: expectedHeight,
+                fontSize,
+                autoSize: automaticallySized,
+            };
         }
 
-        if (automaticallySized) fitEditorToText();
+        function fitEditorToText() {
+            measurementContext.save();
+            measurementContext.font = `${editor.style.fontStyle} ${editor.style.fontWeight} ${fontSize}px ${editor.style.fontFamily}`;
+            const dimensions = getTextBoxDimensions(
+                editor.value,
+                fontSize,
+                (line) => measurementContext.measureText(line).width,
+            );
+            measurementContext.restore();
+            expectedWidth = automaticallySized
+                ? dimensions.width
+                : Math.max(manualWidth, dimensions.width);
+            expectedHeight = Math.ceil(dimensions.height);
+            editor.style.width = `${Math.max(expectedWidth, fontSize)}px`;
+            editor.style.height = `${expectedHeight}px`;
+            previewText({ ...element, ...currentText() });
+        }
+
         const editorResizeObserver = new ResizeObserver(() => {
             const width = editor.offsetWidth;
             const height = editor.offsetHeight;
-            if (width === expectedWidth && height === expectedHeight) return;
+            if (
+                width === Math.round(Math.max(expectedWidth, fontSize)) &&
+                height === expectedHeight
+            )
+                return;
             automaticallySized = false;
-            const fontSize =
-                previousFontSize * (height / Math.max(1, previousHeight));
+            manualWidth = width;
+            fontSize *= height / expectedHeight;
             editor.style.fontSize = `${fontSize}px`;
-            expectedWidth = width;
-            expectedHeight = height;
-            previousHeight = height;
-            previousFontSize = fontSize;
-            updateTransientElement?.(element.id, {
-                width,
-                height,
-                fontSize,
-                autoSize: false,
-            });
+            fitEditorToText();
         });
+        disposeEditor = () => {
+            editorResizeObserver.disconnect();
+            editor.parentNode?.removeChild(editor);
+            disposeEditor = null;
+        };
+        fitEditorToText();
         editorResizeObserver.observe(editor);
         editor.focus();
         editor.select();
-        editor.addEventListener("input", () => {
-            if (automaticallySized) {
-                fitEditorToText();
-            } else {
-                updateTransientElement?.(element.id, { text: editor.value });
-            }
-        });
-        let finished = false;
-        const finish = () => {
-            if (finished) return;
-            finished = true;
-            const value = editor.value;
-            const dimensions = {
-                width: editor.offsetWidth,
-                height: editor.offsetHeight,
-                fontSize: Number.parseFloat(editor.style.fontSize),
-                autoSize: automaticallySized,
-            };
-            editorResizeObserver.disconnect();
-            editor.parentNode?.removeChild(editor);
-            updateTextElement(element, value, dimensions);
-        };
-        editor.addEventListener("blur", finish, { once: true });
+        editor.addEventListener("input", fitEditorToText);
         editor.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
-                finished = true;
-                editorResizeObserver.disconnect();
-                editor.parentNode?.removeChild(editor);
-                selectOnlyElement(element.id);
-            } else if (event.key === "Enter" && !event.shiftKey) {
-                event.preventDefault();
-                finish();
+            if (event.isComposing || !editor.isConnected) return;
+            const commit = event.key === "Enter" && event.ctrlKey;
+            if (!commit && event.key !== "Escape") return;
+            event.preventDefault();
+            event.stopPropagation();
+            disposeEditor();
+            previewText(null);
+            const save = commit && editor.value.trim().length > 0;
+            if (save) {
+                const patch = currentText();
+                const elements = getElements();
+                if (create) {
+                    commitElements([...elements, { ...element, ...patch }]);
+                } else {
+                    commitElements(
+                        elements.map((item) =>
+                            item.id === element.id
+                                ? bumpElementVersion(item, patch)
+                                : item,
+                        ),
+                    );
+                }
             }
+            selectOnlyElement(create && !save ? null : element.id);
+            canvasElement.focus({ preventScroll: true });
         });
     }
 
-    return { openTextEditor, syncTextFormatMenu, updateTextElement };
+    return {
+        openTextEditor,
+        syncTextFormatMenu,
+        disposeEditor: () => disposeEditor?.(),
+    };
 }
 
 function bindTextMenuEvents(textFormatMenu, updateTextStyle, getTextElement) {

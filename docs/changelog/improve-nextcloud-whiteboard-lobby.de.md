@@ -24,3 +24,4 @@ Wer ein Whiteboard erstellt oder bearbeiten darf, sieht die Anleitung für Zeich
 - [48346b6](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/48346b6eabb168d8045e8724e12d9c6064706b45)
 - [1e1d3e8](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/1e1d3e807df967ecabdeb91a1884a77d8372f679)
 - [a1b06e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/a1b06e05454a539b365fa4471d11df93a1bd8ee0)
+- [3b266e8](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/3b266e83197723fc11b924e7cdc1878c99af8e7b)

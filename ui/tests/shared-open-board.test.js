@@ -74,7 +74,9 @@ const hostModules = {
         createPageComposer() {
             return {
                 async init() {},
-                refresh() {},
+                refreshElements(ids) {
+                    assert.deepEqual(ids, ["whiteboard-canvas"]);
+                },
                 refreshPresence() {},
                 destroy() {},
             };

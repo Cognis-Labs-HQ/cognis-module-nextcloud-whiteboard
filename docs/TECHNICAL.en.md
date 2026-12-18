@@ -112,7 +112,7 @@ Canvas implementation lives in `api/canvas/` and `ui/canvas/` with short filenam
 
 The canvas deletion explanation highlights the displayed Delete control. The first usable target is selected inside the tutorial section and the step is skipped when no matching control is available.
 
-On the Whiteboard homepage, choose New Board or a saved board. This deliberate action starts the drawing branch, which waits for the owner to finish loading the canvas. Only then do the drawing tools, canvas/history and save/share explanations appear. Next without opening a board bypasses that branch; an already open canvas starts directly with the tools. Hidden or failed-loading canvases never qualify as ready.
+On the Whiteboard homepage, choose New Board or a saved board. This deliberate action starts the drawing branch, which waits for the owner to finish loading the canvas. Only then do the drawing tools, canvas/history and save/share explanations appear. Next without opening a board bypasses that branch; an already open canvas starts directly with the tools. Hidden or failed-loading canvases never qualify as ready. Creators and editors see drawing and history controls. Only viewers with read-only access see the navigation-only instructions.
 
 The administration configuration guide keeps the host section as its discovery boundary and highlights the module-rendered form containing the server URL, API key and upload limit. Composer layout identifiers are not tutorial targets.
 

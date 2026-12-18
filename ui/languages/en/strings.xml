@@ -2,6 +2,8 @@
 <resources>
     <string name="module.nextcloud.whiteboard.page.title">Nextcloud Whiteboards</string>
     <string name="module.nextcloud.whiteboard.page.subtitle">Collaborate on shared drawing canvases</string>
+    <string name="module.nextcloud.whiteboard.filter.title">Search Board Titles</string>
+    <string name="module.nextcloud.whiteboard.filter.empty">No matching boards. Try another title or clear the filter.</string>
     <string name="module.nextcloud.whiteboard.empty">No whiteboards are available yet.</string>
     <string name="module.nextcloud.whiteboard.title">Whiteboard Title</string>
     <string name="module.nextcloud.whiteboard.participants">Participant Handles</string>
@@ -141,9 +143,12 @@
     <string name="module.nextcloud.whiteboard.admin.canvases.issue.duplicatepath">Duplicate canvas path</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.title">Whiteboard Guide</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">Create Or Open A Canvas</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Click New Board to start a blank canvas, or select a saved board below to continue your work. The drawing walkthrough starts once your canvas has loaded.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Choose New Board or open a saved board. If several boards are listed, type part of a title to narrow the list. The walkthrough continues when the canvas loads.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">Drawing Tools</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Choose Pen for freehand drawing, a shape or arrow to build a diagram, or Text to label it. Select lets you move and resize existing objects.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Choose Pen for freehand drawing, a shape or arrow to build a diagram, or Text to label it. Select lets you move and resize existing objects. In a text box, press Enter for a new line and Ctrl+Enter to save.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.title">Rename Your Board</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.body">Double-click the board title, type a new name and press Enter to save. Press Escape to cancel.</string>
+    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter for a new line · Ctrl+Enter to save · Esc to cancel</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">Canvas And History</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.body">Draw and arrange objects on this canvas. Use Undo and Redo in the toolbar to step through your changes, and pan or zoom to explore a larger diagram.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.saving.and.sharing.title">Saving And Sharing</string>

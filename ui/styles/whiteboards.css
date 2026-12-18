@@ -464,6 +464,39 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--clear {
     justify-content: center;
 }
 
+.whiteboard-canvas-wrap .whiteboard-start-panel:has(#whiteboard-filter) {
+    gap: 0.75rem;
+    max-height: min(38rem, 95%);
+    overflow-y: auto;
+}
+
+.whiteboard-canvas-wrap
+    .whiteboard-start-panel:has(#whiteboard-filter)
+    .whiteboard-overlay-message {
+    padding: 0;
+}
+
+.whiteboard-canvas-wrap
+    .whiteboard-start-panel:has(#whiteboard-filter)
+    .whiteboard-overlay-board-list {
+    min-height: 4.5rem;
+}
+
+.whiteboard-canvas-wrap #whiteboard-filter {
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, #d8dee9);
+    border-radius: 0.75rem;
+    color: inherit;
+    font: inherit;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    width: min(18rem, 100%);
+}
+
+.whiteboard-canvas-wrap .whiteboard-overlay-board[hidden] {
+    display: none;
+}
+
 .whiteboard-canvas-wrap .whiteboard-overlay-board-list {
     border-top: 1px solid var(--border, #d8dee9);
     display: grid;
@@ -526,6 +559,28 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--clear {
     text-decoration: none;
 }
 
+.whiteboard-canvas-wrap .whiteboard-text-shortcuts {
+    display: none;
+    position: absolute;
+    bottom: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--surface, #ffffff);
+    color: var(--text, #111827);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.whiteboard-canvas-wrap
+    .whiteboard-canvas-stage:has(.wb-text-editor)
+    .whiteboard-text-shortcuts {
+    display: block;
+}
+
 .whiteboard-canvas-wrap .whiteboard-text-editor {
     background: var(--surface, #ffffff);
     border: 0;
@@ -556,6 +611,7 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--clear {
     justify-content: space-between;
     padding: 0.35rem;
     position: absolute;
+    transform: translateY(calc(-100% - 12px));
     width: max-content;
     z-index: 4;
 }

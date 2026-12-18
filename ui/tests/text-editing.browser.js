@@ -1,0 +1,354 @@
+import { canvasTutorialPaths } from "./canvas-access.browser.js";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+
+export async function checkTextEditing(page, styles, markup) {
+    const server = createServer(async (request, response) => {
+        const { pathname } = new URL(request.url, "http://fixture");
+        if (pathname === "/whiteboard") {
+            response.setHeader("Content-Type", "text/html");
+            response.end(
+                `<!doctype html><style>main{height:500px}${styles}</style><main></main>`,
+            );
+            return;
+        }
+        if (pathname === "/") {
+            response.setHeader("Content-Type", "text/html");
+            response.end(
+                `<!doctype html><style>body{height:500px}${styles}</style>${markup}`,
+            );
+            return;
+        }
+        if (
+            !/^\/(app|canvas|reuse|templates|tutorials)\/(reuse\/)?[a-z-]+\.js$/.test(
+                pathname,
+            )
+        ) {
+            response.writeHead(404).end();
+            return;
+        }
+        const source = await readFile(
+            new URL(`..${pathname}`, import.meta.url),
+        );
+        response.setHeader("Content-Type", "text/javascript");
+        response.end(source);
+    });
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    try {
+        await page.goto(`http://127.0.0.1:${server.address().port}/`);
+        await exerciseEditor(page);
+        await page.goto(`http://127.0.0.1:${server.address().port}/whiteboard`);
+        const editing = ["canvas-ready", "drawing-tools", "canvas-and-history"];
+        assert.deepEqual(await page.evaluate(canvasTutorialPaths), {
+            picker: ["choose-a-board"],
+            created: [...editing, "rename-board"],
+            editor: editing,
+            viewer: ["canvas-ready", "read-only-navigation"],
+        });
+    } finally {
+        server.close();
+    }
+}
+
+async function exerciseEditor(page) {
+    const point = await page.evaluate(async () => {
+        globalThis[Symbol.for("cognis.uiCtx")] = {
+            capabilities: {
+                get: () => ({
+                    loadStylesheets() {},
+                    importModule: async () => ({
+                        parseSavedFont: () => "sans-serif",
+                        toFontFamilyValue: () => "sans-serif",
+                        loadFontsCatalog: async () => [],
+                    }),
+                }),
+            },
+        };
+        const { createWhiteboardCanvas } = await import("/canvas/index.js");
+        const canvas = document.querySelector("canvas");
+        const view = createWhiteboardCanvas(canvas);
+        window.view = view;
+        window.commits = [];
+        view.onChange((elements, metadata) => {
+            if (!metadata?.transient) window.commits.push(elements);
+        });
+        view.setTool("text");
+        const bounds = canvas.getBoundingClientRect();
+        return { x: bounds.left + 50, y: bounds.top + 100 };
+    });
+    const click = async (clickCount) => {
+        for (const type of ["mousePressed", "mouseReleased"]) {
+            await page.command("Input.dispatchMouseEvent", {
+                type,
+                button: "left",
+                ...point,
+                clickCount,
+            });
+        }
+    };
+    await click(1);
+    const press = async (key, modifiers = 0) => {
+        const text = key === "Enter" ? "\r" : "";
+        await page.command("Input.dispatchKeyEvent", {
+            type: "keyDown",
+            key,
+            modifiers,
+            text,
+            windowsVirtualKeyCode: { Enter: 13, Backspace: 8, Escape: 27 }[key],
+        });
+        await page.command("Input.dispatchKeyEvent", {
+            type: "keyUp",
+            key,
+            modifiers,
+        });
+    };
+    const height = () =>
+        page.evaluate(() => document.querySelector("textarea").offsetHeight);
+    await page.evaluate(() => {
+        document.querySelector('[data-text-toggle="italic"]').click();
+        document.querySelector("textarea").focus();
+    });
+    await press("Escape");
+    assert.deepEqual(
+        await page.evaluate(() => [
+            window.view.canUndo(),
+            window.view.getElements().length,
+            document.querySelector(".whiteboard-text-menu") === null,
+        ]),
+        [false, 0, true],
+    );
+    await page.evaluate(() => window.view.setTool("text"));
+    await click(1);
+    await page.command("Input.insertText", { text: "First" });
+    const single = await height();
+    assert.ok(single > 0);
+    await press("Enter");
+    assert.equal(await height(), single * 2);
+    await press("Backspace");
+    assert.equal(await height(), single);
+    await press("Enter");
+    await press("Enter");
+    await page.command("Input.insertText", { text: "Last" });
+    assert.equal(await height(), single * 3);
+    assert.deepEqual(
+        await page.evaluate(() => {
+            const editor = document.querySelector("textarea");
+            document.querySelector('[data-text-toggle="bold"]').click();
+            const size = document.querySelector("[data-text-size]");
+            size.value = "36";
+            size.dispatchEvent(new Event("change"));
+            editor.focus();
+            return [
+                window.commits.length,
+                window.view.getElements().length,
+                window.view.canUndo(),
+                editor.style.fontWeight,
+                editor.style.fontSize,
+                editor.offsetHeight,
+                editor.value,
+            ];
+        }),
+        [0, 0, false, "700", "36px", 108, "First\n\nLast"],
+    );
+    await press("Enter", 2);
+    assert.deepEqual(
+        await page.evaluate(() => {
+            const [element] = window.view.getElements();
+            return [
+                window.commits.length,
+                element.text,
+                element.height,
+                element.autoSize,
+                element.fontWeight,
+                element.fontSize,
+            ];
+        }),
+        [1, "First\n\nLast", 108, true, "700", 36],
+    );
+    const savedLineHeight = 36;
+    await click(2);
+    assert.equal(await height(), savedLineHeight * 3);
+    await page.command("Input.insertText", { text: "Draft" });
+    assert.equal(await height(), savedLineHeight);
+    await press("Escape");
+    assert.deepEqual(
+        await page.evaluate(() => {
+            const [element] = window.view.getElements();
+            window.view.applyElements(
+                [{ ...element, width: 240, autoSize: false }],
+                { replace: true },
+            );
+            return [window.commits.length, element.text];
+        }),
+        [1, "First\n\nLast"],
+    );
+    await click(2);
+    await page.command("Input.insertText", { text: "Changed" });
+    await press("Enter");
+    assert.equal(await height(), savedLineHeight * 2);
+    await press("Backspace");
+    assert.equal(await height(), savedLineHeight);
+    await press("Enter", 2);
+    assert.deepEqual(
+        await page.evaluate(() => {
+            const [edited] = window.view.getElements();
+            window.view.undo();
+            const [previous] = window.view.getElements();
+            return [edited.width, edited.text, previous.text];
+        }),
+        [240, "Changed", "First\n\nLast"],
+    );
+
+    await click(2);
+    await page.command("Input.insertText", { text: "One\nTwo" });
+    await page.evaluate(() => {
+        const size = document.querySelector("[data-text-size]");
+        size.focus();
+        size.select();
+    });
+    await page.command("Input.insertText", { text: "42" });
+    const preview = await page.evaluate(() => {
+        const editor = document.querySelector("textarea");
+        editor.focus();
+        return [
+            editor.style.fontSize,
+            editor.offsetHeight,
+            editor.value,
+            window.view.getElements()[0].text,
+        ];
+    });
+    assert.deepEqual(preview, ["42px", 84, "One\nTwo", "First\n\nLast"]);
+    await press("Enter", 2);
+    assert.deepEqual(
+        await page.evaluate(() => {
+            const [saved] = window.view.getElements();
+            return [saved.fontSize, saved.height, saved.width, saved.text];
+        }),
+        [42, 84, 280, "One\nTwo"],
+    );
+    await checkCornerResize(page, point);
+    await page.evaluate(() => {
+        const [element] = window.view.getElements();
+        window.view.applyElements(
+            [{ ...element, text: "Hi", fontSize: 8, width: 12, height: 8 }],
+            { replace: true },
+        );
+    });
+    const menuBottom = await page.evaluate(
+        () =>
+            document
+                .querySelector(".whiteboard-text-menu")
+                .getBoundingClientRect().bottom,
+    );
+    assert.ok(menuBottom <= point.y - 10);
+    await checkSmallHandle(page, point);
+    const styled = await page.evaluate(() => {
+        const [before] = window.view.getElements();
+        window.view.setTextStyle({ fontSize: 48 });
+        const [after] = window.view.getElements();
+        window.view.destroy();
+        return [
+            after.version - before.version,
+            after.fontSize,
+            after.height,
+            after.width >= before.width * 2,
+        ];
+    });
+    assert.deepEqual(styled, [1, 48, 48, true]);
+}
+
+async function checkSmallHandle(page, point) {
+    for (const [type, offset] of [
+        ["mousePressed", 1],
+        ["mouseMoved", 3],
+        ["mouseReleased", 3],
+    ]) {
+        await page.command("Input.dispatchMouseEvent", {
+            type,
+            button: "left",
+            buttons: type === "mouseReleased" ? 0 : 1,
+            x: point.x + 12 * offset,
+            y: point.y + 8 * offset,
+            clickCount: 1,
+        });
+    }
+    const resized = await page.evaluate(() => window.view.getElements()[0]);
+    assert.equal(resized.fontSize, 24);
+    assert.equal(resized.height, 24);
+}
+
+async function checkCornerResize(page, point) {
+    const selected = () => page.evaluate(() => window.view.getElements()[0]);
+    const original = await selected();
+    const drag = (type, horizontal, vertical) =>
+        page.command("Input.dispatchMouseEvent", {
+            type,
+            button: "left",
+            buttons: type === "mouseReleased" ? 0 : 1,
+            x: point.x + horizontal,
+            y: point.y + vertical,
+            clickCount: 1,
+        });
+    await drag("mousePressed", 0, original.height);
+    await drag("mouseMoved", original.width + 16, -12);
+    const crossed = await selected();
+    assert.equal(crossed.fontSize, 8);
+    assert.ok(!crossed.flipX && !crossed.flipY);
+    assert.equal(crossed.x + crossed.width, original.x + original.width);
+    assert.equal(crossed.y, original.y);
+    await drag("mouseMoved", original.width / 2, original.height / 2);
+    const half = await selected();
+    assert.equal(half.fontSize, 21);
+    assert.equal(half.height, 42);
+    assert.equal(half.width, 140);
+    await drag("mouseMoved", original.width - 10, original.height);
+    const narrow = await selected();
+    assert.ok(!narrow.flipX && !narrow.flipY);
+    assert.ok(
+        await page.evaluate(async () => {
+            const { renderElement } = await import("/canvas/elements.js");
+            const [item] = window.view.getElements();
+            const canvas = document.createElement("canvas");
+            canvas.width = 600;
+            canvas.height = 200;
+            const context = canvas.getContext("2d");
+            renderElement(context, {
+                ...item,
+                text: "Hello there!\nHow are you doing?",
+                fontStyle: "italic",
+                textDecoration: "underline",
+                x: 40,
+                y: 40,
+                strokeColor: "#000",
+            });
+            const pixels = context.getImageData(
+                0,
+                0,
+                canvas.width,
+                canvas.height,
+            ).data;
+            let painted = false;
+            for (let index = 3; index < pixels.length; index += 4) {
+                if (!pixels[index]) continue;
+                painted = true;
+                const pixelX = Math.floor(index / 4) % canvas.width;
+                const pixelY = Math.floor(index / 4 / canvas.width);
+                if (
+                    pixelX < 40 ||
+                    pixelX >= 40 + item.width ||
+                    pixelY < 40 ||
+                    pixelY >= 40 + item.height
+                )
+                    return false;
+            }
+            return painted;
+        }),
+    );
+    await drag("mouseMoved", 0, original.height);
+    await drag("mouseReleased", 0, original.height);
+    const restored = await selected();
+    for (const key of ["fontSize", "width", "height", "x", "y"]) {
+        assert.equal(restored[key], original[key]);
+    }
+}

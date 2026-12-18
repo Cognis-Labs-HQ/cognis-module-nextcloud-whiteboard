@@ -1,6 +1,6 @@
 {
     "name": "@cognis/module-nextcloud-whiteboard",
-    "version": "2.4.20",
+    "version": "2.4.26",
     "private": false,
     "type": "module",
     "scripts": {

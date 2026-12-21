@@ -120,7 +120,7 @@ Implementasi kanvas berada di `api/canvas/` dan `ui/canvas/` dengan nama singkat
 
 Penjelasan penghapusan kanvas menyoroti kontrol Hapus yang ditampilkan. Target pertama yang dapat digunakan dipilih dalam bagian tutorial; langkah dilewati jika tidak ada kontrol yang cocok.
 
-Di beranda Whiteboard, pilih Papan Baru atau papan tersimpan. Tindakan ini memulai cabang menggambar yang menunggu pemuatan kanvas selesai. Baru setelah itu penjelasan alat gambar, kanvas/riwayat, serta simpan/bagikan muncul. Berikutnya tanpa membuka papan melewati cabang tersebut; kanvas yang sudah terbuka langsung dimulai dari alat. Kanvas tersembunyi atau gagal dimuat tidak dianggap siap.
+Di beranda Whiteboard, pilih Papan Baru atau papan tersimpan. Tindakan ini memulai cabang menggambar yang menunggu pemuatan kanvas selesai. Baru setelah itu penjelasan alat gambar, kanvas/riwayat, serta simpan/bagikan muncul. Berikutnya tanpa membuka papan melewati cabang tersebut; kanvas yang sudah terbuka langsung dimulai dari alat. Kanvas tersembunyi atau gagal dimuat tidak dianggap siap. Pembuat dan penyunting papan melihat panduan alat gambar dan riwayat. Hanya pengguna dengan akses baca saja yang melihat panduan khusus navigasi.
 
 Panduan konfigurasi administrasi tetap memakai bagian host sebagai batas penemuan dan menyorot formulir milik modul yang berisi URL server, kunci API, dan batas unggahan. ID tata letak composer tidak menjadi target tutorial.
 

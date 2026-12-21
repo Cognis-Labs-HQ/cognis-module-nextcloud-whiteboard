@@ -289,29 +289,82 @@ function renderEllipse(context, element) {
     context.restore();
 }
 
+function textLayout(context, element) {
+    const fontSize = element.fontSize ?? 16;
+    const fontStyle = element.fontStyle === "italic" ? "italic" : "normal";
+    const fontWeight = element.fontWeight === "700" ? "700" : "400";
+    context.font = `${fontStyle} ${fontWeight} ${fontSize}px ${element.fontFamily ?? "sans-serif"}`;
+    context.textAlign = "left";
+    context.textBaseline = "alphabetic";
+    const lines = [];
+    let ascent = 0;
+    let descent = 0;
+    const dimensions = getTextBoxDimensions(element.text, fontSize, (line) => {
+        const metrics = context.measureText(line);
+        const inset = Math.max(0, metrics.actualBoundingBoxLeft ?? 0);
+        ascent = Math.max(ascent, metrics.actualBoundingBoxAscent ?? 0);
+        descent = Math.max(descent, metrics.actualBoundingBoxDescent ?? 0);
+        lines.push({ line, inset, width: metrics.width });
+        return (
+            inset + Math.max(metrics.width, metrics.actualBoundingBoxRight ?? 0)
+        );
+    });
+    return { dimensions, lines, ascent, descent };
+}
+
+export function measureTextBox(context, element) {
+    context.save();
+    const { dimensions } = textLayout(context, element);
+    context.restore();
+    return dimensions;
+}
+
 function renderText(context, element) {
     if (!element.text) return;
     context.save();
     context.fillStyle = resolvedStrokeColor(context, element);
     const fontSize = element.fontSize ?? 16;
-    const fontStyle = element.fontStyle === "italic" ? "italic" : "normal";
-    const fontWeight = element.fontWeight === "700" ? "700" : "400";
-    context.font = `${fontStyle} ${fontWeight} ${fontSize}px ${element.fontFamily ?? "sans-serif"}`;
+    const { dimensions, lines, ascent, descent } = textLayout(context, element);
     context.globalAlpha = (element.opacity ?? 100) / 100;
-    const baselineY = element.y + fontSize;
-    context.fillText(element.text, element.x, baselineY);
-    const metrics = context.measureText(element.text);
     const decoration = String(element.textDecoration ?? "none");
-    if (decoration.includes("underline")) {
-        context.fillRect(element.x, baselineY + 3, metrics.width, 2);
+    const underline = decoration.includes("underline");
+    const strike = decoration.includes("line-through");
+    // Previously saved boxes and fallback fonts may have different metrics.
+    const lineHeight = Math.max(fontSize, ascent + descent);
+    const scale = Math.min(
+        1,
+        (element.width ?? dimensions.width) / dimensions.width,
+        (element.height ?? dimensions.height) / (lines.length * lineHeight),
+    );
+    if (scale < 1) {
+        context.translate(element.x, element.y);
+        context.scale(scale, scale);
+        context.translate(-element.x, -element.y);
     }
-    if (decoration.includes("line-through")) {
-        context.fillRect(
-            element.x,
-            element.y + fontSize * 0.55,
-            metrics.width,
-            2,
-        );
+    const baseline = Math.min(
+        lineHeight - descent,
+        Math.max(ascent, fontSize * 0.8),
+    );
+    const thickness = Math.min(2, fontSize / 8);
+    let top = element.y;
+    for (const { line, inset, width } of lines) {
+        const left = element.x + inset;
+        context.fillText(line, left, top + baseline);
+        if (underline)
+            context.fillRect(
+                left,
+                top + Math.min(lineHeight - thickness, baseline + 2),
+                width,
+                thickness,
+            );
+        if (strike)
+            context.fillRect(
+                left,
+                top + baseline - fontSize * 0.35,
+                width,
+                thickness,
+            );
+        top += lineHeight;
     }
     context.restore();
 }
@@ -383,7 +436,49 @@ export function getElementBounds(element) {
     };
 }
 
-export function scaleElementToBounds(element, nextBounds) {
+export function scaleElementToBounds(
+    element,
+    nextBounds,
+    { original = element, anchorIndex, context } = {},
+) {
+    if (original.type === "text") {
+        const { width, height, fontSize = 16 } = original;
+        // Project the signed drag onto the original diagonal to keep one scale
+        // even after the pointer crosses the opposite corner.
+        const horizontal = nextBounds.flipX
+            ? -nextBounds.width
+            : nextBounds.width;
+        const vertical = nextBounds.flipY
+            ? -nextBounds.height
+            : nextBounds.height;
+        const scale =
+            (width * horizontal + height * vertical) /
+            Math.max(1, width * width + height * height);
+        const size = Math.max(8, Math.min(96, Math.round(fontSize * scale)));
+        const ratio = size / Math.max(1, fontSize);
+        const measured =
+            context && measureTextBox(context, { ...original, fontSize: size });
+        const nextWidth = Math.max(1, width * ratio, measured?.width ?? 0);
+        const nextHeight = measured?.height ?? height * ratio;
+        const left = anchorIndex === 0 || anchorIndex === 3;
+        const top = anchorIndex === 0 || anchorIndex === 1;
+        return bumpElementVersion(element, {
+            x:
+                anchorIndex === undefined
+                    ? nextBounds.x
+                    : original.x + (left ? width - nextWidth : 0),
+            y:
+                anchorIndex === undefined
+                    ? nextBounds.y
+                    : original.y + (top ? height - nextHeight : 0),
+            width: nextWidth,
+            height: nextHeight,
+            fontSize: size,
+            autoSize: false,
+            flipX: false,
+            flipY: false,
+        });
+    }
     const originalBounds = getElementBounds(element);
     const scaleX = nextBounds.width / Math.max(1, originalBounds.width);
     const scaleY = nextBounds.height / Math.max(1, originalBounds.height);
@@ -393,10 +488,6 @@ export function scaleElementToBounds(element, nextBounds) {
         width: Math.max(1, nextBounds.width),
         height: Math.max(1, nextBounds.height),
     };
-    if (element.type === "text") {
-        patch.fontSize = Math.max(1, (element.fontSize ?? 16) * scaleY);
-        patch.autoSize = false;
-    }
     if (Array.isArray(element.points)) {
         patch.points = element.points.map(([pointX, pointY]) => {
             const scaledX = (element.x + pointX - originalBounds.x) * scaleX;
@@ -673,7 +764,9 @@ function renderLine(context, element) {
 export function renderElement(context, element) {
     if (element.isDeleted) return;
     const shouldMirror =
-        !Array.isArray(element.points) && (element.flipX || element.flipY);
+        element.type !== "text" &&
+        !Array.isArray(element.points) &&
+        (element.flipX || element.flipY);
     if (shouldMirror) {
         context.save();
         context.translate(

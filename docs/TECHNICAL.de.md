@@ -122,7 +122,7 @@ Die Zeichenflächen-Implementierung liegt in `api/canvas/` und `ui/canvas/` mit 
 
 Die Erklärung zum Löschen einer Zeichenfläche hebt die angezeigte Löschen-Schaltfläche hervor. Der erste nutzbare Treffer wird im Tutorial-Abschnitt gewählt; ohne passenden Treffer wird der Schritt übersprungen.
 
-Wählen Sie auf der Whiteboard-Startseite Neue Zeichenfläche oder eine gespeicherte Fläche. Diese bewusste Aktion startet den Zeichenzweig, der auf den Abschluss des Ladevorgangs wartet. Erst danach erscheinen Erklärungen zu Zeichenwerkzeugen, Fläche und Verlauf sowie Speichern und Teilen. Weiter ohne geöffnete Fläche überspringt den Zweig; eine bereits offene Fläche beginnt direkt bei den Werkzeugen. Ausgeblendete Flächen oder fehlgeschlagene Ladevorgänge gelten nicht als bereit.
+Wählen Sie auf der Whiteboard-Startseite Neue Zeichenfläche oder eine gespeicherte Fläche. Diese bewusste Aktion startet den Zeichenzweig, der auf den Abschluss des Ladevorgangs wartet. Erst danach erscheinen Erklärungen zu Zeichenwerkzeugen, Fläche und Verlauf sowie Speichern und Teilen. Weiter ohne geöffnete Fläche überspringt den Zweig; eine bereits offene Fläche beginnt direkt bei den Werkzeugen. Ausgeblendete Flächen oder fehlgeschlagene Ladevorgänge gelten nicht als bereit. Wer ein Whiteboard erstellt oder bearbeiten darf, sieht die Anleitung für Zeichenwerkzeuge und Verlauf. Nur bei reinem Lesezugriff beschränkt sich die Anleitung auf die Navigation.
 
 Die Konfigurationsanleitung verwendet den Host-Abschnitt weiterhin als Suchbereich und hebt das vom Modul dargestellte Formular mit Server-URL, API-Schlüssel und Uploadlimit hervor. Layoutkennungen des Composers sind keine Tutorialziele.
 

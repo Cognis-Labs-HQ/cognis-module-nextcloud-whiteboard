@@ -61,6 +61,7 @@ export function createWhiteboardCanvas(
     let pendingRender = false;
     let historySnapshot = null;
     let textFormatMenu = null;
+    let editingTextId = null;
     let panState = null;
     let viewportOffsetX = 0;
     let viewportOffsetY = 0;
@@ -86,6 +87,7 @@ export function createWhiteboardCanvas(
             dragSelectBox,
             dragStartPoint,
             draftElement,
+            editingTextId,
             elements: remoteDraftElements.compose(elements),
             eraserSelectionIds,
             isDrawing,
@@ -132,13 +134,15 @@ export function createWhiteboardCanvas(
 
     function findAnchorAt(element, horizontalCoordinate, verticalCoordinate) {
         if (!element) return -1;
-        return getElementAnchorPoints(element).findIndex(
+        const distances = getElementAnchorPoints(element).map(
             ([anchorX, anchorY]) =>
                 Math.hypot(
                     anchorX - horizontalCoordinate,
                     anchorY - verticalCoordinate,
-                ) <= 10,
+                ),
         );
+        const nearest = Math.min(...distances);
+        return nearest <= 10 ? distances.indexOf(nearest) : -1;
     }
 
     function selectedElement() {
@@ -333,10 +337,9 @@ export function createWhiteboardCanvas(
         return selected?.type === "text" ? selected : null;
     }
 
-    function positionTextOverlay(overlay, element, yOffset = 0) {
+    function positionTextOverlay(overlay, element) {
         overlay.style.left = `${element.x - viewportOffsetX}px`;
-        overlay.style.top = `${element.y - viewportOffsetY + yOffset}px`;
-        overlay.style.width = `${Math.max(180, element.width ?? 180)}px`;
+        overlay.style.top = `${element.y - viewportOffsetY}px`;
     }
 
     const textTools = createWhiteboardTextTools({
@@ -351,12 +354,17 @@ export function createWhiteboardCanvas(
         setTextFormatMenu: (nextMenu) => {
             textFormatMenu = nextMenu;
         },
-        updateTransientElement: (elementId, patch) => {
-            elements = elements.map((item) =>
-                item.id === elementId ? bumpElementVersion(item, patch) : item,
-            );
+        previewText: (draft) => {
+            editingTextId = draft?.id ?? null;
             scheduleRender();
-            notifyTransientChange();
+            if (!draft) return notifyTransientChange();
+            changeCallback?.(
+                [
+                    ...elements.filter((item) => item.id !== draft.id),
+                    { ...draft, isTransient: true },
+                ],
+                { transient: true },
+            );
         },
     });
 
@@ -367,6 +375,13 @@ export function createWhiteboardCanvas(
     }
 
     function onPointerDown(event) {
+        if (editingTextId) {
+            event.preventDefault();
+            canvasElement.parentElement
+                .querySelector(".wb-text-editor")
+                ?.focus();
+            return;
+        }
         if (event.button === 1) {
             event.preventDefault();
             const parent = canvasElement.parentElement;
@@ -467,14 +482,14 @@ export function createWhiteboardCanvas(
             const element = {
                 ...buildTextElement(
                     [horizontalCoordinate, verticalCoordinate],
-                    "Text",
+                    "",
                     strokeColor,
                 ),
                 fontSize: textFontSize,
                 fontFamily: textFontFamily,
             };
-            commitCreatedElement(element);
-            textTools.openTextEditor(element);
+            if (!keepToolActive) setActiveTool("select");
+            textTools.openTextEditor(element, { create: true });
             isDrawing = false;
             return;
         }
@@ -613,14 +628,22 @@ export function createWhiteboardCanvas(
                     const nextBottom = topAnchors.has(activeAnchorIndex)
                         ? bottom
                         : bottom + deltaY;
-                    return scaleElementToBounds(element, {
-                        x: Math.min(nextX, nextRight),
-                        y: Math.min(nextY, nextBottom),
-                        width: Math.max(1, Math.abs(nextRight - nextX)),
-                        height: Math.max(1, Math.abs(nextBottom - nextY)),
-                        flipX: nextRight < nextX,
-                        flipY: nextBottom < nextY,
-                    });
+                    return scaleElementToBounds(
+                        element,
+                        {
+                            x: Math.min(nextX, nextRight),
+                            y: Math.min(nextY, nextBottom),
+                            width: Math.max(1, Math.abs(nextRight - nextX)),
+                            height: Math.max(1, Math.abs(nextBottom - nextY)),
+                            flipX: nextRight < nextX,
+                            flipY: nextBottom < nextY,
+                        },
+                        {
+                            original: originalElement,
+                            anchorIndex: activeAnchorIndex,
+                            context,
+                        },
+                    );
                 });
                 scheduleRender();
                 textTools.syncTextFormatMenu();
@@ -702,6 +725,7 @@ export function createWhiteboardCanvas(
     }
 
     function onDoubleClick(event) {
+        if (editingTextId) return;
         const [horizontalCoordinate, verticalCoordinate] =
             getCanvasPoint(event);
         const element = findElementAt(horizontalCoordinate, verticalCoordinate);
@@ -815,13 +839,7 @@ export function createWhiteboardCanvas(
                 patch.fontFamily =
                     textFontFamily = `${toFontFamilyValue(fontFamily)}, Arial, sans-serif`;
             if (selectedElement()?.type === "text") {
-                commitElements(
-                    elements.map((element) =>
-                        element.id === selectedElementId
-                            ? bumpElementVersion(element, patch)
-                            : element,
-                    ),
-                );
+                textTools.updateTextStyle(selectedElementId, patch);
                 notifySelection();
             }
         },
@@ -971,9 +989,7 @@ export function createWhiteboardCanvas(
             textFormatMenu?.remove();
             resizeObserver.disconnect();
             unbindCanvasEvents();
-            canvasElement.parentElement
-                ?.querySelector(".wb-text-editor")
-                ?.remove();
+            textTools.disposeEditor();
         },
     };
 }

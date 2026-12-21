@@ -15,6 +15,7 @@ export function renderWhiteboardScene({
     dragSelectBox,
     dragStartPoint,
     draftElement,
+    editingTextId,
     elements,
     eraserSelectionIds,
     isDrawing,
@@ -32,6 +33,7 @@ export function renderWhiteboardScene({
     context.save();
     context.translate(-viewportOffsetX, -viewportOffsetY);
     for (const element of elements) {
+        if (editingTextId && element.id === editingTextId) continue;
         renderElement(context, element);
         renderElementSelection({
             context,

@@ -906,7 +906,7 @@
         },
         {
             "path": "ui/tests/admin-table.browser.js",
-            "sha256": "a13a37a63b7e4c0b0ce1f3e80c9bbea4b7bf6e3ed9e7e7312b47fcef18e2b67b"
+            "sha256": "042f40b709b8d4ebde6ae477f5bdc650c70b32e650d56f45e52179189e8abd65"
         },
         {
             "path": "ui/tests/administration.test.js",

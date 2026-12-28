@@ -38,13 +38,13 @@ try {
     );
     assert.ok(
         await page.evaluate(() => {
-            const wrap = document.querySelector(".users-table-wrap");
+            const tableContainer = document.querySelector(".users-table-wrap");
             const owner = document.querySelector("td:nth-child(2)");
             const range = document.createRange();
             range.selectNodeContents(owner);
             return (
-                wrap.clientWidth <= 360 &&
-                wrap.scrollWidth > wrap.clientWidth &&
+                tableContainer.clientWidth <= 360 &&
+                tableContainer.scrollWidth > tableContainer.clientWidth &&
                 range.getClientRects().length === 1 &&
                 [...document.querySelectorAll("th")].every(
                     (cell) => getComputedStyle(cell).whiteSpace === "nowrap",

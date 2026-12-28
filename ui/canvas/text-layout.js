@@ -127,50 +127,71 @@ export function textLayout(context, element) {
         line = [];
         width = 0;
     }
-    function add(text, style) {
-        if (!text) return;
+    function measure(text, style) {
+        const font = `${style.fontStyle} ${style.fontWeight} ${size}px ${element.fontFamily ?? "sans-serif"}`;
+        context.font = font;
         const metrics = context.measureText(text);
         const inset = Math.max(0, metrics.actualBoundingBoxLeft ?? 0);
         const advance =
             inset +
             Math.max(metrics.width, metrics.actualBoundingBoxRight ?? 0);
-        if (width && width + advance > limit) {
-            // Trailing spaces end a soft line without creating an empty line.
-            if (!text.trim()) {
-                width = limit;
-                return;
-            }
-            finish();
-        }
-        if (advance > limit && text.length > 1) {
-            const letters = graphemes
-                ? Array.from(graphemes.segment(text), (part) => part.segment)
-                : Array.from(text);
-            if (letters.length > 1) {
-                for (const letter of letters) add(letter, style);
-                return;
-            }
-        }
+        return { text, style, font, metrics, inset, advance };
+    }
+    function place(fragment) {
+        const { text, style, font, metrics, inset, advance } = fragment;
         ascent = Math.max(ascent, metrics.actualBoundingBoxAscent ?? 0);
         descent = Math.max(descent, metrics.actualBoundingBoxDescent ?? 0);
         line.push({
             text,
-            font: context.font,
+            font,
             left: width + inset,
             width: metrics.width,
             decoration: style.textDecoration,
         });
         width += advance;
     }
-    for (const run of textRuns(element)) {
-        context.font = `${run.fontStyle} ${run.fontWeight} ${size}px ${element.fontFamily ?? "sans-serif"}`;
-        const parts = element.text.slice(run.start, run.end).split("\n");
-        for (const [index, part] of parts.entries()) {
-            if (index) finish();
-            if (limit === Infinity) add(part, run);
-            else
-                for (const word of part.match(/\S+|\s+/gu) ?? [])
-                    add(word, run);
+    // A change of style can split a word into fragments, but never creates a break.
+    const runs = textRuns(element);
+    let runIndex = 0;
+    const tokens = limit === Infinity ? /[^\n]+|\n/gu : /\S+|[^\S\n]+|\n/gu;
+    for (const match of (element.text ?? "").matchAll(tokens)) {
+        const token = match[0];
+        if (token === "\n") {
+            finish();
+            continue;
+        }
+        const end = match.index + token.length;
+        const fragments = [];
+        let advance = 0;
+        for (let start = match.index; start < end;) {
+            while (runs[runIndex].end <= start) runIndex++;
+            const run = runs[runIndex];
+            const stop = Math.min(end, run.end);
+            const fragment = measure(element.text.slice(start, stop), run);
+            fragments.push(fragment);
+            advance += fragment.advance;
+            start = stop;
+        }
+        if (width && width + advance > limit) {
+            if (!token.trim()) {
+                width = limit;
+                continue;
+            }
+            finish();
+        }
+        if (advance <= limit) {
+            fragments.forEach(place);
+            continue;
+        }
+        for (const { text, style } of fragments) {
+            const letters = graphemes
+                ? Array.from(graphemes.segment(text), (part) => part.segment)
+                : Array.from(text);
+            for (const letter of letters) {
+                const fragment = measure(letter, style);
+                if (width && width + fragment.advance > limit) finish();
+                place(fragment);
+            }
         }
     }
     finish();

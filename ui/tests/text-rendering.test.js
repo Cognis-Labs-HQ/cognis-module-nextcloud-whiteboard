@@ -167,3 +167,32 @@ test("serialized partial effects survive a whole-box toggle and draw only on the
     ]);
     assert.equal(toggleTextEffect(saved, "bold", 6, 10).textRuns.length, 0);
 });
+
+test("formatting inside a word preserves its wrap point and styled fragments", async () => {
+    const { textLayout, toggleTextEffect } =
+        await import("../canvas/text-layout.js");
+    const element = { text: "Hello world", width: 80, autoSize: false };
+    const context = { measureText: (text) => ({ width: text.length * 10 }) };
+    const styled = {
+        ...element,
+        ...toggleTextEffect(element, "underline", 8, 11),
+    };
+    for (const source of [element, styled]) {
+        const { lines } = textLayout(context, source);
+        assert.deepEqual(
+            lines.map((line) => line.map((part) => part.text).join("")),
+            ["Hello ", "world"],
+        );
+    }
+    assert.deepEqual(
+        textLayout(context, styled).lines[1].map((part) => [
+            part.text,
+            part.left,
+            part.decoration,
+        ]),
+        [
+            ["wo", 0, "none"],
+            ["rld", 20, "underline"],
+        ],
+    );
+});

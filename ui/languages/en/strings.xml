@@ -15,6 +15,7 @@
     <string name="module.nextcloud.whiteboard.canvas.label">Whiteboard canvas</string>
     <string name="module.nextcloud.whiteboard.toolbar.label">Drawing tools</string>
     <string name="module.nextcloud.whiteboard.tool.pen">Pen</string>
+    <string name="module.nextcloud.whiteboard.tool.eyedropper">Eyedropper</string>
     <string name="module.nextcloud.whiteboard.tool.eraser">Eraser</string>
     <string name="module.nextcloud.whiteboard.stroke.color">Stroke color</string>
     <string name="module.nextcloud.whiteboard.stroke.width">Stroke width</string>
@@ -114,6 +115,10 @@
     <string name="module.nextcloud.whiteboard.saved">Saved</string>
     <string name="module.nextcloud.whiteboard.save.canvas">Save</string>
     <string name="module.nextcloud.whiteboard.status.unsaved">Not saved.</string>
+    <string name="module.nextcloud.whiteboard.text.bold">Bold</string>
+    <string name="module.nextcloud.whiteboard.text.italic">Italic</string>
+    <string name="module.nextcloud.whiteboard.text.underline">Underline</string>
+    <string name="module.nextcloud.whiteboard.text.strike">Strikethrough</string>
     <string name="module.nextcloud.whiteboard.font.size">Font size</string>
     <string name="module.nextcloud.whiteboard.font.family">Font family</string>
     <string name="module.nextcloud.whiteboard.admin.canvases.title">Whiteboards</string>
@@ -145,10 +150,10 @@
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">Create Or Open A Canvas</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Choose New Board or open a saved board. If several boards are listed, type part of a title to narrow the list. The walkthrough continues when the canvas loads.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">Drawing Tools</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Choose Pen for freehand drawing, a shape or arrow to build a diagram, or Text to label it. Select lets you move and resize existing objects. In a text box, press Enter for a new line and Ctrl+Enter to save.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Choose Pen for freehand drawing, a shape or arrow to build a diagram, or Text to label it. Drag a side handle to wrap text and grow the box vertically. Formatting applies to the whole box unless you select some text. Click outside to save. Editing preserves the text colour. Selecting an object keeps your drawing colour. Use the Eyedropper to copy an object’s colour.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.title">Rename Your Board</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.body">Double-click the board title, type a new name and press Enter to save. Press Escape to cancel.</string>
-    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter for a new line · Ctrl+Enter to save · Esc to cancel</string>
+    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter for a new line · Click outside or Ctrl+Enter to save · Esc to cancel</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">Canvas And History</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.body">Draw and arrange objects on this canvas. Use Undo and Redo in the toolbar to step through your changes, and pan or zoom to explore a larger diagram.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.saving.and.sharing.title">Saving And Sharing</string>

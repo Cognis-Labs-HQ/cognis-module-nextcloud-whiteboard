@@ -131,6 +131,9 @@
 .whiteboard-canvas-wrap .whiteboard-tool-icon--text {
     --whiteboard-tool-icon: url("../reuse/assets/text-light.svg");
 }
+.whiteboard-canvas-wrap .whiteboard-tool-icon--eyedropper {
+    --whiteboard-tool-icon: url("../reuse/assets/eyedropper-light.svg");
+}
 .whiteboard-canvas-wrap .whiteboard-tool-icon--eraser {
     --whiteboard-tool-icon: url("../reuse/assets/eraser-light.svg");
 }
@@ -175,6 +178,11 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--line {
 }
 body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--text {
     --whiteboard-tool-icon: url("../reuse/assets/text-dark.svg");
+}
+body[data-theme="dark"]
+    .whiteboard-canvas-wrap
+    .whiteboard-tool-icon--eyedropper {
+    --whiteboard-tool-icon: url("../reuse/assets/eyedropper-dark.svg");
 }
 body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--eraser {
     --whiteboard-tool-icon: url("../reuse/assets/eraser-dark.svg");
@@ -596,7 +604,9 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--clear {
     overflow: hidden;
     padding: 0;
     position: absolute;
-    resize: both;
+    resize: horizontal;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
     z-index: 3;
 }
 

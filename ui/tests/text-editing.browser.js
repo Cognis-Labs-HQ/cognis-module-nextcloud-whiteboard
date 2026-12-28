@@ -38,6 +38,7 @@ export async function checkTextEditing(page, styles, markup) {
     try {
         await page.goto(`http://127.0.0.1:${server.address().port}/`);
         await exerciseEditor(page);
+        await checkFormattingAndColor(page);
         await page.goto(`http://127.0.0.1:${server.address().port}/whiteboard`);
         const editing = ["canvas-ready", "drawing-tools", "canvas-and-history"];
         assert.deepEqual(await page.evaluate(canvasTutorialPaths), {
@@ -104,10 +105,12 @@ async function exerciseEditor(page) {
         });
     };
     const height = () =>
-        page.evaluate(() => document.querySelector("textarea").offsetHeight);
+        page.evaluate(
+            () => document.querySelector(".wb-text-editor").offsetHeight,
+        );
     await page.evaluate(() => {
         document.querySelector('[data-text-toggle="italic"]').click();
-        document.querySelector("textarea").focus();
+        document.querySelector(".wb-text-editor").focus();
     });
     await press("Escape");
     assert.deepEqual(
@@ -133,7 +136,7 @@ async function exerciseEditor(page) {
     assert.equal(await height(), single * 3);
     assert.deepEqual(
         await page.evaluate(() => {
-            const editor = document.querySelector("textarea");
+            const editor = document.querySelector(".wb-text-editor");
             document.querySelector('[data-text-toggle="bold"]').click();
             const size = document.querySelector("[data-text-size]");
             size.value = "36";
@@ -146,7 +149,7 @@ async function exerciseEditor(page) {
                 editor.style.fontWeight,
                 editor.style.fontSize,
                 editor.offsetHeight,
-                editor.value,
+                editor.innerText,
             ];
         }),
         [0, 0, false, "700", "36px", 108, "First\n\nLast"],
@@ -209,12 +212,12 @@ async function exerciseEditor(page) {
     });
     await page.command("Input.insertText", { text: "42" });
     const preview = await page.evaluate(() => {
-        const editor = document.querySelector("textarea");
+        const editor = document.querySelector(".wb-text-editor");
         editor.focus();
         return [
             editor.style.fontSize,
             editor.offsetHeight,
-            editor.value,
+            editor.innerText,
             window.view.getElements()[0].text,
         ];
     });
@@ -399,4 +402,146 @@ async function checkMenuEdges(page) {
             below: true,
             controlsVisible: true,
         });
+}
+
+async function checkFormattingAndColor(page) {
+    const origin = await page.evaluate(async () => {
+        const { createWhiteboardCanvas } = await import("/canvas/index.js");
+        const { bindWhiteboardCanvasToolbar } = await import("/app/toolbar.js");
+        const canvas = document.querySelector("canvas");
+        const view = createWhiteboardCanvas(canvas);
+        window.view = view;
+        bindWhiteboardCanvasToolbar({
+            canvas: view,
+            canRename: () => false,
+            mountRoot: document.body,
+            withinMount: (selector) => document.querySelector(selector),
+            onBindShareButton() {},
+            onSelectionChange() {},
+        });
+        const color = document.querySelector("#whiteboard-color");
+        color.value = "#0000cc";
+        color.dispatchEvent(new Event("input"));
+        view.applyElements(
+            [
+                {
+                    id: "label",
+                    version: 1,
+                    type: "text",
+                    x: 60,
+                    y: 100,
+                    width: 240,
+                    height: 24,
+                    fontSize: 24,
+                    autoSize: false,
+                    strokeColor: "#990000",
+                    text: "Alpha Beta",
+                    fontFamily: "sans-serif",
+                },
+            ],
+            { replace: true },
+        );
+        const bounds = canvas.getBoundingClientRect();
+        return { x: bounds.left + 60, y: bounds.top + 100 };
+    });
+    async function mouse(type, horizontal, vertical, clickCount = 1) {
+        await page.command("Input.dispatchMouseEvent", {
+            type,
+            button: "left",
+            buttons: type === "mouseReleased" ? 0 : 1,
+            x: origin.x + horizontal,
+            y: origin.y + vertical,
+            clickCount,
+        });
+    }
+    async function click(horizontal, vertical, count = 1) {
+        await mouse("mousePressed", horizontal, vertical, count);
+        await mouse("mouseReleased", horizontal, vertical, count);
+    }
+    await click(30, 10, 2);
+    assert.deepEqual(
+        await page.evaluate(() => {
+            const editor = document.querySelector(".wb-text-editor");
+            const range = document.createRange();
+            range.setStart(editor.firstChild.firstChild, 6);
+            range.setEnd(editor.firstChild.firstChild, 10);
+            getSelection().removeAllRanges();
+            getSelection().addRange(range);
+            return [
+                getComputedStyle(editor).color,
+                document.querySelector("#whiteboard-color").value,
+            ];
+        }),
+        ["rgb(153, 0, 0)", "#0000cc"],
+    );
+    for (const effect of ["bold", "italic", "underline", "line-through"]) {
+        const button = await page.evaluate(
+            `(()=>{const rect=document.querySelector('[data-text-toggle="${effect}"]').getBoundingClientRect();return {x:rect.left+rect.width/2,y:rect.top+rect.height/2}})`,
+        );
+        await click(button.x - origin.x, button.y - origin.y);
+    }
+    await click(280, 20);
+    const saved = await page.evaluate(() => window.view.getElements()[0]);
+    assert.equal(saved.text, "Alpha Beta");
+    assert.equal(saved.strokeColor, "#990000");
+    assert.deepEqual(saved.textRuns, [
+        {
+            start: 6,
+            end: 10,
+            fontWeight: "700",
+            fontStyle: "italic",
+            textDecoration: "underline line-through",
+        },
+    ]);
+    assert.deepEqual(
+        await page.evaluate(() => {
+            window.view.undo();
+            const previous = window.view.getElements()[0];
+            window.view.redo();
+            return [
+                previous.textRuns ?? [],
+                window.view.getElements()[0].textRuns,
+            ];
+        }),
+        [[], saved.textRuns],
+    );
+    await click(30, 10, 2);
+    assert.deepEqual(
+        await page.evaluate(() => {
+            const editor = document.querySelector(".wb-text-editor");
+            return [...editor.children].map((span) => [
+                span.textContent,
+                span.style.fontWeight,
+            ]);
+        }),
+        [
+            ["Alpha ", "400"],
+            ["Beta", "700"],
+        ],
+    );
+    await page.command("Input.insertText", { text: "One two three four" });
+    await click(280, 20);
+    assert.equal(
+        await page.evaluate(() => window.view.getElements()[0].text),
+        "One two three four",
+    );
+    await click(20, 10);
+    await mouse("mousePressed", 240, 12);
+    await mouse("mouseMoved", 100, 12);
+    await mouse("mouseReleased", 100, 12);
+    const wrapped = await page.evaluate(() => window.view.getElements()[0]);
+    assert.equal(wrapped.fontSize, 24);
+    assert.equal(wrapped.width, 100);
+    assert.ok(wrapped.height > 24);
+    await page.evaluate(() =>
+        document.querySelector('[data-tool="eyedropper"]').click(),
+    );
+    await click(20, 10);
+    assert.equal(
+        await page.evaluate(
+            () => document.querySelector("#whiteboard-color").value,
+        ),
+        "#990000",
+    );
+    await page.evaluate(() => window.view.destroy());
 }

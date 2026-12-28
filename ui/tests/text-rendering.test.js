@@ -84,3 +84,86 @@ test("every text corner keeps the opposite corner fixed across repeated crossing
         }
     }
 });
+
+test("horizontal handles wrap at word boundaries and restore height without editing text", async () => {
+    const { resizeFromAnchor } = await import("../canvas/elements.js");
+    const original = {
+        type: "text",
+        x: 8,
+        y: 12,
+        width: 160,
+        height: 20,
+        fontSize: 20,
+        text: "Hello world",
+        autoSize: true,
+    };
+    const context = {
+        save() {},
+        restore() {},
+        measureText: (text) => ({ width: text.length * 10 }),
+    };
+    for (const anchor of [4, 5]) {
+        const direction = anchor === 4 ? 1 : -1;
+        const wrapped = resizeFromAnchor(
+            original,
+            original,
+            anchor,
+            direction * 110,
+            24,
+            context,
+        );
+        assert.equal(wrapped.width, 50);
+        assert.equal(wrapped.height, 40);
+        assert.equal(wrapped.text, original.text);
+        assert.equal(wrapped.fontSize, original.fontSize);
+        assert.equal(wrapped.y, original.y);
+        assert.equal(wrapped.x, anchor === 4 ? 118 : 8);
+        const expanded = resizeFromAnchor(
+            wrapped,
+            wrapped,
+            anchor,
+            -direction * 110,
+            -24,
+            context,
+        );
+        assert.equal(expanded.height, 20);
+        assert.equal(expanded.x, original.x);
+    }
+});
+
+test("serialized partial effects survive a whole-box toggle and draw only on their ranges", async () => {
+    const { toggleTextEffect } = await import("../canvas/text-layout.js");
+    const original = {
+        type: "text",
+        x: 0,
+        y: 0,
+        text: "alpha beta",
+        fontSize: 20,
+        strokeColor: "#770000",
+    };
+    const selected = {
+        ...original,
+        ...toggleTextEffect(original, "bold", 6, 10),
+    };
+    const styled = {
+        ...selected,
+        ...toggleTextEffect(selected, "italic", 2, 2),
+    };
+    const saved = JSON.parse(JSON.stringify(styled));
+    const painted = [];
+    const context = {
+        save() {},
+        restore() {},
+        measureText: (text) => ({ width: text.length * 10 }),
+        fillText(text) {
+            painted.push([text, this.font]);
+        },
+    };
+    globalThis.getComputedStyle = () => ({ getPropertyValue: () => "" });
+    renderElement(context, saved);
+    assert.deepEqual(painted, [
+        ["alpha ", "italic 400 20px sans-serif"],
+        ["beta", "italic 700 20px sans-serif"],
+    ]);
+    assert.equal(toggleTextEffect(saved, "bold", 6, 10).textRuns.length, 0);
+});

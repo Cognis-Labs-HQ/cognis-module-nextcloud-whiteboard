@@ -1,3 +1,4 @@
+import { textLayout } from "./text-layout.js";
 export const SESSION_VERSION_NONCE_MAX = 2 ** 31;
 
 const imageElementCache = new Map();
@@ -172,7 +173,7 @@ export function buildImageElement(point, dataUrl, dimensions = {}) {
     );
 }
 
-function resolvedStrokeColor(context, element) {
+export function resolvedStrokeColor(context, element) {
     const strokeColor =
         element.strokeColor === "auto"
             ? getComputedStyle(context.canvas)
@@ -289,29 +290,6 @@ function renderEllipse(context, element) {
     context.restore();
 }
 
-function textLayout(context, element) {
-    const fontSize = element.fontSize ?? 16;
-    const fontStyle = element.fontStyle === "italic" ? "italic" : "normal";
-    const fontWeight = element.fontWeight === "700" ? "700" : "400";
-    context.font = `${fontStyle} ${fontWeight} ${fontSize}px ${element.fontFamily ?? "sans-serif"}`;
-    context.textAlign = "left";
-    context.textBaseline = "alphabetic";
-    const lines = [];
-    let ascent = 0;
-    let descent = 0;
-    const dimensions = getTextBoxDimensions(element.text, fontSize, (line) => {
-        const metrics = context.measureText(line);
-        const inset = Math.max(0, metrics.actualBoundingBoxLeft ?? 0);
-        ascent = Math.max(ascent, metrics.actualBoundingBoxAscent ?? 0);
-        descent = Math.max(descent, metrics.actualBoundingBoxDescent ?? 0);
-        lines.push({ line, inset, width: metrics.width });
-        return (
-            inset + Math.max(metrics.width, metrics.actualBoundingBoxRight ?? 0)
-        );
-    });
-    return { dimensions, lines, ascent, descent };
-}
-
 export function measureTextBox(context, element) {
     context.save();
     const { dimensions } = textLayout(context, element);
@@ -326,9 +304,8 @@ function renderText(context, element) {
     const fontSize = element.fontSize ?? 16;
     const { dimensions, lines, ascent, descent } = textLayout(context, element);
     context.globalAlpha = (element.opacity ?? 100) / 100;
-    const decoration = String(element.textDecoration ?? "none");
-    const underline = decoration.includes("underline");
-    const strike = decoration.includes("line-through");
+    context.textAlign = "left";
+    context.textBaseline = "alphabetic";
     // Previously saved boxes and fallback fonts may have different metrics.
     const lineHeight = Math.max(fontSize, ascent + descent);
     const scale = Math.min(
@@ -347,23 +324,27 @@ function renderText(context, element) {
     );
     const thickness = Math.min(2, fontSize / 8);
     let top = element.y;
-    for (const { line, inset, width } of lines) {
-        const left = element.x + inset;
-        context.fillText(line, left, top + baseline);
-        if (underline)
-            context.fillRect(
-                left,
-                top + Math.min(lineHeight - thickness, baseline + 2),
-                width,
-                thickness,
-            );
-        if (strike)
-            context.fillRect(
-                left,
-                top + baseline - fontSize * 0.35,
-                width,
-                thickness,
-            );
+    for (const line of lines) {
+        for (const part of line) {
+            const { width, decoration } = part;
+            const left = element.x + part.left;
+            context.font = part.font;
+            context.fillText(part.text, left, top + baseline);
+            if (decoration.includes("underline"))
+                context.fillRect(
+                    left,
+                    top + Math.min(lineHeight - thickness, baseline + 2),
+                    width,
+                    thickness,
+                );
+            if (decoration.includes("line-through"))
+                context.fillRect(
+                    left,
+                    top + baseline - fontSize * 0.35,
+                    width,
+                    thickness,
+                );
+        }
         top += lineHeight;
     }
     context.restore();
@@ -436,6 +417,75 @@ export function getElementBounds(element) {
     };
 }
 
+export function resizeFromAnchor(
+    element,
+    originalElement,
+    activeAnchorIndex,
+    deltaX,
+    deltaY,
+    context,
+) {
+    if (element.type === "line" || element.type === "arrow") {
+        const points = (originalElement.points ?? []).map((point) => [
+            ...point,
+        ]);
+        points[activeAnchorIndex] = [
+            (points[activeAnchorIndex]?.[0] ?? 0) + deltaX,
+            (points[activeAnchorIndex]?.[1] ?? 0) + deltaY,
+        ];
+        const absolutePoints = points.map(([pointX, pointY]) => [
+            originalElement.x + pointX,
+            originalElement.y + pointY,
+        ]);
+        const minX = Math.min(...absolutePoints.map(([pointX]) => pointX));
+        const minY = Math.min(...absolutePoints.map(([, pointY]) => pointY));
+        const maxX = Math.max(...absolutePoints.map(([pointX]) => pointX));
+        const maxY = Math.max(...absolutePoints.map(([, pointY]) => pointY));
+        return bumpElementVersion(element, {
+            x: minX,
+            y: minY,
+            width: Math.max(1, maxX - minX),
+            height: Math.max(1, maxY - minY),
+            points: absolutePoints.map(([pointX, pointY]) => [
+                pointX - minX,
+                pointY - minY,
+            ]),
+        });
+    }
+    const leftAnchors = new Set([0, 3, 4]);
+    const topAnchors = new Set([0, 1]);
+    const right = originalElement.x + originalElement.width;
+    const bottom = originalElement.y + originalElement.height;
+    const nextX = leftAnchors.has(activeAnchorIndex)
+        ? originalElement.x + deltaX
+        : originalElement.x;
+    const nextY = topAnchors.has(activeAnchorIndex)
+        ? originalElement.y + deltaY
+        : originalElement.y;
+    const nextRight = leftAnchors.has(activeAnchorIndex)
+        ? right
+        : right + deltaX;
+    const nextBottom = topAnchors.has(activeAnchorIndex)
+        ? bottom
+        : bottom + deltaY;
+    return scaleElementToBounds(
+        element,
+        {
+            x: Math.min(nextX, nextRight),
+            y: Math.min(nextY, nextBottom),
+            width: Math.max(1, Math.abs(nextRight - nextX)),
+            height: Math.max(1, Math.abs(nextBottom - nextY)),
+            flipX: nextRight < nextX,
+            flipY: nextBottom < nextY,
+        },
+        {
+            original: originalElement,
+            anchorIndex: activeAnchorIndex,
+            context,
+        },
+    );
+}
+
 export function scaleElementToBounds(
     element,
     nextBounds,
@@ -443,6 +493,23 @@ export function scaleElementToBounds(
 ) {
     if (original.type === "text") {
         const { width, height, fontSize = 16 } = original;
+        if (anchorIndex === 4 || anchorIndex === 5) {
+            const nextWidth = Math.max(
+                fontSize,
+                nextBounds.flipX ? 0 : nextBounds.width,
+            );
+            const patch = {
+                width: nextWidth,
+                autoSize: false,
+                x: original.x + (anchorIndex === 4 ? width - nextWidth : 0),
+                y: original.y,
+            };
+            const measured = measureTextBox(context, { ...original, ...patch });
+            return bumpElementVersion(element, {
+                ...patch,
+                height: measured.height,
+            });
+        }
         // Project the signed drag onto the original diagonal to keep one scale
         // even after the pointer crosses the opposite corner.
         const horizontal = nextBounds.flipX
@@ -457,7 +524,12 @@ export function scaleElementToBounds(
         const size = Math.max(8, Math.min(96, Math.round(fontSize * scale)));
         const ratio = size / Math.max(1, fontSize);
         const measured =
-            context && measureTextBox(context, { ...original, fontSize: size });
+            context &&
+            measureTextBox(context, {
+                ...original,
+                width: width * ratio,
+                fontSize: size,
+            });
         const nextWidth = Math.max(1, width * ratio, measured?.width ?? 0);
         const nextHeight = measured?.height ?? height * ratio;
         const left = anchorIndex === 0 || anchorIndex === 3;
@@ -703,6 +775,12 @@ export function getElementAnchorPoints(element) {
         [element.x + (element.width ?? 1), element.y],
         [element.x + (element.width ?? 1), element.y + (element.height ?? 1)],
         [element.x, element.y + (element.height ?? 1)],
+        ...(element.type === "text"
+            ? [
+                  [element.x, element.y + element.height / 2],
+                  [element.x + element.width, element.y + element.height / 2],
+              ]
+            : []),
     ];
 }
 

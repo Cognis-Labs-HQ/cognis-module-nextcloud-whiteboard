@@ -7,7 +7,7 @@ import {
     getElementAnchorPoints,
     elementContainsPoint,
     isStrokeWidthApplicable,
-    scaleElementToBounds,
+    resizeFromAnchor,
 } from "./elements.js";
 import { renderWhiteboardScene } from "./render.js";
 import { toFontFamilyValue } from "../reuse/font-resources.js";
@@ -39,6 +39,8 @@ export function createWhiteboardCanvas(
     let draftElement = null;
     let isDrawing = false;
     let strokeColor = "auto";
+    let colorPicked;
+    let previousTool = "select";
     let strokeWidth = 4;
     let textFontSize = 28;
     let textFontFamily = `${toFontFamilyValue(getCurrentAppFont())}, Arial, sans-serif`;
@@ -276,6 +278,8 @@ export function createWhiteboardCanvas(
     }
 
     function setActiveTool(tool) {
+        if (tool === "eyedropper" && activeTool !== tool)
+            previousTool = activeTool;
         activeTool = tool;
         eraserSelectionIds = new Set();
         if (tool !== "select" && selectedElementIds.size > 0) {
@@ -378,13 +382,6 @@ export function createWhiteboardCanvas(
     }
 
     function onPointerDown(event) {
-        if (editingTextId) {
-            event.preventDefault();
-            canvasElement.parentElement
-                .querySelector(".wb-text-editor")
-                ?.focus();
-            return;
-        }
         if (event.button === 1) {
             event.preventDefault();
             const parent = canvasElement.parentElement;
@@ -406,6 +403,18 @@ export function createWhiteboardCanvas(
             getCanvasPoint(event);
         canvasElement.setPointerCapture(event.pointerId);
         canvasElement.focus({ preventScroll: true });
+        if (activeTool === "eyedropper") {
+            const target = findElementAt(
+                horizontalCoordinate,
+                verticalCoordinate,
+            );
+            if (target?.strokeColor && target.type !== "image") {
+                strokeColor = target.strokeColor;
+                colorPicked?.(strokeColor);
+                setActiveTool(previousTool);
+            }
+            return;
+        }
         isDrawing = true;
         if (activeTool !== "select" && selectedElementIds.size > 0) {
             selectedElementIds = new Set();
@@ -529,11 +538,13 @@ export function createWhiteboardCanvas(
                     verticalCoordinate,
                 );
                 canvasElement.style.cursor =
-                    anchorIndex >= 0
-                        ? "pointer"
-                        : hoveredElement
-                          ? "grab"
-                          : "pointer";
+                    anchorIndex >= 4
+                        ? "ew-resize"
+                        : anchorIndex >= 0
+                          ? "pointer"
+                          : hoveredElement
+                            ? "grab"
+                            : "pointer";
             }
             return;
         }
@@ -578,74 +589,13 @@ export function createWhiteboardCanvas(
             ) {
                 elements = elements.map((element) => {
                     if (element.id !== selectedElementId) return element;
-                    if (element.type === "line" || element.type === "arrow") {
-                        const points = (originalElement.points ?? []).map(
-                            (point) => [...point],
-                        );
-                        points[activeAnchorIndex] = [
-                            (points[activeAnchorIndex]?.[0] ?? 0) + deltaX,
-                            (points[activeAnchorIndex]?.[1] ?? 0) + deltaY,
-                        ];
-                        const absolutePoints = points.map(
-                            ([pointX, pointY]) => [
-                                originalElement.x + pointX,
-                                originalElement.y + pointY,
-                            ],
-                        );
-                        const minX = Math.min(
-                            ...absolutePoints.map(([pointX]) => pointX),
-                        );
-                        const minY = Math.min(
-                            ...absolutePoints.map(([, pointY]) => pointY),
-                        );
-                        const maxX = Math.max(
-                            ...absolutePoints.map(([pointX]) => pointX),
-                        );
-                        const maxY = Math.max(
-                            ...absolutePoints.map(([, pointY]) => pointY),
-                        );
-                        return bumpElementVersion(element, {
-                            x: minX,
-                            y: minY,
-                            width: Math.max(1, maxX - minX),
-                            height: Math.max(1, maxY - minY),
-                            points: absolutePoints.map(([pointX, pointY]) => [
-                                pointX - minX,
-                                pointY - minY,
-                            ]),
-                        });
-                    }
-                    const leftAnchors = new Set([0, 3]);
-                    const topAnchors = new Set([0, 1]);
-                    const right = originalElement.x + originalElement.width;
-                    const bottom = originalElement.y + originalElement.height;
-                    const nextX = leftAnchors.has(activeAnchorIndex)
-                        ? originalElement.x + deltaX
-                        : originalElement.x;
-                    const nextY = topAnchors.has(activeAnchorIndex)
-                        ? originalElement.y + deltaY
-                        : originalElement.y;
-                    const nextRight = leftAnchors.has(activeAnchorIndex)
-                        ? right
-                        : right + deltaX;
-                    const nextBottom = topAnchors.has(activeAnchorIndex)
-                        ? bottom
-                        : bottom + deltaY;
-                    return scaleElementToBounds(
+                    return resizeFromAnchor(
                         element,
-                        {
-                            x: Math.min(nextX, nextRight),
-                            y: Math.min(nextY, nextBottom),
-                            width: Math.max(1, Math.abs(nextRight - nextX)),
-                            height: Math.max(1, Math.abs(nextBottom - nextY)),
-                            flipX: nextRight < nextX,
-                            flipY: nextBottom < nextY,
-                        },
-                        {
-                            original: originalElement,
-                            anchorIndex: activeAnchorIndex,
-                            context,
-                        },
+                        originalElement,
+                        activeAnchorIndex,
+                        deltaX,
+                        deltaY,
+                        context,
                     );
                 });
                 scheduleRender();
@@ -799,6 +749,9 @@ export function createWhiteboardCanvas(
     return {
         setTool(tool) {
             setActiveTool(tool);
+        },
+        onColorPicked(callback) {
+            colorPicked = callback;
         },
         setStrokeColor(color) {
             strokeColor = color;

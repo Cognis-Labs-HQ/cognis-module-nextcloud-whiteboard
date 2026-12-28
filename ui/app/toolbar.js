@@ -127,6 +127,10 @@ export function bindWhiteboardCanvasToolbar({
         colorInput.value = themeStrokeColor();
         canvas.setStrokeColor("auto");
     }
+    canvas.onColorPicked?.((color) => {
+        if (colorInput)
+            colorInput.value = color === "auto" ? themeStrokeColor() : color;
+    });
     colorInput?.addEventListener("input", () => {
         canvas.setStrokeColor(colorInput.value);
     });
@@ -166,12 +170,6 @@ export function bindWhiteboardCanvasToolbar({
     });
     canvas.onSelectionChange?.((element) => {
         selectedElement = element;
-        if (colorInput && element?.strokeColor) {
-            colorInput.value =
-                element.strokeColor === "auto"
-                    ? themeStrokeColor()
-                    : element.strokeColor;
-        }
         if (element?.type === "text") {
             if (fontSizeInput) {
                 fontSizeInput.value = String(element.fontSize ?? 28);

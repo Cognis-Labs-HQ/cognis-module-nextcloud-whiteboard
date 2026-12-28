@@ -14,6 +14,10 @@ The toolbar moves below text near the top of the canvas and wraps its controls o
 
 Presence uses the same initials and sizing as the Cognis header. Profile links still announce the display name and handle.
 
+## Text boxes and drawing colours
+
+Drag a side handle to wrap text and grow the box vertically. Formatting applies to the whole box unless you select some text. Click outside to save. Editing preserves the text colour. Selecting an object keeps your drawing colour. Use the Eyedropper to copy an object’s colour.
+
 ## Commits
 
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)

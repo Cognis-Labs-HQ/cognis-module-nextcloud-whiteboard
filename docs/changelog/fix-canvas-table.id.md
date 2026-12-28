@@ -14,6 +14,10 @@ Bilah alat muncul di bawah teks di dekat tepi atas kanvas. Pada papan sempit, ko
 
 Daftar peserta menggunakan inisial dan ukuran yang sama dengan kepala halaman Cognis. Pembaca layar tetap membacakan nama tampilan dan nama pengguna pada tautan profil.
 
+## Kotak teks dan warna gambar
+
+Seret pegangan samping untuk membungkus teks dan menambah tinggi kotak. Pemformatan berlaku untuk seluruh kotak atau bagian teks yang dipilih. Klik di luar kotak untuk menyimpan. Warna teks tetap sama saat diedit. Memilih objek tidak mengubah warna gambar. Gunakan Pipet warna untuk menyalin warna objek.
+
 ## Komit
 
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)

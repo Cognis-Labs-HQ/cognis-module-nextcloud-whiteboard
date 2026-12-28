@@ -14,6 +14,10 @@ Am oberen Rand der Zeichenfläche erscheint die Werkzeugleiste unter dem Text. A
 
 Die Anwesenheitsanzeige verwendet dieselben Initialen und Größen wie die Kopfzeile von Cognis. Profilverknüpfungen behalten Anzeigenamen und Kennung für Bildschirmleser bei.
 
+## Textfelder und Zeichenfarben
+
+Ziehen Sie an einem seitlichen Griff, um Text umzubrechen und das Feld nach unten zu erweitern. Formatierungen gelten für das gesamte Feld oder den markierten Text. Ein Klick außerhalb speichert die Änderungen. Die Textfarbe bleibt beim Bearbeiten erhalten. Die Auswahl eines Objekts ändert die Zeichenfarbe nicht. Mit der Pipette übernehmen Sie die Farbe eines Objekts.
+
 ## Commits
 
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)

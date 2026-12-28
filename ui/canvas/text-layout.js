@@ -216,10 +216,12 @@ export function textLayout(context, element, oversizedWords) {
     // A change of style can split a word into fragments, but never creates a break.
     const runs = textRuns(element);
     let runIndex = 0;
+    // Keep breakable hyphens with the preceding word. A non-breaking
+    // hyphen (U+2011) stays inside the token, even across style changes.
     const tokens =
         limit === Infinity && !directionalText.test(element.text)
             ? /[^\n]+|\n/gu
-            : /\S+|[^\S\n]+|\n/gu;
+            : /\S*?[-\u2010\u2013\u200b]|\S+|[^\S\n]+|\n/gu;
     for (const match of (element.text ?? "").matchAll(tokens)) {
         const token = match[0];
         if (token === "\n") {

@@ -124,7 +124,20 @@ async function exerciseEditor(page) {
     );
     await page.evaluate(() => window.view.setTool("text"));
     await click(1);
+    await page.evaluate(() => {
+        document.querySelector('[data-text-toggle="underline"]').click();
+        document.querySelector('[data-text-toggle="line-through"]').click();
+        document.querySelector(".wb-text-editor").focus();
+    });
     await page.command("Input.insertText", { text: "First" });
+    assert.equal(
+        await page.evaluate(() => {
+            const editor = document.querySelector(".wb-text-editor");
+            return getComputedStyle(editor.querySelector("span") ?? editor)
+                .textDecorationLine;
+        }),
+        "underline line-through",
+    );
     const single = await height();
     assert.ok(single > 0);
     await press("Enter");
@@ -166,9 +179,10 @@ async function exerciseEditor(page) {
                 element.autoSize,
                 element.fontWeight,
                 element.fontSize,
+                element.textDecoration,
             ];
         }),
-        [1, "First\n\nLast", 108, true, "700", 36],
+        [1, "First\n\nLast", 108, true, "700", 36, "underline line-through"],
     );
     const savedLineHeight = 36;
     await click(2);
@@ -615,6 +629,13 @@ async function checkFormattingAndColor(page) {
             return [...rows.values()];
         });
     assert.deepEqual(await editorLines(), ["Hi abcde", "fghij"]);
+    await page.command("Input.insertText", { text: "Hi abc-def" });
+    assert.deepEqual(await editorLines(), ["Hi abc-", "def"]);
+    await page.evaluate(() =>
+        getSelection().selectAllChildren(
+            document.querySelector(".wb-text-editor"),
+        ),
+    );
     await page.command("Input.insertText", { text: "Hi abcdefghi" });
     await page.command("Input.insertText", { text: "j" });
     assert.deepEqual(await editorLines(), ["Hi abcde", "fghij"]);

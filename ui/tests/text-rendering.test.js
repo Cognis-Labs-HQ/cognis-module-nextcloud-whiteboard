@@ -241,3 +241,29 @@ test("a single-style Hebrew sentence is painted in one browser-ordered run", () 
     });
     assert.deepEqual(painted, ["אבג דהו"]);
 });
+
+test("manual width prefers a hyphen break across formatting runs", async () => {
+    const { textLayout, toggleTextEffect } =
+        await import("../canvas/text-layout.js");
+    const context = { measureText: (text) => ({ width: text.length * 10 }) };
+    for (const [text, expected] of [
+        ["Hi abc-def", ["Hi abc-", "def"]],
+        ["Hi abc‐def", ["Hi abc‐", "def"]],
+        ["Hi abc‑def", ["Hi ", "abc‑def"]],
+        ["Hi abc-defghi", ["Hi abc-", "defghi"]],
+    ]) {
+        const element = { text, width: 80, autoSize: false };
+        for (const source of [
+            element,
+            { ...element, ...toggleTextEffect(element, "bold", 5, 8) },
+        ]) {
+            const words = [];
+            const { lines } = textLayout(context, source, words);
+            assert.deepEqual(
+                lines.map((line) => line.map((part) => part.text).join("")),
+                expected,
+            );
+            assert.deepEqual(words, []);
+        }
+    }
+});

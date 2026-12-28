@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.34",
+    "version": "2.4.35",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -450,43 +450,43 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "3ed249e30e564429f4511d1d1cb91c251a2882fecaf3d90c87cedf5042b00160"
+            "sha256": "5c4b51d577ba723566b9330a2a49615be8e46b8d48d5240e6d87e66422d78c34"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "b1361b2bfe49a579e4646ca1864ee3fc5d13cde272de59ee291fee83344d654b"
+            "sha256": "9ec52686e6b6dcb70f9aac7745b9fa7eead468603a888efcf44b5b6a9253ab1b"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "1d93fa33d48a521ecd1678fddb03402f629c63d93f16dd389e1fade8296e6bb0"
+            "sha256": "80d61422edd9e8e659e2b5f6b04918ff9631eb858fd47a36f8bb28193a04ce13"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "0e3a943ca624260c08b7f416b6900dd9a03db438ee55b4235838b28e5facd18f"
+            "sha256": "75626e8b3ffd6b554c804550cbdfc9b0c049f2d2390c07c08e1cab8656e43372"
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "22f245b6d41c9300b4746ba2889360d78d236e7a81d1207b2c2defa7367dba10"
+            "sha256": "11d11be607b10547a6b51b1f41932fc93c8ed011a7e4a64833a631569625ca05"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "133377e5ff93f445da9a9ff473e364140a924b363e22761d15f0c9ac32ccf27d"
+            "sha256": "d23069df10315877a5b14af5704385ebd32332e15062b8d5f3ccb1e0ea70f7ae"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "4b161b8530287c5278531738f7f17e5aa7d86f9ebd912bed326db4bb746e6087"
+            "sha256": "d4d2522eeee8ac19266799d4bb906e6fab29a835b327fe8827b78a89e65229db"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "e12d557732c878af473daacfb5f2db82b435035df439c460ddb4da7bde44a4ab"
+            "sha256": "99f2c8f9ea08e66022c50937a80f00461de210b82b74ac61ac128ac6298df99b"
         },
         {
             "path": "package-lock.json",
-            "sha256": "48c8bbf3a6a2c75312399ae99d9efde8ed28890b524d315e3b19ca743e93894f"
+            "sha256": "0feb0325fd530a887dc91822bfee0a24d03a6b9850b093f5a444d878f7efc22d"
         },
         {
             "path": "package.json",
-            "sha256": "f8f832f917befaee965f216b971979168c770f3ef791ae9b8d95ee160c0203b4"
+            "sha256": "797627e59c8df9ce12529b7413751150b48d8aefcd68a06eddd577450e7adb20"
         },
         {
             "path": "routes.json",
@@ -734,11 +734,11 @@
         },
         {
             "path": "ui/canvas/text-layout.js",
-            "sha256": "8e1b2f0e8c07d32bfa7d42d2c568aba4ef4ee023f0fb48943f796ed02193725f"
+            "sha256": "5675ebff52b37edac70d34fae58b06116571d95d27515dd28925b14ce9bd9dcc"
         },
         {
             "path": "ui/canvas/text.js",
-            "sha256": "617a113f61124c53ad16e16d16ab8ea14168522b77dd5f64146cc911c01604d7"
+            "sha256": "3b393f9cb0a8786d80372d365e5c67dec4ffb9701a3d8d1996db162397e90ebf"
         },
         {
             "path": "ui/index.html",
@@ -994,11 +994,11 @@
         },
         {
             "path": "ui/tests/text-editing.browser.js",
-            "sha256": "2a8c1ad882d00e2b3ca55aef3ee09d1bda3bd83d5db32bd60a855ea32a83ce8c"
+            "sha256": "5ecccdd3436e609e2d306cb24642f500aca384f04105522ed81705af664381ee"
         },
         {
             "path": "ui/tests/text-rendering.test.js",
-            "sha256": "38841d5ddf4fd10560abcc36f9e49383cfd85b083e94bdfbde5180da6153a5d1"
+            "sha256": "c6d232bd088fc3959bb85383da440a4cb08441ced28eb6d32c7f7431bcba4745"
         },
         {
             "path": "ui/tests/ui-gateway.test.js",

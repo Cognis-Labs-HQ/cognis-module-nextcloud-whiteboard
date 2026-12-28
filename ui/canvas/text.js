@@ -240,6 +240,11 @@ export function createWhiteboardTextTools({
                 writeEditor(editor, element, selection, words);
                 oversizedWords = words;
             }
+            // A new or cleared plaintext editor has no runs to decorate.
+            // Parent decorations would also paint through undecorated spans.
+            editor.style.textDecoration = editor.querySelector("span")
+                ? "none"
+                : effects(element).textDecoration;
             expectedWidth = automaticallySized ? dimensions.width : manualWidth;
             expectedHeight = Math.ceil(dimensions.height);
             editor.style.width = `${Math.max(expectedWidth, fontSize)}px`;

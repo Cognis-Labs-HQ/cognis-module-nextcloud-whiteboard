@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.26",
+    "version": "2.4.27",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -482,11 +482,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "26f10083f36108dc9416c0458d9141a8b1beba1ae389ebfd6b1ffb143e0d9019"
+            "sha256": "5399a6640f25cc4428a9e275bb7d97b50846fd635f58ee4d268242fc7b2eb2e6"
         },
         {
             "path": "package.json",
-            "sha256": "c17af902a5a088df92c400fc2222311277e00e8f9e85af3bc131331b9cf75a96"
+            "sha256": "817f40201b404e99b8d3ba20c1105077dd527c4f60586cb6b3538e6ea83fb6af"
         },
         {
             "path": "routes.json",
@@ -886,7 +886,7 @@
         },
         {
             "path": "ui/styles/administration.css",
-            "sha256": "650f3383ce2b0b6e41d70e5826d99bbf5fbe7de2d646d49ffb86f5fc800283b7"
+            "sha256": "eeda214a53f41953e3541769a32a81e88a0c09cad1eb1ecfe136cde7fef50fcd"
         },
         {
             "path": "ui/styles/whiteboards.css",
@@ -903,6 +903,10 @@
         {
             "path": "ui/tests/admin-canvases.test.js",
             "sha256": "b47592fcccbc9129d42f2fef0bf59b17603f00061d370c0496fe96ae987744b5"
+        },
+        {
+            "path": "ui/tests/admin-table.browser.js",
+            "sha256": "a13a37a63b7e4c0b0ce1f3e80c9bbea4b7bf6e3ed9e7e7312b47fcef18e2b67b"
         },
         {
             "path": "ui/tests/administration.test.js",

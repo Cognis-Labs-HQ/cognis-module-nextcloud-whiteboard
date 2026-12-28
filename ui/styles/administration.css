@@ -32,3 +32,37 @@
     font-size: 0.75rem;
     line-height: 1.4;
 }
+
+#whiteboard-admin-canvases {
+    min-width: 0;
+}
+#whiteboard-admin-canvases .users-table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+}
+#whiteboard-admin-canvases table {
+    table-layout: auto;
+    width: 100%;
+}
+#whiteboard-admin-canvases :is(th, td) {
+    word-break: normal;
+    overflow-wrap: normal;
+    vertical-align: top;
+}
+#whiteboard-admin-canvases th,
+#whiteboard-admin-canvases [data-delete-canvas] {
+    white-space: nowrap;
+}
+#whiteboard-admin-canvases td:not([colspan]):is(:first-child, :nth-child(3)) {
+    min-width: 13rem;
+    max-width: 23rem;
+    overflow-wrap: anywhere;
+}
+#whiteboard-admin-canvases td:is(:nth-child(2), :nth-child(4), :nth-child(6)) {
+    min-width: 7rem;
+    max-width: 15rem;
+    overflow-wrap: anywhere;
+}
+#whiteboard-admin-canvases td:nth-child(5) {
+    min-width: 10rem;
+}

@@ -35,14 +35,32 @@ export function readSelection(editor) {
 }
 
 /** Use text nodes only. No stored canvas text or font name is parsed as markup. */
-export function writeEditor(editor, element, selection) {
+export function writeEditor(editor, element, selection, oversizedWords = []) {
     const nodes = [];
+    let wordIndex = 0;
     for (const run of textRuns(element)) {
-        const span = document.createElement("span");
-        Object.assign(span.style, effects(run));
-        span.textContent = element.text.slice(run.start, run.end);
-        nodes.push(span);
+        for (let start = run.start; start < run.end;) {
+            const word = oversizedWords[wordIndex];
+            const breakable = word && start >= word.start;
+            const stop = Math.min(
+                run.end,
+                breakable ? word.end : (word?.start ?? run.end),
+            );
+            const span = document.createElement("span");
+            Object.assign(span.style, effects(run));
+            if (breakable) span.style.wordBreak = "break-all";
+            span.textContent = element.text.slice(start, stop);
+            nodes.push(span);
+            if (stop === word?.end) wordIndex++;
+            start = stop;
+        }
     }
+    // Preserve native editing history when typing inside an already marked word.
+    if (
+        editor.childNodes.length === nodes.length &&
+        nodes.every((node, index) => node.isEqualNode(editor.childNodes[index]))
+    )
+        return;
     editor.replaceChildren(...nodes);
     if (element.text.endsWith("\n")) editor.append("\n");
     if (!selection) return;

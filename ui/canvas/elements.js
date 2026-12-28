@@ -290,9 +290,9 @@ function renderEllipse(context, element) {
     context.restore();
 }
 
-export function measureTextBox(context, element) {
+export function measureTextBox(context, element, oversizedWords) {
     context.save();
-    const { dimensions } = textLayout(context, element);
+    const { dimensions } = textLayout(context, element, oversizedWords);
     context.restore();
     return dimensions;
 }

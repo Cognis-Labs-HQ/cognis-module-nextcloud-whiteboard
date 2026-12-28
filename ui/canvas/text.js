@@ -178,7 +178,7 @@ export function createWhiteboardTextTools({
         let expectedWidth;
         let expectedHeight;
 
-        function syncStyle(current) {
+        function syncStyle(current, selection) {
             if (current.id !== element.id) return;
             if (current.fontSize !== element.fontSize) {
                 const nextSize = current.fontSize ?? 28;
@@ -188,7 +188,7 @@ export function createWhiteboardTextTools({
             element = current;
             changed = true;
             applyFont();
-            fitEditorToText();
+            fitEditorToText(false, selection);
         }
 
         function applyFont() {
@@ -216,14 +216,30 @@ export function createWhiteboardTextTools({
             };
         }
 
-        function fitEditorToText() {
-            const dimensions = measureTextBox(measurementContext, {
-                ...element,
-                fontSize,
-                autoSize: automaticallySized,
-                width: manualWidth,
-                fontFamily: editor.style.fontFamily,
-            });
+        let oversizedWords = [];
+        function fitEditorToText(composing = false, selection) {
+            const words = [];
+            const dimensions = measureTextBox(
+                measurementContext,
+                {
+                    ...element,
+                    fontSize,
+                    autoSize: automaticallySized,
+                    width: manualWidth,
+                    fontFamily: editor.style.fontFamily,
+                },
+                words,
+            );
+            if (
+                !composing &&
+                (selection || words.length || oversizedWords.length)
+            ) {
+                selection ??= editor.matches(":focus")
+                    ? readSelection(editor)
+                    : undefined;
+                writeEditor(editor, element, selection, words);
+                oversizedWords = words;
+            }
             expectedWidth = automaticallySized ? dimensions.width : manualWidth;
             expectedHeight = Math.ceil(dimensions.height);
             editor.style.width = `${Math.max(expectedWidth, fontSize)}px`;
@@ -300,9 +316,8 @@ export function createWhiteboardTextTools({
             toggle(toggle) {
                 const selection = readSelection(editor);
                 const patch = toggleTextEffect(element, toggle, ...selection);
-                syncStyle({ ...element, ...patch });
                 editor.focus({ preventScroll: true });
-                writeEditor(editor, element, selection);
+                syncStyle({ ...element, ...patch }, selection);
                 showSelection();
             },
         };
@@ -315,11 +330,12 @@ export function createWhiteboardTextTools({
         editor.ownerDocument.getSelection().selectAllChildren(editor);
         document.addEventListener("pointerdown", clickAway, true);
         document.addEventListener("selectionchange", showSelection);
-        editor.addEventListener("input", () => {
+        editor.addEventListener("input", (event) => {
             changed = true;
             Object.assign(element, readEditor(editor, element));
-            fitEditorToText();
+            fitEditorToText(event.isComposing);
         });
+        editor.addEventListener("compositionend", () => fitEditorToText());
         editor.addEventListener("keydown", (event) => {
             if (event.isComposing || !editor.isConnected) return;
             const commit =

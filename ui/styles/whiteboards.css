@@ -589,6 +589,15 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--clear {
     display: block;
 }
 
+.whiteboard-text-order {
+    position: absolute;
+    visibility: hidden;
+    white-space: pre;
+    pointer-events: none;
+    inset: 0;
+    overflow: hidden;
+}
+
 .whiteboard-canvas-wrap .whiteboard-text-editor {
     background: var(--surface, #ffffff);
     border: 0;

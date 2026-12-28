@@ -196,3 +196,48 @@ test("formatting inside a word preserves its wrap point and styled fragments", a
         ],
     );
 });
+
+test("oversized words fill the remaining line before wrapping across styled graphemes", async () => {
+    const { textLayout, toggleTextEffect } =
+        await import("../canvas/text-layout.js");
+    const element = {
+        text: "Hi abcdefghij",
+        width: 80,
+        autoSize: false,
+        fontSize: 20,
+    };
+    const context = { measureText: (text) => ({ width: text.length * 10 }) };
+    for (const source of [
+        element,
+        { ...element, ...toggleTextEffect(element, "underline", 5, 10) },
+    ]) {
+        const { lines, dimensions } = textLayout(context, source);
+        assert.deepEqual(
+            lines.map((line) => line.map((part) => part.text).join("")),
+            ["Hi abcde", "fghij"],
+        );
+        assert.equal(dimensions.height, 40);
+    }
+});
+
+test("a single-style Hebrew sentence is painted in one browser-ordered run", () => {
+    const painted = [];
+    const context = {
+        save() {},
+        restore() {},
+        measureText: (text) => ({ width: text.length * 10 }),
+        fillText: (text) => painted.push(text),
+    };
+    globalThis.getComputedStyle = () => ({ getPropertyValue: () => "" });
+    renderElement(context, {
+        type: "text",
+        text: "אבג דהו",
+        width: 80,
+        height: 20,
+        autoSize: false,
+        fontSize: 20,
+        x: 0,
+        y: 0,
+    });
+    assert.deepEqual(painted, ["אבג דהו"]);
+});

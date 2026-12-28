@@ -38,6 +38,7 @@ export async function checkTextEditing(page, styles, markup) {
     try {
         await page.goto(`http://127.0.0.1:${server.address().port}/`);
         await exerciseEditor(page);
+        await checkBidirectionalText(page);
         await checkFormattingAndColor(page);
         await page.goto(`http://127.0.0.1:${server.address().port}/whiteboard`);
         const editing = ["canvas-ready", "drawing-tools", "canvas-and-history"];
@@ -575,5 +576,93 @@ async function checkFormattingAndColor(page) {
     assert.equal(await color(), "#0000cc");
     await sample(180);
     assert.equal(await color(), "#009900");
+    await page.evaluate(() => {
+        const [label] = window.view.getElements();
+        window.view.applyElements(
+            [
+                {
+                    ...label,
+                    x: 60,
+                    fontFamily: "monospace",
+                    fontSize: 20,
+                    width: 98,
+                    text: "Hi abcdefghij",
+                    textRuns: [],
+                },
+            ],
+            { replace: true },
+        );
+    });
+    await click(30, 10, 2);
+    const editorLines = () =>
+        page.evaluate(() => {
+            const editor = document.querySelector(".wb-text-editor");
+            const range = document.createRange();
+            const walker = document.createTreeWalker(
+                editor,
+                NodeFilter.SHOW_TEXT,
+            );
+            const rows = new Map();
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                for (let offset = 0; offset < node.length; offset++) {
+                    range.setStart(node, offset);
+                    range.setEnd(node, offset + 1);
+                    const top = range.getBoundingClientRect().top;
+                    rows.set(top, (rows.get(top) ?? "") + node.data[offset]);
+                }
+            }
+            return [...rows.values()];
+        });
+    assert.deepEqual(await editorLines(), ["Hi abcde", "fghij"]);
+    await page.command("Input.insertText", { text: "Hi abcdefghi" });
+    await page.command("Input.insertText", { text: "j" });
+    assert.deepEqual(await editorLines(), ["Hi abcde", "fghij"]);
+    await click(280, 20);
+    const savedLong = await page.evaluate(() => window.view.getElements()[0]);
+    assert.equal(savedLong.text, "Hi abcdefghij");
+    assert.equal(savedLong.height, 40);
     await page.evaluate(() => window.view.destroy());
+}
+
+async function checkBidirectionalText(page) {
+    const result = await page.evaluate(async () => {
+        const { renderElement } = await import("/canvas/elements.js");
+        const { toggleTextEffect } = await import("/canvas/text-layout.js");
+        const canvas = document.querySelector("canvas");
+        const context = canvas.getContext("2d");
+        const element = {
+            type: "text",
+            text: "ABC אבג דהו XYZ",
+            fontSize: 20,
+            x: 0,
+            y: 0,
+            width: 400,
+            height: 40,
+            autoSize: false,
+        };
+        const drawn = [];
+        const original = context.fillText;
+        context.fillText = function (text, left) {
+            if (text.trim())
+                drawn.push([text.trim(), left, /bold|700/.test(this.font)]);
+        };
+        try {
+            renderElement(context, {
+                ...element,
+                ...toggleTextEffect(element, "bold", 4, 7),
+            });
+        } finally {
+            context.fillText = original;
+        }
+        return drawn
+            .sort((first, second) => first[1] - second[1])
+            .map(([text, , bold]) => [text, bold]);
+    });
+    assert.deepEqual(result, [
+        ["ABC", false],
+        ["דהו", false],
+        ["אבג", true],
+        ["XYZ", false],
+    ]);
 }

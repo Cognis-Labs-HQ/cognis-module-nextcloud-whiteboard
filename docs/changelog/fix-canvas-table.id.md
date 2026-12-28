@@ -16,7 +16,7 @@ Daftar peserta menggunakan inisial dan ukuran yang sama dengan kepala halaman Co
 
 ## Kotak teks dan warna gambar
 
-Seret pegangan samping untuk membungkus teks dan menambah tinggi kotak. Pemformatan berlaku untuk seluruh kotak atau bagian teks yang dipilih. Klik di luar kotak untuk menyimpan. Warna teks tetap sama saat diedit. Pemilih warna menampilkan warna objek yang dipilih. Setelah berpindah objek, batalkan pilihan untuk mengembalikan warna gambar semula. Pipet warna menerapkan warna ke objek yang dipilih atau menetapkan warna gambar jika tidak ada objek yang dipilih.
+Seret pegangan samping untuk membungkus teks dan menambah tinggi kotak. Pemformatan berlaku untuk seluruh kotak atau bagian teks yang dipilih. Klik di luar kotak untuk menyimpan. Warna teks tetap sama saat diedit. Pemilih warna menampilkan warna objek yang dipilih. Setelah berpindah objek, batalkan pilihan untuk mengembalikan warna gambar semula. Pipet warna menerapkan warna ke objek yang dipilih atau menetapkan warna gambar jika tidak ada objek yang dipilih. Kata yang terlalu panjang mengisi sisa baris sebelum berpindah ke baris berikutnya. Urutan teks dari kanan ke kiri tetap sama saat disimpan atau diubah lebarnya.
 
 ## Komit
 

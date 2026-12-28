@@ -4,7 +4,7 @@ Whiteboard menyimpan papan berizin dan snapshot adegan di Cognis serta mengirim 
 
 ## Antarmuka
 
-Elemen teks menyimpan rentang format opsional dalam `textRuns` dengan posisi UTF-16. Lebar tersimpan menentukan pembungkusan tanpa menambahkan baris baru ke teks.
+Elemen teks menyimpan rentang format opsional dalam `textRuns` dengan posisi UTF-16. Lebar tersimpan menentukan pembungkusan tanpa menambahkan baris baru ke teks. Kata yang terlalu panjang mengisi sisa baris sebelum berpindah ke baris berikutnya. Urutan teks dari kanan ke kiri tetap sama saat disimpan atau diubah lebarnya.
 
 Kanvas menyimpan warna gambar secara terpisah dari warna goresan elemen terpilih. Pemilih warna dan Pipet warna menggunakan operasi yang sama untuk mengubah elemen terpilih dan perubahan ini dapat diurungkan.
 

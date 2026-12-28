@@ -109,7 +109,51 @@ const graphemes =
     Intl.Segmenter &&
     new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
-export function textLayout(context, element) {
+// Canvas handles a complete line natively. For mixed styles, let the browser
+// resolve the line as one paragraph before painting its individual runs.
+const directionalText =
+    /[\u0590-\u08ff\u200f\u202a-\u202e\u2066-\u2069\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u;
+const orders = new WeakMap();
+
+function visualOrder(canvas, element, line, index) {
+    const parent = canvas?.parentElement;
+    if (!parent) return line;
+    let cache = orders.get(element);
+    if (!cache) {
+        cache = [];
+        orders.set(element, cache);
+    }
+    const texts = line.map((fragment) => fragment.text);
+    const previous = cache[index];
+    if (
+        previous?.texts.length === texts.length &&
+        texts.every((text, position) => text === previous.texts[position])
+    )
+        return previous.positions.map((position) => line[position]);
+
+    const probe = canvas.ownerDocument.createElement("div");
+    probe.className = "whiteboard-text-order";
+    probe.setAttribute("aria-hidden", "true");
+    const spans = texts.map((text) => {
+        const span = canvas.ownerDocument.createElement("span");
+        span.textContent = text;
+        probe.append(span);
+        return span;
+    });
+    parent.append(probe);
+    try {
+        const offsets = spans.map((span) => span.getBoundingClientRect().left);
+        const positions = offsets
+            .map((_, position) => position)
+            .sort((first, second) => offsets[first] - offsets[second]);
+        cache[index] = { texts, positions };
+        return positions.map((position) => line[position]);
+    } finally {
+        probe.remove();
+    }
+}
+
+export function textLayout(context, element, oversizedWords) {
     const size = element.fontSize ?? 16;
     const limit =
         element.autoSize === false && element.width > 0
@@ -122,8 +166,33 @@ export function textLayout(context, element) {
     let ascent = 0;
     let descent = 0;
     function finish() {
-        lines.push(line);
-        widest = Math.max(widest, width);
+        if (
+            line.length > 1 &&
+            line.some((part) => directionalText.test(part.text))
+        ) {
+            const first = line[0];
+            const uniform = line.every((part) =>
+                sameEffects(first.style, part.style),
+            );
+            line = uniform
+                ? [measure(line.map((part) => part.text).join(""), first.style)]
+                : visualOrder(context.canvas, element, line, lines.length);
+        }
+        let left = 0;
+        lines.push(
+            line.map(({ text, style, font, metrics, inset, advance }) => {
+                const part = {
+                    text,
+                    font,
+                    left: left + inset,
+                    width: metrics.width,
+                    decoration: style.textDecoration,
+                };
+                left += advance;
+                return part;
+            }),
+        );
+        widest = Math.max(widest, left);
         line = [];
         width = 0;
     }
@@ -138,22 +207,19 @@ export function textLayout(context, element) {
         return { text, style, font, metrics, inset, advance };
     }
     function place(fragment) {
-        const { text, style, font, metrics, inset, advance } = fragment;
+        const { metrics, advance } = fragment;
         ascent = Math.max(ascent, metrics.actualBoundingBoxAscent ?? 0);
         descent = Math.max(descent, metrics.actualBoundingBoxDescent ?? 0);
-        line.push({
-            text,
-            font,
-            left: width + inset,
-            width: metrics.width,
-            decoration: style.textDecoration,
-        });
+        line.push(fragment);
         width += advance;
     }
     // A change of style can split a word into fragments, but never creates a break.
     const runs = textRuns(element);
     let runIndex = 0;
-    const tokens = limit === Infinity ? /[^\n]+|\n/gu : /\S+|[^\S\n]+|\n/gu;
+    const tokens =
+        limit === Infinity && !directionalText.test(element.text)
+            ? /[^\n]+|\n/gu
+            : /\S+|[^\S\n]+|\n/gu;
     for (const match of (element.text ?? "").matchAll(tokens)) {
         const token = match[0];
         if (token === "\n") {
@@ -177,12 +243,13 @@ export function textLayout(context, element) {
                 width = limit;
                 continue;
             }
-            finish();
+            if (advance <= limit) finish();
         }
         if (advance <= limit) {
             fragments.forEach(place);
             continue;
         }
+        if (token.trim()) oversizedWords?.push({ start: match.index, end });
         for (const { text, style } of fragments) {
             const letters = graphemes
                 ? Array.from(graphemes.segment(text), (part) => part.segment)

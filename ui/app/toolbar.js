@@ -123,10 +123,10 @@ export function bindWhiteboardCanvasToolbar({
     const themeStrokeColor = () =>
         getComputedStyle(mountRoot).getPropertyValue("--text").trim() ||
         "#111827";
-    if (colorInput) {
-        colorInput.value = themeStrokeColor();
-        canvas.setStrokeColor("auto");
-    }
+    canvas.onStrokeColorChange?.((color) => {
+        if (colorInput)
+            colorInput.value = color === "auto" ? themeStrokeColor() : color;
+    });
     colorInput?.addEventListener("input", () => {
         canvas.setStrokeColor(colorInput.value);
     });
@@ -166,12 +166,6 @@ export function bindWhiteboardCanvasToolbar({
     });
     canvas.onSelectionChange?.((element) => {
         selectedElement = element;
-        if (colorInput && element?.strokeColor) {
-            colorInput.value =
-                element.strokeColor === "auto"
-                    ? themeStrokeColor()
-                    : element.strokeColor;
-        }
         if (element?.type === "text") {
             if (fontSizeInput) {
                 fontSizeInput.value = String(element.fontSize ?? 28);

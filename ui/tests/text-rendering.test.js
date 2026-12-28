@@ -84,3 +84,186 @@ test("every text corner keeps the opposite corner fixed across repeated crossing
         }
     }
 });
+
+test("horizontal handles wrap at word boundaries and restore height without editing text", async () => {
+    const { resizeFromAnchor } = await import("../canvas/elements.js");
+    const original = {
+        type: "text",
+        x: 8,
+        y: 12,
+        width: 160,
+        height: 20,
+        fontSize: 20,
+        text: "Hello world",
+        autoSize: true,
+    };
+    const context = {
+        save() {},
+        restore() {},
+        measureText: (text) => ({ width: text.length * 10 }),
+    };
+    for (const anchor of [4, 5]) {
+        const direction = anchor === 4 ? 1 : -1;
+        const wrapped = resizeFromAnchor(
+            original,
+            original,
+            anchor,
+            direction * 110,
+            24,
+            context,
+        );
+        assert.equal(wrapped.width, 50);
+        assert.equal(wrapped.height, 40);
+        assert.equal(wrapped.text, original.text);
+        assert.equal(wrapped.fontSize, original.fontSize);
+        assert.equal(wrapped.y, original.y);
+        assert.equal(wrapped.x, anchor === 4 ? 118 : 8);
+        const expanded = resizeFromAnchor(
+            wrapped,
+            wrapped,
+            anchor,
+            -direction * 110,
+            -24,
+            context,
+        );
+        assert.equal(expanded.height, 20);
+        assert.equal(expanded.x, original.x);
+    }
+});
+
+test("serialized partial effects survive a whole-box toggle and draw only on their ranges", async () => {
+    const { toggleTextEffect } = await import("../canvas/text-layout.js");
+    const original = {
+        type: "text",
+        x: 0,
+        y: 0,
+        text: "alpha beta",
+        fontSize: 20,
+        strokeColor: "#770000",
+    };
+    const selected = {
+        ...original,
+        ...toggleTextEffect(original, "bold", 6, 10),
+    };
+    const styled = {
+        ...selected,
+        ...toggleTextEffect(selected, "italic", 2, 2),
+    };
+    const saved = JSON.parse(JSON.stringify(styled));
+    const painted = [];
+    const context = {
+        save() {},
+        restore() {},
+        measureText: (text) => ({ width: text.length * 10 }),
+        fillText(text) {
+            painted.push([text, this.font]);
+        },
+    };
+    globalThis.getComputedStyle = () => ({ getPropertyValue: () => "" });
+    renderElement(context, saved);
+    assert.deepEqual(painted, [
+        ["alpha ", "italic 400 20px sans-serif"],
+        ["beta", "italic 700 20px sans-serif"],
+    ]);
+    assert.equal(toggleTextEffect(saved, "bold", 6, 10).textRuns.length, 0);
+});
+
+test("formatting inside a word preserves its wrap point and styled fragments", async () => {
+    const { textLayout, toggleTextEffect } =
+        await import("../canvas/text-layout.js");
+    const element = { text: "Hello world", width: 80, autoSize: false };
+    const context = { measureText: (text) => ({ width: text.length * 10 }) };
+    const styled = {
+        ...element,
+        ...toggleTextEffect(element, "underline", 8, 11),
+    };
+    for (const source of [element, styled]) {
+        const { lines } = textLayout(context, source);
+        assert.deepEqual(
+            lines.map((line) => line.map((part) => part.text).join("")),
+            ["Hello ", "world"],
+        );
+    }
+    assert.deepEqual(
+        textLayout(context, styled).lines[1].map((part) => [
+            part.text,
+            part.left,
+            part.decoration,
+        ]),
+        [
+            ["wo", 0, "none"],
+            ["rld", 20, "underline"],
+        ],
+    );
+});
+
+test("oversized words fill the remaining line before wrapping across styled graphemes", async () => {
+    const { textLayout, toggleTextEffect } =
+        await import("../canvas/text-layout.js");
+    const element = {
+        text: "Hi abcdefghij",
+        width: 80,
+        autoSize: false,
+        fontSize: 20,
+    };
+    const context = { measureText: (text) => ({ width: text.length * 10 }) };
+    for (const source of [
+        element,
+        { ...element, ...toggleTextEffect(element, "underline", 5, 10) },
+    ]) {
+        const { lines, dimensions } = textLayout(context, source);
+        assert.deepEqual(
+            lines.map((line) => line.map((part) => part.text).join("")),
+            ["Hi abcde", "fghij"],
+        );
+        assert.equal(dimensions.height, 40);
+    }
+});
+
+test("a single-style Hebrew sentence is painted in one browser-ordered run", () => {
+    const painted = [];
+    const context = {
+        save() {},
+        restore() {},
+        measureText: (text) => ({ width: text.length * 10 }),
+        fillText: (text) => painted.push(text),
+    };
+    globalThis.getComputedStyle = () => ({ getPropertyValue: () => "" });
+    renderElement(context, {
+        type: "text",
+        text: "אבג דהו",
+        width: 80,
+        height: 20,
+        autoSize: false,
+        fontSize: 20,
+        x: 0,
+        y: 0,
+    });
+    assert.deepEqual(painted, ["אבג דהו"]);
+});
+
+test("manual width prefers a hyphen break across formatting runs", async () => {
+    const { textLayout, toggleTextEffect } =
+        await import("../canvas/text-layout.js");
+    const context = { measureText: (text) => ({ width: text.length * 10 }) };
+    for (const [text, expected] of [
+        ["Hi abc-def", ["Hi abc-", "def"]],
+        ["Hi abc‐def", ["Hi abc‐", "def"]],
+        ["Hi abc‑def", ["Hi ", "abc‑def"]],
+        ["Hi abc-defghi", ["Hi abc-", "defghi"]],
+    ]) {
+        const element = { text, width: 80, autoSize: false };
+        for (const source of [
+            element,
+            { ...element, ...toggleTextEffect(element, "bold", 5, 8) },
+        ]) {
+            const words = [];
+            const { lines } = textLayout(context, source, words);
+            assert.deepEqual(
+                lines.map((line) => line.map((part) => part.text).join("")),
+                expected,
+            );
+            assert.deepEqual(words, []);
+        }
+    }
+});

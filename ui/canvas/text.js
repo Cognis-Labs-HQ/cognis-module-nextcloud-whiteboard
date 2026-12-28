@@ -3,7 +3,13 @@ import {
     parseSavedFont,
     toFontFamilyValue,
 } from "../reuse/font-resources.js";
-import { bumpElementVersion, measureTextBox } from "./elements.js";
+import { readEditor, readSelection, writeEditor } from "./text-editor.js";
+import { effects, toggleTextEffect, textRuns } from "./text-layout.js";
+import {
+    bumpElementVersion,
+    measureTextBox,
+    resolvedStrokeColor,
+} from "./elements.js";
 
 export function getCurrentAppFont() {
     const value = getComputedStyle(document.documentElement)
@@ -19,7 +25,7 @@ export function createWhiteboardTextTools({
     getElements,
     getTextFormatMenu,
     getTextElement,
-    positionTextOverlay,
+    textOverlayPoint,
     selectOnlyElement,
     setTextFormatMenu,
     previewText,
@@ -32,7 +38,13 @@ export function createWhiteboardTextTools({
     }
 
     function updateTextStyle(elementId, patch) {
-        const draft = activeEditor?.draft?.();
+        const draft = activeEditor?.draft();
+        if (patch.toggle) {
+            if (draft) return activeEditor.toggle(patch.toggle);
+            const selected = getTextElement();
+            if (!selected) return;
+            patch = toggleTextEffect(selected, patch.toggle);
+        }
         if (draft?.id === elementId) {
             activeEditor.syncStyle({ ...draft, ...patch });
             syncTextFormatMenu();
@@ -42,17 +54,17 @@ export function createWhiteboardTextTools({
             getElements().map((item) => {
                 if (item.id !== elementId) return item;
                 const nextItem = bumpElementVersion(item, patch);
+
+                const scale =
+                    (nextItem.fontSize ?? 28) /
+                    Math.max(1, item.fontSize ?? 28);
+                if (item.autoSize === false)
+                    nextItem.width = item.width * scale;
                 const dimensions = measureTextBox(
                     canvasElement.getContext("2d"),
                     nextItem,
                 );
-                const scale =
-                    (nextItem.fontSize ?? 28) /
-                    Math.max(1, item.fontSize ?? 28);
-                nextItem.width =
-                    item.autoSize === false
-                        ? Math.max(dimensions.width, item.width * scale)
-                        : dimensions.width;
+                nextItem.width = dimensions.width;
                 nextItem.height = dimensions.height;
                 return nextItem;
             }),
@@ -87,28 +99,43 @@ export function createWhiteboardTextTools({
         });
     }
 
+    function positionMenu() {
+        const menu = getTextFormatMenu();
+        const stage = menu?.parentElement;
+        const target = formattingTarget();
+        if (!stage || !target) return;
+        const { left, top } = textOverlayPoint(target);
+        const { width, height } = menu.getBoundingClientRect();
+        const gap = 12;
+        const above = top - height - gap;
+        const below = top + (activeEditor?.height() ?? target.height) + gap;
+        const preferred = above >= 0 ? above : below;
+        menu.style.left = `${Math.max(0, Math.min(left, stage.clientWidth - width))}px`;
+        menu.style.top = `${Math.max(0, Math.min(preferred, stage.clientHeight - height))}px`;
+    }
+
+    const menuObserver = new ResizeObserver(positionMenu);
+
     function syncTextFormatMenu() {
         const element = formattingTarget();
         if (!element) {
+            menuObserver.disconnect();
             getTextFormatMenu()?.remove();
             setTextFormatMenu(null);
             return;
         }
-        activeEditor?.syncStyle(element);
+
         const parent = canvasElement.parentElement;
         if (!parent) return;
         let textFormatMenu = getTextFormatMenu();
         if (!textFormatMenu?.isConnected) {
             textFormatMenu = document.createElement("div");
             textFormatMenu.className = "whiteboard-text-menu";
-            textFormatMenu.innerHTML = `
-        <button type="button" data-text-toggle="bold" aria-label="Bold">B</button>
-        <button type="button" data-text-toggle="italic" aria-label="Italic"><em>I</em></button>
-        <button type="button" data-text-toggle="underline" aria-label="Underline"><u>U</u></button>
-        <button type="button" data-text-toggle="line-through" aria-label="Strikethrough"><s>S</s></button>
-        <input type="number" min="8" max="96" step="1" data-text-size aria-label="Font size" />
-        <select data-text-font aria-label="Font family"></select>
-      `;
+            const template = parent.querySelector(
+                "[data-text-format-template]",
+            );
+            if (!template) return;
+            textFormatMenu.append(template.content.cloneNode(true));
             parent.appendChild(textFormatMenu);
             bindTextMenuEvents(
                 textFormatMenu,
@@ -116,8 +143,9 @@ export function createWhiteboardTextTools({
                 formattingTarget,
             );
             setTextFormatMenu(textFormatMenu);
+            menuObserver.observe(textFormatMenu);
         }
-        positionTextOverlay(textFormatMenu, element);
+        positionMenu();
         const sizeInput = textFormatMenu.querySelector("[data-text-size]");
         if (sizeInput) sizeInput.value = String(element.fontSize ?? 28);
         const fontSelect = textFormatMenu.querySelector("[data-text-font]");
@@ -131,12 +159,17 @@ export function createWhiteboardTextTools({
     function openTextEditor(element, { create = false } = {}) {
         const parent = canvasElement.parentElement;
         if (!parent || activeEditor) return;
-        const editor = document.createElement("textarea");
+        const editor = document.createElement("div");
         editor.className = "wb-text-editor whiteboard-text-editor";
-        editor.wrap = "off";
-        editor.value = element.text ?? "";
+        editor.contentEditable = "plaintext-only";
+        editor.setAttribute("role", "textbox");
+        editor.setAttribute("aria-multiline", "true");
         editor.setAttribute("aria-describedby", "whiteboard-text-shortcuts");
-        positionTextOverlay(editor, element);
+        let changed = false;
+        element = { ...element, text: element.text ?? "" };
+        const { left, top } = textOverlayPoint(element);
+        editor.style.left = `${left}px`;
+        editor.style.top = `${top}px`;
         parent.appendChild(editor);
         const measurementContext = canvasElement.getContext("2d");
         let fontSize = element.fontSize ?? 28;
@@ -145,43 +178,37 @@ export function createWhiteboardTextTools({
         let expectedWidth;
         let expectedHeight;
 
-        const styleKeys = [
-            "fontSize",
-            "fontFamily",
-            "fontStyle",
-            "fontWeight",
-            "textDecoration",
-        ];
-
-        function syncStyle(current) {
+        function syncStyle(current, selection) {
             if (current.id !== element.id) return;
-            const changed = styleKeys.some(
-                (key) => current[key] !== element[key],
-            );
             if (current.fontSize !== element.fontSize) {
                 const nextSize = current.fontSize ?? 28;
                 manualWidth *= nextSize / Math.max(1, fontSize);
                 fontSize = nextSize;
             }
             element = current;
-            if (!changed) return;
+            changed = true;
             applyFont();
-            fitEditorToText();
+            fitEditorToText(false, selection);
         }
 
         function applyFont() {
             editor.style.fontSize = `${fontSize}px`;
-            editor.style.fontFamily = `${element.fontFamily || toFontFamilyValue(currentAppFont())}, Arial, sans-serif`;
-            editor.style.fontWeight =
-                element.fontWeight === "700" ? "700" : "400";
-            editor.style.fontStyle =
-                element.fontStyle === "italic" ? "italic" : "normal";
-            editor.style.textDecoration = element.textDecoration ?? "none";
+            editor.style.fontFamily =
+                element.fontFamily || toFontFamilyValue(currentAppFont());
+            editor.style.fontWeight = effects(element).fontWeight;
+            editor.style.fontStyle = effects(element).fontStyle;
+            editor.style.color = resolvedStrokeColor(
+                measurementContext,
+                element,
+            );
         }
 
         function currentText() {
             return {
-                text: editor.value,
+                ...effects(element),
+                textRuns: element.textRuns ?? [],
+                fontFamily: element.fontFamily,
+                text: element.text,
                 width: expectedWidth,
                 height: expectedHeight,
                 fontSize,
@@ -189,74 +216,71 @@ export function createWhiteboardTextTools({
             };
         }
 
-        function fitEditorToText() {
-            const dimensions = measureTextBox(measurementContext, {
-                ...element,
-                text: editor.value,
-                fontSize,
-                fontFamily: editor.style.fontFamily,
-            });
-            expectedWidth = automaticallySized
-                ? dimensions.width
-                : Math.max(manualWidth, dimensions.width);
+        let oversizedWords = [];
+        function fitEditorToText(composing = false, selection) {
+            const words = [];
+            const dimensions = measureTextBox(
+                measurementContext,
+                {
+                    ...element,
+                    fontSize,
+                    autoSize: automaticallySized,
+                    width: manualWidth,
+                    fontFamily: editor.style.fontFamily,
+                },
+                words,
+            );
+            if (
+                !composing &&
+                (selection || words.length || oversizedWords.length)
+            ) {
+                selection ??= editor.matches(":focus")
+                    ? readSelection(editor)
+                    : undefined;
+                writeEditor(editor, element, selection, words);
+                oversizedWords = words;
+            }
+            // A new or cleared plaintext editor has no runs to decorate.
+            // Parent decorations would also paint through undecorated spans.
+            editor.style.textDecoration = editor.querySelector("span")
+                ? "none"
+                : effects(element).textDecoration;
+            expectedWidth = automaticallySized ? dimensions.width : manualWidth;
             expectedHeight = Math.ceil(dimensions.height);
             editor.style.width = `${Math.max(expectedWidth, fontSize)}px`;
             editor.style.height = `${expectedHeight}px`;
+            editor.style.whiteSpace = automaticallySized ? "pre" : "pre-wrap";
+            positionMenu();
             previewText({ ...element, ...currentText() });
         }
 
         const editorResizeObserver = new ResizeObserver(() => {
             const width = editor.offsetWidth;
-            const height = editor.offsetHeight;
-            if (
-                width === Math.round(Math.max(expectedWidth, fontSize)) &&
-                height === expectedHeight
-            )
-                return;
+            if (width === Math.round(Math.max(expectedWidth, fontSize))) return;
             automaticallySized = false;
-            manualWidth = width;
-            const lineCount = editor.value.split("\n").length;
-            fontSize = Math.max(
-                8,
-                Math.min(96, Math.round(height / lineCount)),
-            );
-            editor.style.fontSize = `${fontSize}px`;
+            changed = true;
+            manualWidth = Math.max(width, fontSize);
             fitEditorToText();
         });
 
         function dispose() {
+            document.removeEventListener("pointerdown", clickAway, true);
+            document.removeEventListener("selectionchange", showSelection);
             editorResizeObserver.disconnect();
             editor.parentNode?.removeChild(editor);
             activeEditor = null;
         }
 
-        activeEditor = {
-            syncStyle,
-            dispose,
-            draft: create ? () => element : null,
-        };
-        applyFont();
-        fitEditorToText();
-        editorResizeObserver.observe(editor);
-        if (create) syncTextFormatMenu();
-        editor.focus();
-        editor.select();
-        editor.addEventListener("input", fitEditorToText);
-        editor.addEventListener("keydown", (event) => {
-            if (event.isComposing || !editor.isConnected) return;
-            const commit = event.key === "Enter" && event.ctrlKey;
-            if (!commit && event.key !== "Escape") return;
-            event.preventDefault();
-            event.stopPropagation();
+        function finish(commit) {
             dispose();
             previewText(null);
-            const save = commit && editor.value.trim().length > 0;
+            const save = commit && changed && element.text.trim().length > 0;
             if (save) {
                 const patch = currentText();
                 const elements = getElements();
-                if (create) {
+                if (create)
                     commitElements([...elements, { ...element, ...patch }]);
-                } else {
+                else
                     commitElements(
                         elements.map((item) =>
                             item.id === element.id
@@ -264,9 +288,67 @@ export function createWhiteboardTextTools({
                                 : item,
                         ),
                     );
-                }
             }
             selectOnlyElement(create && !save ? null : element.id);
+        }
+
+        function clickAway(event) {
+            if (
+                editor.contains(event.target) ||
+                getTextFormatMenu()?.contains(event.target)
+            )
+                return;
+            finish(true);
+        }
+
+        function showSelection() {
+            const menu = getTextFormatMenu();
+            if (!menu) return;
+            const [start, end] = readSelection(editor);
+            const selected =
+                start !== end &&
+                textRuns(element).find(
+                    (run) => run.start <= start && run.end > start,
+                );
+            syncTextMenuToggleStates(menu, selected || element);
+        }
+
+        activeEditor = {
+            syncStyle,
+            dispose,
+            height: () => expectedHeight,
+            draft: () => element,
+            toggle(toggle) {
+                const selection = readSelection(editor);
+                const patch = toggleTextEffect(element, toggle, ...selection);
+                editor.focus({ preventScroll: true });
+                syncStyle({ ...element, ...patch }, selection);
+                showSelection();
+            },
+        };
+        applyFont();
+        writeEditor(editor, element);
+        fitEditorToText();
+        editorResizeObserver.observe(editor);
+        syncTextFormatMenu();
+        editor.focus();
+        editor.ownerDocument.getSelection().selectAllChildren(editor);
+        document.addEventListener("pointerdown", clickAway, true);
+        document.addEventListener("selectionchange", showSelection);
+        editor.addEventListener("input", (event) => {
+            changed = true;
+            Object.assign(element, readEditor(editor, element));
+            fitEditorToText(event.isComposing);
+        });
+        editor.addEventListener("compositionend", () => fitEditorToText());
+        editor.addEventListener("keydown", (event) => {
+            if (event.isComposing || !editor.isConnected) return;
+            const commit =
+                event.key === "Enter" && (event.ctrlKey || event.metaKey);
+            if (!commit && event.key !== "Escape") return;
+            event.preventDefault();
+            event.stopPropagation();
+            finish(commit);
             canvasElement.focus({ preventScroll: true });
         });
     }
@@ -275,7 +357,11 @@ export function createWhiteboardTextTools({
         openTextEditor,
         updateTextStyle,
         syncTextFormatMenu,
-        disposeEditor: () => activeEditor?.dispose(),
+        positionMenu,
+        disposeEditor() {
+            menuObserver.disconnect();
+            activeEditor?.dispose();
+        },
     };
 }
 
@@ -284,27 +370,10 @@ function bindTextMenuEvents(textFormatMenu, updateTextStyle, getTextElement) {
         const button = event.target.closest("[data-text-toggle]");
         const target = getTextElement();
         if (!button || !target) return;
-        const toggle = button.dataset.textToggle;
-        if (toggle === "bold") {
-            updateTextStyle(target.id, {
-                fontWeight: target.fontWeight === "700" ? "400" : "700",
-            });
-        } else if (toggle === "italic") {
-            updateTextStyle(target.id, {
-                fontStyle: target.fontStyle === "italic" ? "normal" : "italic",
-            });
-        } else {
-            const parts = new Set(
-                String(target.textDecoration ?? "none")
-                    .split(" ")
-                    .filter((item) => item && item !== "none"),
-            );
-            if (parts.has(toggle)) parts.delete(toggle);
-            else parts.add(toggle);
-            updateTextStyle(target.id, {
-                textDecoration: parts.size ? [...parts].join(" ") : "none",
-            });
-        }
+        updateTextStyle(target.id, { toggle: button.dataset.textToggle });
+    });
+    textFormatMenu.addEventListener("mousedown", (event) => {
+        if (event.target.closest("[data-text-toggle]")) event.preventDefault();
     });
     textFormatMenu
         .querySelector("[data-text-size]")

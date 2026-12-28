@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.26",
+    "version": "2.4.35",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -450,43 +450,43 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "fdcc8b5f7d99ebcc40866a3205d0a6c83c913adaf66446457b95e992a28856e2"
+            "sha256": "5c4b51d577ba723566b9330a2a49615be8e46b8d48d5240e6d87e66422d78c34"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "46e3e1ff3fe68c946a9ec3344ba970055ab34a3d518649814318be9d22dfc22d"
+            "sha256": "9ec52686e6b6dcb70f9aac7745b9fa7eead468603a888efcf44b5b6a9253ab1b"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "4c256e65492622f7f9fd53b206b128738ced0c8747181c6979d30c068fe7d585"
+            "sha256": "80d61422edd9e8e659e2b5f6b04918ff9631eb858fd47a36f8bb28193a04ce13"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "1130b29d6797c95741b09888ecb80ded26b1094c44dca5d013463c395c5233a0"
+            "sha256": "75626e8b3ffd6b554c804550cbdfc9b0c049f2d2390c07c08e1cab8656e43372"
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "980b3820846efbbd0f80e0ee07631b26c8f8ca859b11aba300bae556feb767d9"
+            "sha256": "11d11be607b10547a6b51b1f41932fc93c8ed011a7e4a64833a631569625ca05"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "813764e7a9975a12ccc54e3d4ee8d1087bf87c4bcb4eb284a69cc84a85297ff9"
+            "sha256": "d23069df10315877a5b14af5704385ebd32332e15062b8d5f3ccb1e0ea70f7ae"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "f44e745a3d982dabba48041031b5acbd0f8e8abe34d173241f7659971baf4483"
+            "sha256": "d4d2522eeee8ac19266799d4bb906e6fab29a835b327fe8827b78a89e65229db"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "396e397ace9c4f9eb75b1ddef5fdc3f741bdc7c38a2697aaa695f485f5fae632"
+            "sha256": "99f2c8f9ea08e66022c50937a80f00461de210b82b74ac61ac128ac6298df99b"
         },
         {
             "path": "package-lock.json",
-            "sha256": "26f10083f36108dc9416c0458d9141a8b1beba1ae389ebfd6b1ffb143e0d9019"
+            "sha256": "0feb0325fd530a887dc91822bfee0a24d03a6b9850b093f5a444d878f7efc22d"
         },
         {
             "path": "package.json",
-            "sha256": "c17af902a5a088df92c400fc2222311277e00e8f9e85af3bc131331b9cf75a96"
+            "sha256": "797627e59c8df9ce12529b7413751150b48d8aefcd68a06eddd577450e7adb20"
         },
         {
             "path": "routes.json",
@@ -590,7 +590,7 @@
         },
         {
             "path": "tests/ui-registration.test.js",
-            "sha256": "70d97277b436c2532bc61fdeca554c34bb7f149ef0dacb81c6e38b2c83397f3b"
+            "sha256": "dd4d6d86da3781ae408fa6d6a6651fc800709b28d1f1f50703ef94f6d969d39a"
         },
         {
             "path": "tooling/reuse/ambiguous-name-words.json",
@@ -654,7 +654,7 @@
         },
         {
             "path": "ui/app/presence.js",
-            "sha256": "b69059b3bb0760985cf099b055928e48226ec3d3054d6eba35ed9ab9493239f7"
+            "sha256": "74fd9b3af61df7ba9c1ff1c3e48ed61d7583fd085a6b4987405e3eb822b68f11"
         },
         {
             "path": "ui/app/realtime.js",
@@ -686,7 +686,7 @@
         },
         {
             "path": "ui/app/toolbar.js",
-            "sha256": "472a3d8cb7c413acfa776f19f85cbe12b82780d96a794ceed4db2ae5bb5c0731"
+            "sha256": "0752a09787dbb2c724496395875de54330760894ad8cbab18ef626397c5a3371"
         },
         {
             "path": "ui/canvas/clipboard.js",
@@ -694,7 +694,7 @@
         },
         {
             "path": "ui/canvas/elements.js",
-            "sha256": "7f0653affc4e3e178e3d5cb4adbf87205f81f4f6c5bf709d9849fd5689902c11"
+            "sha256": "0e8d71f38cf03b79bf9248da3e09260e033ed42d8c01f898b47e6ee0df792190"
         },
         {
             "path": "ui/canvas/events.js",
@@ -702,7 +702,7 @@
         },
         {
             "path": "ui/canvas/index.js",
-            "sha256": "ac2acf51fa7be86a6487554f95ecba7f953aee695153fb9eeee7d17c742e050b"
+            "sha256": "7ec4b1701efd3425047b12e3cd500adea3586112e28b315df9d5566117643df0"
         },
         {
             "path": "ui/canvas/render.js",
@@ -729,8 +729,16 @@
             "sha256": "e94e3b12f90fa944b9018001c136aa003f542019cd1145f2e71b7b983ba139e4"
         },
         {
+            "path": "ui/canvas/text-editor.js",
+            "sha256": "78bf530da5a54c102bed0a0d0e797f09bada807a21dc0dd95c1b1437f9e6d27f"
+        },
+        {
+            "path": "ui/canvas/text-layout.js",
+            "sha256": "5675ebff52b37edac70d34fae58b06116571d95d27515dd28925b14ce9bd9dcc"
+        },
+        {
             "path": "ui/canvas/text.js",
-            "sha256": "21631d25c193ea84ef68aef013a627f00d2f3fdef950add4dd13fb81010f04bd"
+            "sha256": "3b393f9cb0a8786d80372d365e5c67dec4ffb9701a3d8d1996db162397e90ebf"
         },
         {
             "path": "ui/index.html",
@@ -738,19 +746,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "b5aa9097ba95d638091d1684d1b72352711f46ea30f7d11678470af4b8da8240"
+            "sha256": "9a572f9ac8908f289f8ec0c8942542c5d3cf42107336b57d66db7fbe82798721"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "eede524f5a19651d2ddea2a8b8189d1c4a3593b767c075ebea5f391e21117d33"
+            "sha256": "59a807166f380df130ec774bb44d29e9ec81a93890153e94647ab7441972a01c"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "2eccffed3b1fece2189f38c9855432d2d1460011f7eb58072d0c6afa18bdc5c1"
+            "sha256": "85aaf40824c8398f79be1a6a8a281b0e599d9bb6a34869596d95644ab94a7238"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "0c99b651b3175cf5ef21d2568534501d61383ce76dc1a47eaf7220f0e65c81a0"
+            "sha256": "820e499c16b984952fd9ed6862e45b41431bac75d929b16fd9e1afce6df77c36"
         },
         {
             "path": "ui/navbar.js",
@@ -795,6 +803,14 @@
         {
             "path": "ui/reuse/assets/eraser-light.svg",
             "sha256": "7be23c84fcf6cfacdc8501fedcda23110dc1bffa7386a62313dd9d1a525b7528"
+        },
+        {
+            "path": "ui/reuse/assets/eyedropper-dark.svg",
+            "sha256": "80a5e702f34f840193c0812b2459db7515376863b3be8b2228333aca0c47d3e7"
+        },
+        {
+            "path": "ui/reuse/assets/eyedropper-light.svg",
+            "sha256": "ff108d137f7a801b2ce2fded33420b0aacff184208fcf64cbad4b3ec08730a45"
         },
         {
             "path": "ui/reuse/assets/line-dark.svg",
@@ -886,23 +902,27 @@
         },
         {
             "path": "ui/styles/administration.css",
-            "sha256": "650f3383ce2b0b6e41d70e5826d99bbf5fbe7de2d646d49ffb86f5fc800283b7"
+            "sha256": "87d176c36806a825d34b2e1fe6d7c4c2153594ff770dd3430b6b3f4c50ef5f47"
         },
         {
             "path": "ui/styles/whiteboards.css",
-            "sha256": "a7a30635746e6f69c090d061e7da31ac558f54061166183fe5b188ae7ce9a7e4"
+            "sha256": "d6b7089e6414ae548a7852f43a0d4fc4208fdd5704ae65a0ce3f974ce65035fe"
         },
         {
             "path": "ui/templates/administration.js",
-            "sha256": "9211a81b01235dc7ec8e8e96dbfbc87080b5b85214c8f873bf000699684b3309"
+            "sha256": "598edf18e704cfa15befac937dee361ae828f26515f7a344e149723e8a37257a"
         },
         {
             "path": "ui/templates/canvas.js",
-            "sha256": "684df82f52667cb2f3d5da67e971323536d0be0060ac19122b30d63f8e60148b"
+            "sha256": "5ae8215cb4655b1a1fd4502f007f8e668ebc01b3eca1476e3cd49cc39ac20d30"
         },
         {
             "path": "ui/tests/admin-canvases.test.js",
             "sha256": "b47592fcccbc9129d42f2fef0bf59b17603f00061d370c0496fe96ae987744b5"
+        },
+        {
+            "path": "ui/tests/admin-table.browser.js",
+            "sha256": "6fa79999b25ed4c5fe003faacf20bb9c99f8b9ccc0880d1194fdb25e1254b8e2"
         },
         {
             "path": "ui/tests/administration.test.js",
@@ -941,6 +961,10 @@
             "sha256": "8ee9ddc498b9d66bd76e33291d8b573eaa88f02d9a0779c692d5c02cfafcd57f"
         },
         {
+            "path": "ui/tests/presence-avatar.test.js",
+            "sha256": "ea6fbfcf9b7004d36f0a6d828af58d161017915cb4f3d71512d48dc7171ca371"
+        },
+        {
             "path": "ui/tests/remote-pointers.test.js",
             "sha256": "605ec0a6d9d98963602e50be11c969ece255550f517a9acbaf4d763f123440ec"
         },
@@ -970,11 +994,11 @@
         },
         {
             "path": "ui/tests/text-editing.browser.js",
-            "sha256": "dcdc62d8a606dfcaf3205e9c88f3bb02f4c2d790afa913d8a1b700b620abc3db"
+            "sha256": "5ecccdd3436e609e2d306cb24642f500aca384f04105522ed81705af664381ee"
         },
         {
             "path": "ui/tests/text-rendering.test.js",
-            "sha256": "414f673fd59654b212bee6b89ac0852d322ce862cc03d765ceb2718fe3220489"
+            "sha256": "c6d232bd088fc3959bb85383da440a4cb08441ced28eb6d32c7f7431bcba4745"
         },
         {
             "path": "ui/tests/ui-gateway.test.js",

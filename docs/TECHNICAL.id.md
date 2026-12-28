@@ -4,6 +4,10 @@ Whiteboard menyimpan papan berizin dan snapshot adegan di Cognis serta mengirim 
 
 ## Antarmuka
 
+Elemen teks menyimpan rentang format opsional dalam `textRuns` dengan posisi UTF-16. Lebar tersimpan menentukan pembungkusan tanpa menambahkan baris baru ke teks. Kata yang terlalu panjang mengisi sisa baris sebelum berpindah ke baris berikutnya. Urutan teks dari kanan ke kiri tetap sama saat disimpan atau diubah lebarnya. Teks dapat berganti baris setelah tanda hubung. Garis bawah dan coretan terlihat sejak karakter pertama diketik dalam kotak baru.
+
+Kanvas menyimpan warna gambar secara terpisah dari warna goresan elemen terpilih. Pemilih warna dan Pipet warna menggunakan operasi yang sama untuk mengubah elemen terpilih dan perubahan ini dapat diurungkan.
+
 Modul Nextcloud Whiteboard menyediakan kanvas gambar kolaboratif asli bagi pengguna Cognis dengan dukungan server Socket.IO Nextcloud Whiteboard mandiri. Cognis mengelola konfigurasi, otorisasi, persistensi, berbagi, dan antarmuka; server eksternal hanya mengirim perubahan adegan waktu nyata yang telah diotorisasi.
 
 ### Route API

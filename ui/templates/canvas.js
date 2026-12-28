@@ -40,7 +40,7 @@ export function renderCanvasElement({
           ${hasActiveBoard ? `<button type="button" id="whiteboard-tool-lock" class="whiteboard-tool" aria-pressed="false" title="${escapeHtml(translate("module.nextcloud.whiteboard.tool.lock"))}" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.tool.lock"))}">${icon("lock")}</button>` : ""}
         </div>
         <div class="whiteboard-toolbar-group whiteboard-drawing-tools" ${hasActiveBoard ? "" : "hidden"}>
-          ${["select", "pen", "rectangle", "diamond", "ellipse", "arrow", "line", "text", "eraser"].map((tool) => toolButton(tool, `module.nextcloud.whiteboard.tool.${tool}`, icon(tool))).join("")}
+          ${["select", "pen", "rectangle", "diamond", "ellipse", "arrow", "line", "text", "eyedropper", "eraser"].map((tool) => toolButton(tool, `module.nextcloud.whiteboard.tool.${tool}`, icon(tool))).join("")}
         </div>
         <div class="whiteboard-toolbar-group" ${hasActiveBoard ? "" : "hidden"}>
           <button type="button" id="whiteboard-undo" class="whiteboard-tool" title="${escapeHtml(translate("module.nextcloud.whiteboard.undo"))}" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.undo"))}">${icon("undo")}</button>
@@ -68,6 +68,14 @@ export function renderCanvasElement({
       </div>
       <div class="whiteboard-canvas-stage">
         <canvas id="whiteboard-canvas" tabindex="0" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.canvas.label"))}"></canvas>
+        <template data-text-format-template>
+        <button type="button" data-text-toggle="bold" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.text.bold"))}">B</button>
+        <button type="button" data-text-toggle="italic" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.text.italic"))}"><em>I</em></button>
+        <button type="button" data-text-toggle="underline" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.text.underline"))}"><u>U</u></button>
+        <button type="button" data-text-toggle="line-through" aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.text.strike"))}"><s>S</s></button>
+        <input type="number" min="8" max="96" step="1" data-text-size aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.font.size"))}" />
+        <select data-text-font aria-label="${escapeHtml(translate("module.nextcloud.whiteboard.font.family"))}"></select>
+      </template>
         <span id="whiteboard-text-shortcuts" class="whiteboard-text-shortcuts">${escapeHtml(translate("module.nextcloud.whiteboard.text.shortcuts"))}</span>
         <div id="whiteboard-canvas-overlay" class="whiteboard-canvas-overlay" ${overlayHidden ? "hidden" : ""} aria-live="polite">
           <div class="whiteboard-start-panel">

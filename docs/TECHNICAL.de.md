@@ -4,6 +4,10 @@ Whiteboard speichert autorisierte Boards und Szenenschnappschüsse in Cognis und
 
 ## Schnittstellen
 
+Textelemente speichern optionale Formatierungsbereiche in `textRuns` mit UTF-16-Positionen. Der Umbruch richtet sich nach der gespeicherten Breite und fügt keine Zeilenumbrüche in den Text ein. Überlange Wörter nutzen den verbleibenden Platz in der Zeile vor dem Umbruch. Bei Text von rechts nach links bleibt die Lesereihenfolge beim Speichern und Ändern der Breite erhalten. Text kann nach einem Bindestrich umbrochen werden. Unterstreichungen und Durchstreichungen erscheinen in einem neuen Textfeld ab dem ersten eingegebenen Zeichen.
+
+Die Zeichenfläche verwaltet Zeichenfarbe und Strichfarbe des ausgewählten Elements getrennt. Farbfeld und Pipette verwenden für ausgewählte Elemente denselben rückgängig zu machenden Vorgang.
+
 Das Nextcloud-Whiteboard-Modul stellt Cognis-Benutzern eine native kollaborative Zeichenfläche bereit, die von einem eigenständigen Nextcloud-Whiteboard-Socket.IO-Server unterstützt wird. Cognis verwaltet Konfiguration, Autorisierung, Persistenz, Freigaben und Benutzeroberfläche; der externe Server überträgt ausschließlich autorisierte Echtzeit-Szenenänderungen.
 
 ### API-Routen

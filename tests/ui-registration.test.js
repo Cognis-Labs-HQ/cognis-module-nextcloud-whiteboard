@@ -248,8 +248,15 @@ test("nextcloud whiteboard app loads module strings and omits inline status elem
     assert.match(source, /pointerThrottleMs:\s*16/);
     assert.match(source, /refreshIntervalMs:\s*250/);
     assert.match(textToolsSource, /addEventListener\(["']input["']/);
-    assert.match(canvasSource, /flipX:\s*nextRight < nextX/);
-    assert.match(canvasSource, /flipY:\s*nextBottom < nextY/);
+    const resizeSource = await import("node:fs/promises").then((fs) =>
+        fs.readFile(
+            new URL("../ui/canvas/elements.js", import.meta.url),
+            "utf8",
+        ),
+    );
+    assert.match(canvasSource, /resizeFromAnchor\(/);
+    assert.match(resizeSource, /flipX:\s*nextRight < nextX/);
+    assert.match(resizeSource, /flipY:\s*nextBottom < nextY/);
     assert.match(canvasSource, /function updateDraftElement\(nextElement\)/);
     assert.match(canvasSource, /\[\.\.\.elements, draftElement\]/);
     assert.match(canvasSource, /preserveDraftIdentity/);

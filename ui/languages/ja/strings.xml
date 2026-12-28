@@ -15,6 +15,7 @@
     <string name="module.nextcloud.whiteboard.canvas.label">ホワイトボードキャンバス</string>
     <string name="module.nextcloud.whiteboard.toolbar.label">描画ツール</string>
     <string name="module.nextcloud.whiteboard.tool.pen">ペン</string>
+    <string name="module.nextcloud.whiteboard.tool.eyedropper">スポイト</string>
     <string name="module.nextcloud.whiteboard.tool.eraser">消しゴム</string>
     <string name="module.nextcloud.whiteboard.stroke.color">線の色</string>
     <string name="module.nextcloud.whiteboard.stroke.width">線の太さ</string>
@@ -114,6 +115,10 @@
     <string name="module.nextcloud.whiteboard.saved">保存済み</string>
     <string name="module.nextcloud.whiteboard.save.canvas">保存</string>
     <string name="module.nextcloud.whiteboard.status.unsaved">未保存です。</string>
+    <string name="module.nextcloud.whiteboard.text.bold">太字</string>
+    <string name="module.nextcloud.whiteboard.text.italic">斜体</string>
+    <string name="module.nextcloud.whiteboard.text.underline">下線</string>
+    <string name="module.nextcloud.whiteboard.text.strike">取り消し線</string>
     <string name="module.nextcloud.whiteboard.font.size">フォントサイズ</string>
     <string name="module.nextcloud.whiteboard.font.family">フォントファミリー</string>
     <string name="module.nextcloud.whiteboard.admin.canvases.title">ホワイトボード</string>
@@ -145,10 +150,10 @@
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">キャンバスを作成・開く</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">「新しいホワイトボード」を選ぶか、保存済みのボードを開きます。複数ある場合はタイトルの一部で絞り込めます。キャンバスが読み込まれるとガイドが続きます。</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">描画の道具</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">ペンで自由に描き、図形や矢印で図を作り、テキストでラベルを付けます。選択ツールで既存のオブジェクトを移動・拡大縮小できます。テキストボックスでは Enter で改行し、Ctrl+Enter で保存します。</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">ペンで自由に描き、図形や矢印で図を作り、テキストでラベルを付けます。左右のハンドルをドラッグすると、文字が折り返され、ボックスが縦に伸びます。書式は選択した部分に、選択がなければ全体に適用されます。外側をクリックして保存します。編集中も文字色を維持します。オブジェクトを選択しても描画色は変わりません。色をコピーするにはスポイトを使います。</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.title">ボード名の変更</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.body">ボードのタイトルをダブルクリックし、新しい名前を入力して Enter で保存します。Esc で取り消せます。</string>
-    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter で改行・Ctrl+Enter で保存・Esc で取消</string>
+    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter で改行・外側をクリックまたは Ctrl+Enter で保存・Esc で取消</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">キャンバスと履歴</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.body">このキャンバスに描画してオブジェクトを配置します。ツールバーの元に戻す・やり直しで変更をたどり、パンやズームで大きな図を見渡せます。</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.saving.and.sharing.title">保存と共有</string>

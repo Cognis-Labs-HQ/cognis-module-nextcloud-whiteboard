@@ -4,6 +4,10 @@ Whiteboard stores authorized boards and scene snapshots in Cognis and transports
 
 ## Interfaces
 
+Text elements store optional formatting ranges in `textRuns` using UTF-16 offsets. Line wrapping is calculated from the saved width, without inserting line breaks into the text. Long words fill the space left on a line before wrapping. Right-to-left text keeps its reading order when saved or resized. Text can wrap after a hyphen. Underline and strikethrough appear from the first character typed in a new box.
+
+The canvas keeps the drawing colour separate from the selected element’s stroke. The colour picker and Eyedropper share one undoable edit path for selected elements.
+
 The Nextcloud Whiteboard module gives Cognis users a native collaborative drawing surface backed by a standalone Nextcloud Whiteboard Socket.IO server. Cognis owns configuration, authorization, persistence, sharing, and the user interface; the external server only transports authorized realtime scene updates.
 
 ### Provider-owned presentation and action flows

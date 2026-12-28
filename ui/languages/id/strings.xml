@@ -15,6 +15,7 @@
     <string name="module.nextcloud.whiteboard.canvas.label">Kanvas papan tulis</string>
     <string name="module.nextcloud.whiteboard.toolbar.label">Alat menggambar</string>
     <string name="module.nextcloud.whiteboard.tool.pen">Pena</string>
+    <string name="module.nextcloud.whiteboard.tool.eyedropper">Pipet warna</string>
     <string name="module.nextcloud.whiteboard.tool.eraser">Penghapus</string>
     <string name="module.nextcloud.whiteboard.stroke.color">Warna garis</string>
     <string name="module.nextcloud.whiteboard.stroke.width">Lebar garis</string>
@@ -114,6 +115,10 @@
     <string name="module.nextcloud.whiteboard.saved">Tersimpan</string>
     <string name="module.nextcloud.whiteboard.save.canvas">Simpan</string>
     <string name="module.nextcloud.whiteboard.status.unsaved">Belum disimpan.</string>
+    <string name="module.nextcloud.whiteboard.text.bold">Tebal</string>
+    <string name="module.nextcloud.whiteboard.text.italic">Miring</string>
+    <string name="module.nextcloud.whiteboard.text.underline">Garis bawah</string>
+    <string name="module.nextcloud.whiteboard.text.strike">Coret</string>
     <string name="module.nextcloud.whiteboard.font.size">Ukuran font</string>
     <string name="module.nextcloud.whiteboard.font.family">Jenis font</string>
     <string name="module.nextcloud.whiteboard.admin.canvases.title">Papan tulis</string>
@@ -145,10 +150,10 @@
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.title">Buat Atau Buka Kanvas</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.choose.a.board.body">Pilih Papan tulis baru atau buka papan tersimpan. Jika ada beberapa papan, ketik sebagian judul untuk menyaring daftar. Panduan berlanjut setelah kanvas dimuat.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.title">Alat Menggambar</string>
-    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Pilih Pena untuk menggambar bebas, bentuk atau panah untuk diagram, atau Teks untuk label. Pilih memungkinkan Anda memindahkan dan mengubah ukuran objek yang ada. Di kotak teks, tekan Enter untuk baris baru dan Ctrl+Enter untuk menyimpan.</string>
+    <string name="module.nextcloud.whiteboard.tutorial.more.canvas.drawing.tools.body">Pilih Pena untuk menggambar bebas, bentuk atau panah untuk diagram, atau Teks untuk label. Seret pegangan samping untuk membungkus teks dan menambah tinggi kotak. Pemformatan berlaku untuk seluruh kotak atau bagian teks yang dipilih. Klik di luar kotak untuk menyimpan. Warna teks tetap sama saat diedit. Memilih objek tidak mengubah warna gambar. Gunakan Pipet warna untuk menyalin warna objek.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.title">Ganti Nama Papan</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.rename.body">Klik dua kali judul papan, ketik nama baru, lalu tekan Enter untuk menyimpan. Tekan Escape untuk membatalkan.</string>
-    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter untuk baris baru · Ctrl+Enter untuk menyimpan · Esc untuk membatalkan</string>
+    <string name="module.nextcloud.whiteboard.text.shortcuts">Enter untuk baris baru · Klik di luar atau Ctrl+Enter untuk menyimpan · Esc untuk membatalkan</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.title">Kanvas dan Riwayat</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.canvas.and.history.body">Gambar dan atur objek pada kanvas ini. Gunakan Urungkan dan Ulangi pada bilah alat untuk menelusuri perubahan, serta geser atau perbesar tampilan untuk diagram yang lebih luas.</string>
     <string name="module.nextcloud.whiteboard.tutorial.more.canvas.saving.and.sharing.title">Menyimpan dan Berbagi</string>

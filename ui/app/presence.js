@@ -20,7 +20,10 @@ export function getPresenceDisplayName(entry) {
 }
 
 export function getPresenceColor(entry) {
-    return entry?.color || pickInitialsColor(getPresenceDisplayName(entry));
+    return (
+        entry?.color ||
+        pickInitialsColor(entry?.handle || getPresenceDisplayName(entry))
+    );
 }
 
 export function getSelectionPayload(canvasInstance) {
@@ -67,11 +70,12 @@ export function renderWhiteboardPresenceEntry(entry) {
             .trim() || "Guest";
     const handle = String(entry.handle || "").replace(/^[@#]+/, "");
     const active = Boolean(entry.active);
-    const label =
+    const accessibleLabel =
         entry.guest || !handle ? displayName : `${displayName} (@${handle})`;
     return buildProfileAvatarMarkup({
         avatarKey: String(entry.avatarKey || "").trim(),
-        label,
+        label: displayName,
+        accessibleLabel,
         colorSeed: handle || displayName,
         avatarClass: "whiteboard-presence-avatar",
         imageClass: [

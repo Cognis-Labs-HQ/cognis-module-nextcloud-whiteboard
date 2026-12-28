@@ -19,3 +19,4 @@ Presence uses the same initials and sizing as the Cognis header. Profile links s
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)
 - [0eb0f8d](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/0eb0f8d8c410faf3199b0693b43ff6c41a22a371)
 - [beeeb8f](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/beeeb8f9fe59f7a2697beefcf32a28c98fb5901f)
+- [da3747a](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/da3747a77265a63d17e18c16dbc538f3e88b59f2)

@@ -6,6 +6,10 @@
 
 Judul kolom dan tindakan tetap terbaca. ID panjang dibagi menjadi beberapa baris dan tabel dapat digulir mendatar pada layar sempit.
 
+## Pemformatan teks
+
+Bilah alat muncul di bawah teks di dekat tepi atas kanvas. Pada papan sempit, kontrol tersusun dalam beberapa baris.
+
 ## Komit
 
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)

@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.27",
+    "version": "2.4.28",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -482,11 +482,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "5399a6640f25cc4428a9e275bb7d97b50846fd635f58ee4d268242fc7b2eb2e6"
+            "sha256": "b925c71dedabc0d83acc9a99146c0fa09fba34d3f9adfcb9e15b71222f3955f7"
         },
         {
             "path": "package.json",
-            "sha256": "817f40201b404e99b8d3ba20c1105077dd527c4f60586cb6b3538e6ea83fb6af"
+            "sha256": "33441e873e7d4423efa26a9b7de380ed90da885e12b925681ae3e4a6264705a6"
         },
         {
             "path": "routes.json",
@@ -702,7 +702,7 @@
         },
         {
             "path": "ui/canvas/index.js",
-            "sha256": "ac2acf51fa7be86a6487554f95ecba7f953aee695153fb9eeee7d17c742e050b"
+            "sha256": "b950db59d014a8309f28490d6718d0939d9f6f606abeef458fc71e61eeef2b44"
         },
         {
             "path": "ui/canvas/render.js",
@@ -730,7 +730,7 @@
         },
         {
             "path": "ui/canvas/text.js",
-            "sha256": "21631d25c193ea84ef68aef013a627f00d2f3fdef950add4dd13fb81010f04bd"
+            "sha256": "ba670b371e18691353ff38c3e0134de35e0d6056537d6c260b9a3755ed9fc326"
         },
         {
             "path": "ui/index.html",
@@ -890,7 +890,7 @@
         },
         {
             "path": "ui/styles/whiteboards.css",
-            "sha256": "a7a30635746e6f69c090d061e7da31ac558f54061166183fe5b188ae7ce9a7e4"
+            "sha256": "6e322a570dfa92a9cb5c800beb7f2146ce47ecb7237f1a5ee1bd98667fab7cf6"
         },
         {
             "path": "ui/templates/administration.js",
@@ -974,7 +974,7 @@
         },
         {
             "path": "ui/tests/text-editing.browser.js",
-            "sha256": "dcdc62d8a606dfcaf3205e9c88f3bb02f4c2d790afa913d8a1b700b620abc3db"
+            "sha256": "b6147e88cb2ba0910f1be262dcc566c1c258bfe7c9f14ebb39b6271b81f97574"
         },
         {
             "path": "ui/tests/text-rendering.test.js",

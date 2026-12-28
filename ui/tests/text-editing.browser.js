@@ -243,6 +243,7 @@ async function exerciseEditor(page) {
     );
     assert.ok(menuBottom <= point.y - 10);
     await checkSmallHandle(page, point);
+    await checkMenuEdges(page);
     const styled = await page.evaluate(() => {
         const [before] = window.view.getElements();
         window.view.setTextStyle({ fontSize: 48 });
@@ -351,4 +352,51 @@ async function checkCornerResize(page, point) {
     for (const key of ["fontSize", "width", "height", "x", "y"]) {
         assert.equal(restored[key], original[key]);
     }
+}
+
+async function checkMenuEdges(page) {
+    const placements = await page.evaluate(async () => {
+        const stage = document.querySelector(".whiteboard-canvas-stage");
+        const menu = stage.querySelector(".whiteboard-text-menu");
+        const [element] = window.view.getElements();
+        function measure() {
+            const bounds = stage.getBoundingClientRect();
+            const menuBounds = menu.getBoundingClientRect();
+            return {
+                contained:
+                    menuBounds.top >= bounds.top &&
+                    menuBounds.bottom <= bounds.bottom &&
+                    menuBounds.left >= bounds.left &&
+                    menuBounds.right <= bounds.right,
+                below: menuBounds.top >= bounds.top + 4 + element.height,
+                controlsVisible: [...menu.children].every((control) => {
+                    const box = control.getBoundingClientRect();
+                    return (
+                        box.left >= menuBounds.left &&
+                        box.right <= menuBounds.right &&
+                        box.top >= menuBounds.top &&
+                        box.bottom <= menuBounds.bottom
+                    );
+                }),
+            };
+        }
+        window.view.applyElements(
+            [{ ...element, x: stage.clientWidth - element.width, y: 4 }],
+            { replace: true },
+        );
+        const corner = measure();
+        stage.style.width = "300px";
+        await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+        const narrow = measure();
+        stage.style.width = "";
+        return [corner, narrow];
+    });
+    for (const placement of placements)
+        assert.deepEqual(placement, {
+            contained: true,
+            below: true,
+            controlsVisible: true,
+        });
 }

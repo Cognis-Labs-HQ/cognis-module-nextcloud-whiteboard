@@ -19,7 +19,7 @@ export function createWhiteboardTextTools({
     getElements,
     getTextFormatMenu,
     getTextElement,
-    positionTextOverlay,
+    textOverlayPoint,
     selectOnlyElement,
     setTextFormatMenu,
     previewText,
@@ -87,9 +87,27 @@ export function createWhiteboardTextTools({
         });
     }
 
+    function positionMenu() {
+        const menu = getTextFormatMenu();
+        const stage = menu?.parentElement;
+        const target = formattingTarget();
+        if (!stage || !target) return;
+        const { left, top } = textOverlayPoint(target);
+        const { width, height } = menu.getBoundingClientRect();
+        const gap = 12;
+        const above = top - height - gap;
+        const below = top + (activeEditor?.height() ?? target.height) + gap;
+        const preferred = above >= 0 ? above : below;
+        menu.style.left = `${Math.max(0, Math.min(left, stage.clientWidth - width))}px`;
+        menu.style.top = `${Math.max(0, Math.min(preferred, stage.clientHeight - height))}px`;
+    }
+
+    const menuObserver = new ResizeObserver(positionMenu);
+
     function syncTextFormatMenu() {
         const element = formattingTarget();
         if (!element) {
+            menuObserver.disconnect();
             getTextFormatMenu()?.remove();
             setTextFormatMenu(null);
             return;
@@ -116,8 +134,9 @@ export function createWhiteboardTextTools({
                 formattingTarget,
             );
             setTextFormatMenu(textFormatMenu);
+            menuObserver.observe(textFormatMenu);
         }
-        positionTextOverlay(textFormatMenu, element);
+        positionMenu();
         const sizeInput = textFormatMenu.querySelector("[data-text-size]");
         if (sizeInput) sizeInput.value = String(element.fontSize ?? 28);
         const fontSelect = textFormatMenu.querySelector("[data-text-font]");
@@ -136,7 +155,9 @@ export function createWhiteboardTextTools({
         editor.wrap = "off";
         editor.value = element.text ?? "";
         editor.setAttribute("aria-describedby", "whiteboard-text-shortcuts");
-        positionTextOverlay(editor, element);
+        const { left, top } = textOverlayPoint(element);
+        editor.style.left = `${left}px`;
+        editor.style.top = `${top}px`;
         parent.appendChild(editor);
         const measurementContext = canvasElement.getContext("2d");
         let fontSize = element.fontSize ?? 28;
@@ -202,6 +223,7 @@ export function createWhiteboardTextTools({
             expectedHeight = Math.ceil(dimensions.height);
             editor.style.width = `${Math.max(expectedWidth, fontSize)}px`;
             editor.style.height = `${expectedHeight}px`;
+            positionMenu();
             previewText({ ...element, ...currentText() });
         }
 
@@ -233,6 +255,7 @@ export function createWhiteboardTextTools({
         activeEditor = {
             syncStyle,
             dispose,
+            height: () => expectedHeight,
             draft: create ? () => element : null,
         };
         applyFont();
@@ -275,7 +298,11 @@ export function createWhiteboardTextTools({
         openTextEditor,
         updateTextStyle,
         syncTextFormatMenu,
-        disposeEditor: () => activeEditor?.dispose(),
+        positionMenu,
+        disposeEditor() {
+            menuObserver.disconnect();
+            activeEditor?.dispose();
+        },
     };
 }
 

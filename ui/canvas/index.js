@@ -109,6 +109,7 @@ export function createWhiteboardCanvas(
 
     function resizeCanvas() {
         if (!isDrawing) updateCanvasSize();
+        textTools.positionMenu();
         scheduleRender();
     }
 
@@ -337,9 +338,11 @@ export function createWhiteboardCanvas(
         return selected?.type === "text" ? selected : null;
     }
 
-    function positionTextOverlay(overlay, element) {
-        overlay.style.left = `${element.x - viewportOffsetX}px`;
-        overlay.style.top = `${element.y - viewportOffsetY}px`;
+    function textOverlayPoint(element) {
+        return {
+            left: element.x - viewportOffsetX,
+            top: element.y - viewportOffsetY,
+        };
     }
 
     const textTools = createWhiteboardTextTools({
@@ -349,7 +352,7 @@ export function createWhiteboardCanvas(
         getElements: () => elements,
         getTextElement: textElement,
         getTextFormatMenu: () => textFormatMenu,
-        positionTextOverlay,
+        textOverlayPoint,
         selectOnlyElement,
         setTextFormatMenu: (nextMenu) => {
             textFormatMenu = nextMenu;

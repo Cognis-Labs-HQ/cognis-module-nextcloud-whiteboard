@@ -6,6 +6,10 @@
 
 Spaltenüberschriften und Aktionen bleiben lesbar. Lange Kennungen werden umgebrochen. Auf schmalen Bildschirmen lässt sich die Tabelle horizontal scrollen.
 
+## Textformatierung
+
+Am oberen Rand der Zeichenfläche erscheint die Werkzeugleiste unter dem Text. Auf schmalen Flächen verteilen sich die Schaltflächen auf mehrere Zeilen.
+
 ## Commits
 
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)

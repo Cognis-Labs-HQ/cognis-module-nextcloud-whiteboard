@@ -28,3 +28,4 @@ Drag a side handle to wrap text and grow the box vertically. Formatting applies 
 - [fc0ede9](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/fc0ede947d29a76bac05dc8192c83878768b5a0f)
 - [464736a](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/464736a54ec3c3be1a4ecccf33a447911e3668f9)
 - [56690b4](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/56690b444ace2942e9acfc44fedd2230d1bbf6f1)
+- [fc1030d](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/fc1030d1de4bf5ab8ef89c6b7f5003be7b65d70e)

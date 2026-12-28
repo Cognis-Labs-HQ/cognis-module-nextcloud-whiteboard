@@ -36,33 +36,33 @@
 #whiteboard-admin-canvases {
     min-width: 0;
 }
-#whiteboard-admin-canvases .users-table-wrap {
+#whiteboard-admin-canvases .whiteboard-admin-scroll {
     overflow-x: auto;
     max-width: 100%;
 }
-#whiteboard-admin-canvases table {
+#whiteboard-admin-canvases .whiteboard-admin-table {
     table-layout: auto;
     width: 100%;
 }
-#whiteboard-admin-canvases :is(th, td) {
+#whiteboard-admin-canvases .whiteboard-admin-cell {
     word-break: normal;
     overflow-wrap: normal;
     vertical-align: top;
 }
-#whiteboard-admin-canvases th,
-#whiteboard-admin-canvases [data-delete-canvas] {
+#whiteboard-admin-canvases .whiteboard-admin-heading,
+#whiteboard-admin-canvases .whiteboard-admin-delete {
     white-space: nowrap;
 }
-#whiteboard-admin-canvases td:not([colspan]):is(:first-child, :nth-child(3)) {
+#whiteboard-admin-canvases .whiteboard-admin-wide {
     min-width: 13rem;
     max-width: 23rem;
     overflow-wrap: anywhere;
 }
-#whiteboard-admin-canvases td:is(:nth-child(2), :nth-child(4), :nth-child(6)) {
+#whiteboard-admin-canvases .whiteboard-admin-compact {
     min-width: 7rem;
     max-width: 15rem;
     overflow-wrap: anywhere;
 }
-#whiteboard-admin-canvases td:nth-child(5) {
+#whiteboard-admin-canvases .whiteboard-admin-date {
     min-width: 10rem;
 }

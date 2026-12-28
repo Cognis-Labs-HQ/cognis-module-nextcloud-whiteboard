@@ -38,7 +38,9 @@ try {
     );
     assert.ok(
         await page.evaluate(() => {
-            const tableContainer = document.querySelector(".users-table-wrap");
+            const tableContainer = document.querySelector(
+                ".whiteboard-admin-scroll",
+            );
             const owner = document.querySelector("td:nth-child(2)");
             const range = document.createRange();
             range.selectNodeContents(owner);
@@ -46,6 +48,11 @@ try {
                 tableContainer.clientWidth <= 360 &&
                 tableContainer.scrollWidth > tableContainer.clientWidth &&
                 range.getClientRects().length === 1 &&
+                getComputedStyle(document.querySelector("[data-delete-canvas]"))
+                    .whiteSpace === "nowrap" &&
+                [...tableContainer.querySelectorAll("td, th")].every((cell) =>
+                    cell.classList.contains("whiteboard-admin-cell"),
+                ) &&
                 [...document.querySelectorAll("th")].every(
                     (cell) => getComputedStyle(cell).whiteSpace === "nowrap",
                 )

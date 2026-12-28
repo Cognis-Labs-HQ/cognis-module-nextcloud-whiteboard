@@ -10,6 +10,10 @@ Spaltenüberschriften und Aktionen bleiben lesbar. Lange Kennungen werden umgebr
 
 Am oberen Rand der Zeichenfläche erscheint die Werkzeugleiste unter dem Text. Auf schmalen Flächen verteilen sich die Schaltflächen auf mehrere Zeilen.
 
+## Profilinitialen
+
+Die Anwesenheitsanzeige verwendet dieselben Initialen und Größen wie die Kopfzeile von Cognis. Profilverknüpfungen behalten Anzeigenamen und Kennung für Bildschirmleser bei.
+
 ## Commits
 
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)

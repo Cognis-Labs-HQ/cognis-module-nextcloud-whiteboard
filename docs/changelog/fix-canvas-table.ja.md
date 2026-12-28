@@ -10,6 +10,10 @@
 
 キャンバスの上端付近ではツールバーがテキストの下に表示されます。幅が狭い場合は操作ボタンが折り返されます。
 
+## プロフィールのイニシャル
+
+参加者一覧と Cognis のヘッダーでイニシャルとサイズを統一しました。プロフィールリンクでは表示名とハンドルの両方が読み上げられます。
+
 ## コミット
 
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)

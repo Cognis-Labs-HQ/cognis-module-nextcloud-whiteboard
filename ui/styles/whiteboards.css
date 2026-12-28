@@ -650,13 +650,3 @@ body[data-theme="dark"] .whiteboard-canvas-wrap .whiteboard-tool-icon--clear {
     min-width: 8rem;
     padding-inline: 0.65rem;
 }
-
-.whiteboard-canvas-wrap .whiteboard-presence-avatar {
-    display: inline-flex;
-}
-
-.whiteboard-canvas-wrap .whiteboard-presence-avatar-image,
-.whiteboard-canvas-wrap .whiteboard-presence-avatar-fallback {
-    block-size: 2rem;
-    inline-size: 2rem;
-}

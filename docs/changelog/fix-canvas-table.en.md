@@ -10,6 +10,10 @@ Column headings and actions stay readable. Long identifiers wrap and the table s
 
 The toolbar moves below text near the top of the canvas and wraps its controls on narrow boards.
 
+## Profile initials
+
+Presence uses the same initials and sizing as the Cognis header. Profile links still announce the display name and handle.
+
 ## Commits
 
 - [4fb84e0](https://github.com/Cognis-Labs-HQ/cognis-module-nextcloud-whiteboard/commit/4fb84e04bf7b98c8f441bf8e855ce22d840bf9e8)

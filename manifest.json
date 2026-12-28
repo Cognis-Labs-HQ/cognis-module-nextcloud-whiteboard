@@ -2,7 +2,7 @@
     "id": "nextcloud-whiteboard",
     "uuid": "5bb6105d-14d2-5d9d-a284-b2969fb4e35d",
     "name": "module.nextcloud.whiteboard.name",
-    "version": "2.4.28",
+    "version": "2.4.29",
     "privileged": true,
     "class": "extension",
     "coreApiVersion": "v1",
@@ -482,11 +482,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "b925c71dedabc0d83acc9a99146c0fa09fba34d3f9adfcb9e15b71222f3955f7"
+            "sha256": "9683a52542d2ca14ab765c5be0b068f5fe3d38dee80337bfe7f2f3aaeb113aef"
         },
         {
             "path": "package.json",
-            "sha256": "33441e873e7d4423efa26a9b7de380ed90da885e12b925681ae3e4a6264705a6"
+            "sha256": "230d379ba5b67dc25ddc3ac15da0f2537363e794602668c1af797aa66120ccd7"
         },
         {
             "path": "routes.json",
@@ -654,7 +654,7 @@
         },
         {
             "path": "ui/app/presence.js",
-            "sha256": "b69059b3bb0760985cf099b055928e48226ec3d3054d6eba35ed9ab9493239f7"
+            "sha256": "74fd9b3af61df7ba9c1ff1c3e48ed61d7583fd085a6b4987405e3eb822b68f11"
         },
         {
             "path": "ui/app/realtime.js",
@@ -890,7 +890,7 @@
         },
         {
             "path": "ui/styles/whiteboards.css",
-            "sha256": "6e322a570dfa92a9cb5c800beb7f2146ce47ecb7237f1a5ee1bd98667fab7cf6"
+            "sha256": "8a4d5e43aa202098c3691ce4e496adea7e043abad617c03291df6e41a5c4126a"
         },
         {
             "path": "ui/templates/administration.js",
@@ -943,6 +943,10 @@
         {
             "path": "ui/tests/page-tutorials.test.js",
             "sha256": "8ee9ddc498b9d66bd76e33291d8b573eaa88f02d9a0779c692d5c02cfafcd57f"
+        },
+        {
+            "path": "ui/tests/presence-avatar.test.js",
+            "sha256": "ea6fbfcf9b7004d36f0a6d828af58d161017915cb4f3d71512d48dc7171ca371"
         },
         {
             "path": "ui/tests/remote-pointers.test.js",

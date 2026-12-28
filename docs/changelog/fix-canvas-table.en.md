@@ -16,7 +16,7 @@ Presence uses the same initials and sizing as the Cognis header. Profile links s
 
 ## Text boxes and drawing colours
 
-Drag a side handle to wrap text and grow the box vertically. Formatting applies to the whole box unless you select some text. Click outside to save. Editing preserves the text colour. Selecting an object keeps your drawing colour. Use the Eyedropper to copy an object’s colour.
+Drag a side handle to wrap text and grow the box vertically. Formatting applies to the whole box unless you select some text. Click outside to save. Editing preserves the text colour. The picker shows the selected object’s colour. Switch objects freely, then clear the selection to restore your drawing colour. Use the Eyedropper to copy a colour onto the selected object or, with nothing selected, to set the drawing colour.
 
 ## Commits
 

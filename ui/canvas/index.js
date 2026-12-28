@@ -39,7 +39,7 @@ export function createWhiteboardCanvas(
     let draftElement = null;
     let isDrawing = false;
     let strokeColor = "auto";
-    let colorPicked;
+    let strokeColorChanged;
     let previousTool = "select";
     let strokeWidth = 4;
     let textFontSize = 28;
@@ -176,8 +176,36 @@ export function createWhiteboardCanvas(
         scheduleRender();
     }
 
+    function notifyStrokeColor() {
+        const selected = selectedElement();
+        strokeColorChanged?.(
+            selected && selected.type !== "image"
+                ? (selected.strokeColor ?? "#000000")
+                : strokeColor,
+        );
+    }
+
+    function setStrokeColor(color) {
+        const selected = selectedElement();
+        if (!selected || selected.type === "image") {
+            strokeColor = color;
+            notifyStrokeColor();
+            return;
+        }
+        if (selected.strokeColor === color) return;
+        commitElements(
+            elements.map((element) =>
+                element.id === selected.id
+                    ? bumpElementVersion(element, { strokeColor: color })
+                    : element,
+            ),
+        );
+        notifySelection();
+    }
+
     function notifySelection() {
         syncPrimarySelection();
+        notifyStrokeColor();
         const element = selectedElement();
         selectionCallback?.(
             element
@@ -282,7 +310,11 @@ export function createWhiteboardCanvas(
             previousTool = activeTool;
         activeTool = tool;
         eraserSelectionIds = new Set();
-        if (tool !== "select" && selectedElementIds.size > 0) {
+        if (
+            tool !== "select" &&
+            tool !== "eyedropper" &&
+            selectedElementIds.size > 0
+        ) {
             selectedElementIds = new Set();
             selectedElementId = null;
             notifySelection();
@@ -409,8 +441,7 @@ export function createWhiteboardCanvas(
                 verticalCoordinate,
             );
             if (target?.strokeColor && target.type !== "image") {
-                strokeColor = target.strokeColor;
-                colorPicked?.(strokeColor);
+                setStrokeColor(target.strokeColor);
                 setActiveTool(previousTool);
             }
             return;
@@ -750,24 +781,11 @@ export function createWhiteboardCanvas(
         setTool(tool) {
             setActiveTool(tool);
         },
-        onColorPicked(callback) {
-            colorPicked = callback;
+        onStrokeColorChange(callback) {
+            strokeColorChanged = callback;
+            notifyStrokeColor();
         },
-        setStrokeColor(color) {
-            strokeColor = color;
-            if (selectedElementId) {
-                commitElements(
-                    elements.map((element) =>
-                        element.id === selectedElementId
-                            ? bumpElementVersion(element, {
-                                  strokeColor: color,
-                              })
-                            : element,
-                    ),
-                );
-                notifySelection();
-            }
-        },
+        setStrokeColor,
         setStrokeWidth(width) {
             strokeWidth = Number(width);
             if (

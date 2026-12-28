@@ -16,7 +16,7 @@ Die Anwesenheitsanzeige verwendet dieselben Initialen und Größen wie die Kopfz
 
 ## Textfelder und Zeichenfarben
 
-Ziehen Sie an einem seitlichen Griff, um Text umzubrechen und das Feld nach unten zu erweitern. Formatierungen gelten für das gesamte Feld oder den markierten Text. Ein Klick außerhalb speichert die Änderungen. Die Textfarbe bleibt beim Bearbeiten erhalten. Die Auswahl eines Objekts ändert die Zeichenfarbe nicht. Mit der Pipette übernehmen Sie die Farbe eines Objekts.
+Ziehen Sie an einem seitlichen Griff, um Text umzubrechen und das Feld nach unten zu erweitern. Formatierungen gelten für das gesamte Feld oder den markierten Text. Ein Klick außerhalb speichert die Änderungen. Die Textfarbe bleibt beim Bearbeiten erhalten. Das Farbfeld zeigt die Farbe des ausgewählten Objekts. Auch nach einem Objektwechsel erscheint beim Aufheben der Auswahl wieder die ursprüngliche Zeichenfarbe. Die Pipette überträgt die Farbe auf das ausgewählte Objekt oder legt ohne Auswahl die Zeichenfarbe fest.
 
 ## Commits
 

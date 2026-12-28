@@ -472,7 +472,7 @@ async function checkFormattingAndColor(page) {
                 document.querySelector("#whiteboard-color").value,
             ];
         }),
-        ["rgb(153, 0, 0)", "#0000cc"],
+        ["rgb(153, 0, 0)", "#990000"],
     );
     for (const effect of ["bold", "italic", "underline", "line-through"]) {
         const button = await page.evaluate(
@@ -533,15 +533,47 @@ async function checkFormattingAndColor(page) {
     assert.equal(wrapped.fontSize, 24);
     assert.equal(wrapped.width, 100);
     assert.ok(wrapped.height > 24);
-    await page.evaluate(() =>
-        document.querySelector('[data-tool="eyedropper"]').click(),
-    );
+    await page.evaluate(() => {
+        const [label] = window.view.getElements();
+        window.view.applyElements(
+            [label, { ...label, id: "sample", x: 210, strokeColor: "#009900" }],
+            { replace: true },
+        );
+    });
+    const color = () =>
+        page.evaluate(() => document.querySelector("#whiteboard-color").value);
+    async function sample(horizontal) {
+        await page.evaluate(() =>
+            document.querySelector('[data-tool="eyedropper"]').click(),
+        );
+        await click(horizontal, 10);
+    }
     await click(20, 10);
-    assert.equal(
-        await page.evaluate(
-            () => document.querySelector("#whiteboard-color").value,
-        ),
-        "#990000",
+    assert.equal(await color(), "#990000");
+    await click(180, 10);
+    assert.equal(await color(), "#009900");
+    await click(280, 20);
+    assert.equal(await color(), "#0000cc");
+    await click(20, 10);
+    await sample(180);
+    assert.deepEqual(
+        await page.evaluate(() => window.view.getSelectedElementIds()),
+        ["label"],
     );
+    assert.equal(await color(), "#009900");
+    assert.deepEqual(
+        await page.evaluate(() =>
+            window.view.getElements().map((element) => element.strokeColor),
+        ),
+        ["#009900", "#009900"],
+    );
+    await page.evaluate(() => window.view.undo());
+    assert.equal(await color(), "#990000");
+    await page.evaluate(() => window.view.redo());
+    assert.equal(await color(), "#009900");
+    await click(280, 20);
+    assert.equal(await color(), "#0000cc");
+    await sample(180);
+    assert.equal(await color(), "#009900");
     await page.evaluate(() => window.view.destroy());
 }

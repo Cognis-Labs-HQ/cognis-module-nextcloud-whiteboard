@@ -123,11 +123,7 @@ export function bindWhiteboardCanvasToolbar({
     const themeStrokeColor = () =>
         getComputedStyle(mountRoot).getPropertyValue("--text").trim() ||
         "#111827";
-    if (colorInput) {
-        colorInput.value = themeStrokeColor();
-        canvas.setStrokeColor("auto");
-    }
-    canvas.onColorPicked?.((color) => {
+    canvas.onStrokeColorChange?.((color) => {
         if (colorInput)
             colorInput.value = color === "auto" ? themeStrokeColor() : color;
     });

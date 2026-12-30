@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "../reuse/translation-resolver.js";
 import { reuse, uiCtx } from "../reuse/host-resources.js";
 import { createWhiteboardCanvas } from "../canvas/index.js";
 import { bindWhiteboardCanvasToolbar } from "./toolbar.js";
@@ -781,11 +782,13 @@ export async function mount(
     };
     releasePageSearch = releaseSearch;
     signal?.addEventListener("abort", releaseSearch, { once: true });
-    const mountedI18n = await createI18n({
-        componentStringBaseUrls: [
-            "/static/modules/nextcloud-whiteboard/languages",
-        ],
-    });
+    const mountedI18n = normalizeTranslationResolver(
+        await createI18n({
+            componentStringBaseUrls: [
+                "/static/modules/nextcloud-whiteboard/languages",
+            ],
+        }),
+    );
     if (!isCurrentMount()) return;
     i18n = mountedI18n;
     applyDocumentTitle(i18n, "module.nextcloud.whiteboard.page.title");

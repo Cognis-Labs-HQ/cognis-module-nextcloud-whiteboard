@@ -13,7 +13,7 @@ test("whiteboard status controller exposes current render state", () => {
 
     try {
         const controller = createWhiteboardStatusController({
-            getI18n: () => ({ t: (key) => `translated:${key}` }),
+            getI18n: () => ({ translate: (key) => `translated:${key}` }),
             getIntegrationCanvasMode: () => false,
             getShareContext: () => null,
             showToast() {},
@@ -49,7 +49,7 @@ test("client failures use the injected log gateway and translated feedback", () 
     const toasts = [];
     const controller = createWhiteboardStatusController({
         log: (...args) => entries.push(args),
-        getI18n: () => ({ t: (key) => `localized:${key}` }),
+        getI18n: () => ({ translate: (key) => `localized:${key}` }),
         getIntegrationCanvasMode: () => false,
         getShareContext: () => null,
         showToast: (...args) => toasts.push(args),

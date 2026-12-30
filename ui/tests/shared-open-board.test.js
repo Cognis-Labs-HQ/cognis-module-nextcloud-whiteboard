@@ -67,7 +67,7 @@ const hostModules = {
     "i18n.js": {
         applyDocumentTitle() {},
         async createI18n() {
-            return { t: (key) => key };
+            return { translate: (key) => key };
         },
     },
     "page-composer/index.js": {

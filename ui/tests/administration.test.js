@@ -34,7 +34,7 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
 };
 const { createAdminSection } = await import("../administration/canvases.js");
 const section = createAdminSection({
-    i18n: { t: (key) => key },
+    i18n: { translate: (key) => key },
     escapeHtml: String,
     showToast: (...args) => toasts.push(args),
 });

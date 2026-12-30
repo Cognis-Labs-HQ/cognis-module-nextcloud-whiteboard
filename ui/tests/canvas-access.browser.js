@@ -40,7 +40,7 @@ export async function canvasTutorialPaths() {
         },
         mountWhenDirect() {},
         registerSearchIndex: () => () => {},
-        createI18n: async () => ({ t: String }),
+        createI18n: async () => ({ translate: String }),
         applyDocumentTitle() {},
         showToast() {},
         escapeHtml: String,

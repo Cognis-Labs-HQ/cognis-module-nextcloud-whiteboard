@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "../reuse/translation-resolver.js";
 import {
     renderCanvasRows,
     renderCanvasTable,
@@ -11,7 +12,8 @@ const [{ openPopup }, { formatDateTime }, { ensurePageStylesheet }] =
         reuse.importModule("page-styles.js"),
     ]);
 
-export function createAdminSection({ i18n, escapeHtml, showToast }) {
+export function createAdminSection({ i18n: hostI18n, escapeHtml, showToast }) {
+    const i18n = normalizeTranslationResolver(hostI18n);
     const gateway = uiCtx.capabilities.get("whiteboard:uiGateway");
     if (
         typeof gateway?.listAdminCanvases !== "function" ||
@@ -23,7 +25,7 @@ export function createAdminSection({ i18n, escapeHtml, showToast }) {
     let rows = [];
     let refreshSequence = 0;
     const label = (key) =>
-        i18n.t(`module.nextcloud.whiteboard.admin.canvases.${key}`);
+        i18n.translate(`module.nextcloud.whiteboard.admin.canvases.${key}`);
     async function refresh() {
         const currentRoot = root;
         const sequence = ++refreshSequence;
@@ -62,7 +64,7 @@ export function createAdminSection({ i18n, escapeHtml, showToast }) {
                 { id: "delete", label: label("delete"), variant: "cancel" },
                 {
                     id: "cancel",
-                    label: i18n.t("ui.reuse.cancel"),
+                    label: i18n.translate("ui.reuse.cancel"),
                     variant: "neutral",
                 },
             ],

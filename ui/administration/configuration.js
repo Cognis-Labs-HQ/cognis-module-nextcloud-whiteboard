@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "../reuse/translation-resolver.js";
 import { reuse } from "../reuse/host-resources.js";
 
 const [{ createI18n }, { openModuleSettingsPopup }] = await Promise.all([
@@ -8,13 +9,15 @@ const [{ createI18n }, { openModuleSettingsPopup }] = await Promise.all([
 const API_BASE = "/api/v1/modules/nextcloud-whiteboard";
 
 export async function mount(root, { i18n: hostI18n } = {}) {
-    const i18n = await createI18n({
-        locale: hostI18n?.locale,
-        componentStringBaseUrls: [
-            "/static/modules/nextcloud-whiteboard/languages",
-        ],
-    });
-    const text = (key) => i18n.t(key) ?? key;
+    const i18n = normalizeTranslationResolver(
+        await createI18n({
+            locale: hostI18n?.locale,
+            componentStringBaseUrls: [
+                "/static/modules/nextcloud-whiteboard/languages",
+            ],
+        }),
+    );
+    const text = (key) => i18n.translate(key);
     const configResponse = await fetch(`${API_BASE}/config`, {
         credentials: "same-origin",
         headers: { "content-type": "application/json" },
@@ -99,12 +102,14 @@ export async function openModuleConfigPopup({
     isEnabled,
     setEnabled,
 }) {
-    const moduleI18n = await createI18n({
-        locale: i18n?.locale,
-        componentStringBaseUrls: [
-            "/static/modules/nextcloud-whiteboard/languages",
-        ],
-    });
+    const moduleI18n = normalizeTranslationResolver(
+        await createI18n({
+            locale: i18n?.locale,
+            componentStringBaseUrls: [
+                "/static/modules/nextcloud-whiteboard/languages",
+            ],
+        }),
+    );
     return openModuleSettingsPopup({
         i18n: moduleI18n,
         apiFetch,

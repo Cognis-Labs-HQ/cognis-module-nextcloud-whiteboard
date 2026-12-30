@@ -11,7 +11,7 @@ export function createWhiteboardStatusController({
     function translate(key) {
         const i18n = getI18n();
         if (!i18n) throw new Error("whiteboard_translations_unavailable");
-        return i18n.t(key);
+        return i18n.translate(key);
     }
 
     function reportClientError(error, fallbackKey) {
